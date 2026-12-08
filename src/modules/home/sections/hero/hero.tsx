@@ -1,0 +1,130 @@
+import { Section } from "@/components/layout/section";
+import { ButtonLink } from "@/components/ui/button";
+import { Cloud } from "@/components/ui/cloud";
+import { TextLink } from "@/components/ui/text-link";
+import { WordmarkTag } from "@/components/ui/wordmark-tag";
+import { siteConfig } from "@/config/site";
+import cloudPanelCorner from "./assets/cloud-panel-corner.png";
+import { CandidatesFigure } from "./candidates-figure";
+import { FigureLegend } from "./figure-legend";
+
+/*
+ * Figma "A1 · Hero" (3114:4374) · 1440 × 960.
+ * Top: headline + lead (flow layout). Bottom: the ink panel and the
+ * "candidates → theorem" figure, laid out in % of the 1440 × 444 band
+ * so it scales with the frame from 1024px up. Below 1024px the band
+ * stacks (derived, no design).
+ */
+
+const BAND_W = 1440;
+const BAND_H = 444;
+const x = (px: number) => `${(px / BAND_W) * 100}%`;
+const y = (px: number) => `${(px / BAND_H) * 100}%`;
+
+export function Hero() {
+  return (
+    <Section id="hero" labelledBy="hero-title" className="pt-14">
+      {/* ── Headline + lead ───────────────────────────────────── */}
+      <div className="content flex flex-col gap-10 pt-14 pb-14 md:pt-20 lg:flex-row lg:items-start lg:justify-between lg:gap-12 lg:pb-[86px] xl:pt-[100px]">
+        <div className="flex max-w-[620px] flex-col gap-8 xl:-ml-[13px]">
+          <h1 id="hero-title" className="text-headline-xl max-w-[505px] text-ink">
+            Can AI prove software works on{" "}
+            <span className="relative inline-block italic">
+              <span aria-hidden className="absolute -top-px -right-2.5 -bottom-2 -left-1 -z-10 bg-lime" />
+              every input?
+            </span>
+          </h1>
+          <p className="text-micro text-ink">
+            Open-source Lean 4 proofs | sha256sum binary proved | Real spec bugs found
+          </p>
+        </div>
+
+        <div className="flex max-w-[384px] flex-col gap-7 lg:mt-1 lg:w-[384px] lg:shrink-0 xl:mr-0">
+          <p className="text-lead text-ink-muted">
+            We use AI agent swarms and an independent proof checker to prove that real compiled binaries meet
+            their specs on every possible input.
+          </p>
+          <div className="flex flex-col items-start gap-5">
+            <ButtonLink href={siteConfig.links.github} className="max-sm:w-full max-sm:justify-between">
+              Inspect the Lean 4 proofs on GitHub
+            </ButtonLink>
+            <TextLink href="#how-it-works">Read how our verification stack works</TextLink>
+          </div>
+        </div>
+      </div>
+
+      {/* ── Figure band · ≥1024px (from design) ───────────────── */}
+      <div className="frame hidden aspect-[1440/444] lg:block" aria-label="Figure: candidate proofs searched from the compiled binary converge on a theorem" role="img">
+        <Cloud
+          src={cloudPanelCorner}
+          width={256}
+          height={128}
+          priority
+          className="absolute h-auto"
+          style={{ left: x(816), top: y(-64), width: x(256) }}
+        />
+        {/* Ink panel bleeds to the viewport's left edge above 1440px */}
+        <div
+          className="absolute inset-y-0 bg-ink"
+          style={{ left: "min(0px, calc((100% - 100vw) / 2))", right: x(BAND_W - 880) }}
+        />
+        <div className="absolute" style={{ left: x(64), top: y(72), width: x(1376) }}>
+          <CandidatesFigure className="block w-full" />
+        </div>
+
+        <div
+          className="absolute flex flex-col gap-2 border border-white/55 px-3.5 py-2.5"
+          style={{ left: x(64.5), top: y(186), width: x(279) }}
+        >
+          <p className="text-micro text-white/70">x86-64 ELF</p>
+          <p className="font-sans text-[18px] leading-[1.1] tracking-[-0.03em] text-white">
+            The compiled sha256sum binary
+          </p>
+        </div>
+
+        <FigureLegend className="absolute gap-12" style={{ left: x(64), top: y(387) }} />
+
+        <div className="absolute flex flex-col gap-3 text-ink" style={{ left: x(1124), top: y(188) }}>
+          <p className="font-mono text-[34px] leading-[40px] font-medium">Theorem</p>
+          <p className="text-micro">Every input · Lean 4 kernel</p>
+        </div>
+
+        <WordmarkTag className="absolute" style={{ left: x(756), top: y(364) }} />
+      </div>
+
+      {/* ── Figure band · <1024px (derived, no design) ────────── */}
+      <div className="lg:hidden" role="img" aria-label="Figure: candidate proofs searched from the compiled binary converge on a theorem">
+        <div className="relative bg-ink px-(--content-inset) pt-10 pb-6">
+          <Cloud
+            src={cloudPanelCorner}
+            width={256}
+            height={128}
+            className="absolute -top-12 right-0 h-auto w-[160px] md:w-[256px] md:-top-16"
+          />
+          <div className="relative flex max-w-[279px] flex-col gap-2 border border-white/55 px-3.5 py-2.5">
+            <p className="text-micro text-white/70">x86-64 ELF</p>
+            <p className="font-sans text-[18px] leading-[1.1] tracking-[-0.03em] text-white">
+              The compiled sha256sum binary
+            </p>
+          </div>
+        </div>
+        <div className="relative">
+          <div aria-hidden className="absolute inset-y-0 left-0 w-[49.4%] bg-ink" />
+          <CandidatesFigure viewBox="270 0 1106 328" className="relative block w-full" />
+        </div>
+        <div className="flex items-start justify-between gap-6">
+          <div className="w-[49.4%] bg-ink px-(--content-inset) pt-4 pb-8">
+            <FigureLegend className="flex-col items-start gap-2.5" />
+          </div>
+          <div className="flex flex-col items-end gap-3 pt-4 pr-(--content-inset) text-right">
+            <p className="font-mono text-[24px] leading-normal font-medium md:text-[34px]">Theorem</p>
+            <p className="text-micro">Every input · Lean 4 kernel</p>
+          </div>
+        </div>
+        <div className="content flex justify-end pt-8 pb-12">
+          <WordmarkTag />
+        </div>
+      </div>
+    </Section>
+  );
+}

@@ -1,26 +1,218 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------
+ * Design tokens · from Figma "Autoresearch (For Work)" variables (AR/*)
+ * Names match Figma: --ar-paper → bg-paper, text-paper, etc.
+ * ------------------------------------------------------------------ */
+@theme {
+  /* Colours */
+  --color-paper: #f5e9df;
+  --color-lime: #e0e39f;
+  --color-ink: #1a1b20;
+  --color-ink-brown: #2c2927;
+  --color-ink-muted: #5e5b58; /* lead / body grey used across sections */
+  --color-node-cream: #eeded0;
+  --color-cream-line: #f3efe6;
+  --color-periwinkle: #7d89bf;
+  --color-mist: #cececf;
+  --color-signal-green: #33a844;
+  --color-lavender: #cbcce8;
+
+  /* Font families (variables set by next/font in src/lib/fonts.ts) */
+  --font-display: var(--font-season-mix), "Times New Roman", serif;
+  --font-wordmark: var(--font-season-sans), var(--font-geist), sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-paper-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  /* Breakpoints: phone < 768 ≤ tablet < 1024 ≤ laptop < 1280 ≤ desktop (Figma frame 1440) */
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-frame: 1440px;
+}
+
+/* Layout tokens — the Figma frame is 1440 wide, frame lines sit 96px in,
+ * content starts 120px in. They shrink at smaller breakpoints. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --frame-max: 1440px;
+  --frame-inset: 16px; /* frame line distance from frame edge */
+  --content-inset: 24px; /* content padding from frame edge */
+  --section-pad: 56px; /* vertical section padding (Figma: 72px top) */
 }
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@media (min-width: 768px) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --frame-inset: 32px;
+    --content-inset: 48px;
+    --section-pad: 64px;
+  }
+}
+@media (min-width: 1280px) {
+  :root {
+    --frame-inset: 64px;
+    --content-inset: 88px;
+    --section-pad: 72px;
+  }
+}
+@media (min-width: 1440px) {
+  :root {
+    --frame-inset: 96px;
+    --content-inset: 120px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ------------------------------------------------------------------
+ * Type styles · one utility per Figma text style (AR/Web/*).
+ * Figma letter spacing is in %, converted to em here.
+ * Desktop values are exact; tablet / phone steps are derived.
+ * ------------------------------------------------------------------ */
+@utility text-headline-xl {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  @media (min-width: 768px) {
+    font-size: 56px;
+  }
+  @media (min-width: 1280px) {
+    font-size: 72px;
+  }
+}
+@utility text-headline-l {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  @media (min-width: 768px) {
+    font-size: 44px;
+  }
+  @media (min-width: 1280px) {
+    font-size: 56px;
+  }
+}
+@utility text-headline-m {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  @media (min-width: 768px) {
+    font-size: 34px;
+  }
+  @media (min-width: 1280px) {
+    font-size: 40px;
+  }
+}
+@utility text-headline-s {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  @media (min-width: 768px) {
+    font-size: 24px;
+  }
+  @media (min-width: 1280px) {
+    font-size: 26px;
+  }
+}
+@utility text-lead {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+  @media (min-width: 768px) {
+    font-size: 18px;
+  }
+}
+@utility text-body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+}
+@utility text-body-strong {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+@utility text-small {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.42;
+  letter-spacing: -0.005em;
+}
+@utility text-label {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 14px; /* Figma text box: 14px */
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+@utility text-micro {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 11px;
+  line-height: 13px; /* Figma text box: 13px */
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+@utility text-code {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.65;
+  letter-spacing: 0;
+}
+
+/* Content container: 1440 frame, content inset from its edges */
+@utility frame {
+  position: relative;
+  width: 100%;
+  max-width: var(--frame-max);
+  margin-inline: auto;
+}
+@utility content {
+  position: relative;
+  width: 100%;
+  max-width: var(--frame-max);
+  margin-inline: auto;
+  padding-inline: var(--content-inset);
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-paper);
+    overflow-x: clip;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-periwinkle);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

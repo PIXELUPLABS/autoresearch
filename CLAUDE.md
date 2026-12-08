@@ -1,0 +1,110 @@
+@AGENTS.md
+
+# Autoresearch
+
+Next.js 16 (App Router) + Tailwind 4 landing page built from Figma.
+
+## Design source
+
+- Figma file: https://www.figma.com/design/rMT8Z7vLxerrOEwRRC30Zk/Autoresearch--For-Work-?node-id=3114-3722 (section "Direction A")
+- Only the **first option** of each section is built (left column, x=40). Frames named "… · 2" (right column) are the alternate options and are **not** built.
+- Desktop frames are 1440 wide. There are no tablet or mobile frames: those layouts are derived (see Responsive rules).
+
+| Section | Figma node | Module |
+|---|---|---|
+| A1 · Hero (+ header) | 3114:4374 | `src/modules/home/sections/hero/` |
+| A2 · Why it matters | 3114:4517 | `src/modules/home/sections/why-it-matters/` |
+| A3 · How it works | 3114:4121 | `src/modules/home/sections/how-it-works/` |
+| A4 · Proof & artifacts | 3114:4446 | `src/modules/home/sections/proof/` |
+| A5 · Team | 3114:3998 | `src/modules/home/sections/team/` |
+| A6 · Trust & open science | 3114:3946 | `src/modules/home/sections/trust/` |
+| A7 · Get involved (+ card states 3114:3827 as tabs) | 3114:3748 | `src/modules/home/sections/get-involved/` |
+| A8 · Footer | 3114:3723 | `src/components/layout/site-footer.tsx` |
+
+## Commands
+
+- Dev: `npm run dev` (port 3100 via `.claude/launch.json`)
+- Build: `npm run build` · Lint: `npm run lint` · Types: `npx tsc --noEmit`
+- Screenshots: `node ~/.claude/skills/build-page/shot.mjs http://localhost:3100 --width 1440 --out .build/home/built/desktop`
+
+## Structure
+
+```
+src/
+  app/                 routes only (layout.tsx, page.tsx, styleguide/)
+  modules/             one folder per page
+    home/
+      home-page.tsx    composes the sections in order
+      sections/<name>/ one folder per section: <name>.tsx, index.ts, sub-components, assets/
+  components/
+    layout/            site-header, site-footer, section (shell)
+    ui/                shared primitives (button, heading, text-link, cloud, …)
+  config/site.ts       nav + external links
+  lib/                 fonts.ts, cn.ts
+  assets/fonts/        local font files
+public/textures/       paper ground textures (CSS backgrounds)
+```
+
+- A section's images live in `sections/<name>/assets/` and are imported statically.
+- Diagrams are built from Figma's vector exports as typed SVG components (`*-figure.tsx`), never as screenshots. Text in diagrams stays HTML where practical.
+- Cloud plates use Figma's PNG export at 2x (the risograph shader is baked in; the live WebGPU/HTML-in-Canvas shader is not supported by browsers yet).
+
+## Design tokens (`src/app/globals.css`)
+
+- Colours (`bg-*`, `text-*`): `paper`, `lime`, `ink`, `ink-brown`, `ink-muted` (#5e5b58), `node-cream`, `cream-line`, `periwinkle`, `mist`, `signal-green`, `lavender`.
+- Type utilities (one per Figma style; size + line height + tracking together):
+  `text-headline-xl` 72 · `text-headline-l` 56 · `text-headline-m` 40 · `text-headline-s` 26 (Season Mix),
+  `text-lead` 18 · `text-body` 15 · `text-body-strong` 15/500 · `text-small` 14 (Geist),
+  `text-label` 12 · `text-micro` 11 (Paper Mono, uppercase) · `text-code` 13.
+- Fonts: `font-display` (Season Mix), `font-wordmark` (Season Sans), `font-sans` (Geist), `font-mono` (Paper Mono).
+- Layout vars: `--frame-max` 1440, `--frame-inset` (frame hairlines: 96 / 64 / 32 / 16), `--content-inset` (content padding: 120 / 88 / 48 / 24), `--section-pad` (72 / 72 / 64 / 56).
+- Utilities: `.frame` (1440 max, centred, relative), `.content` (frame + content padding).
+
+## Breakpoints
+
+| Name | From | Figma frame |
+|---|---|---|
+| phone | 0 | none (derived, check at 375 and 320) |
+| md (tablet) | 768 | none (derived) |
+| lg | 1024 | desktop layout starts |
+| xl | 1280 | full type scale |
+| frame | 1440 | 1440 (design) |
+
+## Responsive rules (derived — no tablet/mobile designs)
+
+- Type: headline XL 72/56/40, L 56/44/34, M 40/34/28, S 26/24/22 (xl / md / phone). Lead 18 → 16 on phones. Body, small, mono unchanged.
+- Gutters and frame hairlines shrink with `--content-inset` / `--frame-inset`.
+- From 1024 up, the desktop composition is kept. Absolutely-placed figure bands are laid out in % of their 1440-wide Figma band so they scale with the frame.
+- Below 1024: two-column header rows (H2 + lead) stack; 3-up card rows go 2-up on md where each card stays ≥300px, else stack; staggered (offset) cards lose their offsets.
+- Ink panels that touch the frame edge bleed to the viewport edge above 1440 (`left: min(0px, calc((100% - 100vw) / 2))`).
+- Wide diagrams: on phones, crop to the meaningful part (via the figure's `viewBox`) or let them scroll inside their own container; text inside stays ≥11px.
+- Navbar: menu button below 1024 with a full-screen paper menu (scroll locked, Esc closes, CTA at bottom).
+- Tabs (A7 pathway card): horizontally scrolling tab row on phones.
+- Buttons alone under copy go full width on phones. Tap targets ≥44px.
+- Footer: columns stack on phones, 2-up on tablet.
+
+## Shared components
+
+| Figma component | Code | Notes |
+|---|---|---|
+| AR/Ground · Paper (2676:106) | `components/ui/paper-ground.tsx` | Used by `Section` automatically |
+| Frame line | `components/ui/frame-lines.tsx` | Used by `Section`; `frameLineClassName` to change tone |
+| Section shell | `components/layout/section.tsx` | `<Section id labelledBy>` |
+| Header (3114:4379) | `components/layout/site-header.tsx` | Absolute over the hero |
+| Footer (A8) | `components/layout/site-footer.tsx` | |
+| AR/Logo (2673:152) | `components/ui/logo.tsx` | |
+| AR/Tag · Wordmark (2673:179) | `components/ui/wordmark-tag.tsx` | |
+| Button · primary / header CTA | `components/ui/button.tsx` | `ButtonLink` variants `primary`, `lime`, `outline-paper` |
+| Mark (9px square) | `components/ui/mark.tsx` | |
+| Link (AR/Web/Link) | `components/ui/text-link.tsx` | |
+| Running head | `components/ui/running-head.tsx` | |
+| Headline styles | `components/ui/heading.tsx` | `size="xl|l|m|s"` |
+| Cloud plates | `components/ui/cloud.tsx` | `next/image` wrapper |
+
+## Rules
+
+- Figma is the source of truth for sizes, colours, spacing and copy (word for word). Figma is read-only.
+- One `h1` (hero). Each section: `<Section id labelledBy>` with an `h2`.
+- Tokens over raw values. No fixed heights on text containers.
+- Visible focus states; hover has a tap equivalent; `prefers-reduced-motion` respected.
+- Never push or deploy without being asked.
