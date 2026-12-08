@@ -4,6 +4,7 @@ import { Cloud } from "@/components/ui/cloud";
 import { Heading } from "@/components/ui/heading";
 import { RunningHead } from "@/components/ui/running-head";
 import { cn } from "@/lib/cn";
+import { reveal } from "@/lib/motion";
 import cloudPanelEdge from "./assets/cloud-panel-edge.png";
 import { SpineLines } from "./proof-spine-data";
 import { LegendIcon, SpineGlyph, type SpinePieceName } from "./spine-glyph";
@@ -34,8 +35,11 @@ const [s1, s2, s3, s4] = steps;
 
 const microInk = "text-micro text-ink whitespace-nowrap";
 
+/** Spine glyphs reveal at the height the scroll-drawn line has reached (see .ar-spine-scroll). */
+const SPINE_LINE = 30;
+
 function Glyph({ name, ax, top, left }: { name: SpinePieceName; ax: number; top: number; left: number }) {
-  return <SpineGlyph name={name} className="absolute" style={{ left: at(ax, left), top }} />;
+  return <SpineGlyph name={name} className="absolute" {...reveal("pop", 0, SPINE_LINE)} style={{ left: at(ax, left), top }} />;
 }
 
 /** A node square on the spine with its number centred in it. */
@@ -45,15 +49,16 @@ function SpineNode({
   className,
   style,
   numberClassName,
+  ...rest
 }: {
   name: "node01" | "node02" | "node03" | "node04";
   n: string;
   className?: string;
   style?: CSSProperties;
   numberClassName?: string;
-}) {
+} & Partial<ReturnType<typeof reveal>>) {
   return (
-    <span className={cn("grid place-items-center", className)} style={style}>
+    <span className={cn("grid place-items-center", className)} style={style} data-reveal={rest["data-reveal"]} data-reveal-line={rest["data-reveal-line"]}>
       <SpineGlyph name={name} className="col-start-1 row-start-1" />
       <span className={cn("col-start-1 row-start-1 text-micro", numberClassName)}>{n}</span>
     </span>
@@ -65,8 +70,8 @@ function ElfBox({ className, style }: { className?: string; style?: CSSPropertie
     <div className={cn("flex flex-col items-center gap-[7px]", className)} style={style}>
       <p className="text-micro whitespace-nowrap text-ink">x86-64 ELF · header bytes</p>
       <div className="flex h-[76px] w-[200px] flex-col gap-1 border border-ink bg-node-cream pt-2.5 pl-[9px]">
-        {elfBytes.map((row) => (
-          <p key={row} className="text-label whitespace-nowrap text-ink">
+        {elfBytes.map((row, i) => (
+          <p key={row} className="text-label w-fit whitespace-nowrap text-ink [--steps:23]" {...reveal("type", 200 + i * 260)}>
             {row}
           </p>
         ))}
@@ -132,12 +137,12 @@ export function HowItWorks() {
       {/* Header · in flow below 1024px, over the band from 1024px */}
       <div className="content relative z-10 flex flex-col gap-6 pt-(--section-pad) pb-12 md:gap-8 lg:absolute lg:inset-x-0 lg:top-0 lg:flex-row lg:items-start lg:justify-between lg:gap-12 lg:px-[min(120px,8.333vw)] lg:pt-[72px] lg:pb-0">
         <div className="flex min-w-0 flex-col gap-6 md:gap-8 lg:gap-[26px]">
-          <RunningHead className="text-ink">Autoresearch / How it works / 002</RunningHead>
-          <Heading id="how-it-works-title" size="l" className="text-ink lg:max-w-[640px]">
+          <RunningHead className="text-ink" {...reveal("fade")}>Autoresearch / How it works / 002</RunningHead>
+          <Heading id="how-it-works-title" size="l" className="text-ink lg:max-w-[640px]" {...reveal("rise", 80)}>
             Untrusted AI search.
           </Heading>
         </div>
-        <p className="text-lead max-w-[520px] text-ink-muted lg:mt-[52px] lg:w-[min(384px,26.667vw)] lg:max-w-none lg:shrink-0">
+        <p className="text-lead max-w-[520px] text-ink-muted lg:mt-[52px] lg:w-[min(384px,26.667vw)] lg:max-w-none lg:shrink-0" {...reveal("rise", 160)}>
           We separate finding a proof (hard, creative, parallelizable) from checking a proof (fast, deterministic,
           mathematically airtight).
         </p>
@@ -153,9 +158,9 @@ export function HowItWorks() {
 
         {/* Proof spine (3114:4132) */}
         <div role="img" aria-label={diagramLabel} className="pointer-events-none absolute inset-0">
-          <SpineLines className="absolute inset-x-0 top-0 h-[1808px] w-full" />
+          <SpineLines className="ar-spine-scroll absolute inset-x-0 top-0 h-[1808px] w-full" />
           <ElfBox className="absolute top-[216px] -translate-x-1/2" style={{ left: x(720) }} />
-          <SpineNode name="node01" n="01" className="absolute top-[399.5px]" style={{ left: at(720, 704.5) }} numberClassName="text-ink" />
+          <SpineNode name="node01" n="01" className="absolute top-[399.5px]" style={{ left: at(720, 704.5) }} {...reveal("pop", 0, SPINE_LINE)} numberClassName="text-ink" />
           <span className={cn(microInk, "absolute top-[399px] -translate-x-1/2")} style={{ left: x(856.5) }}>
             Lift
           </span>
@@ -166,7 +171,7 @@ export function HowItWorks() {
           >
             Lifted model · SSA IR
           </span>
-          <SpineNode name="node02" n="02" className="absolute top-[684px]" style={{ left: at(720, 704) }} numberClassName="text-ink" />
+          <SpineNode name="node02" n="02" className="absolute top-[684px]" style={{ left: at(720, 704) }} {...reveal("pop", 0, SPINE_LINE)} numberClassName="text-ink" />
           <Legend className="absolute top-[780px]" style={{ left: x(120) }} />
           {/* Sits on the paper step above the panel; wraps to two lines once the fan leaves it less than 100px */}
           <span
@@ -177,14 +182,14 @@ export function HowItWorks() {
           </span>
           <Glyph name="rejectLeft" ax={636.8} left={631.8} top={985.05} />
           <Glyph name="rejectRight" ax={803.2} left={798.2} top={985.05} />
-          <SpineNode name="node03" n="03" className="absolute top-[1072px]" style={{ left: at(720, 692) }} numberClassName="text-ink" />
+          <SpineNode name="node03" n="03" className="absolute top-[1072px]" style={{ left: at(720, 692) }} {...reveal("pop", 0, SPINE_LINE)} numberClassName="text-ink" />
           <span className="absolute top-[1080px] text-micro whitespace-nowrap text-white/95" style={{ right: x(120) }}>
             Machine-checked theorem
           </span>
           <span className="absolute top-[1110px] text-micro whitespace-nowrap text-white/80" style={{ right: x(120) }}>
             Re-run locally in seconds
           </span>
-          <SpineNode name="node04" n="04" className="absolute top-[1289px]" style={{ left: at(720, 704) }} numberClassName="text-white" />
+          <SpineNode name="node04" n="04" className="absolute top-[1289px]" style={{ left: at(720, 704) }} {...reveal("pop", 0, SPINE_LINE)} numberClassName="text-white" />
           <Glyph name="bracketLeft" ax={664} left={655} top={1479} />
           <Glyph name="bracketMid" ax={720} left={711} top={1479} />
           <Glyph name="bracketRight" ax={776} left={767} top={1479} />
@@ -193,17 +198,19 @@ export function HowItWorks() {
         <Cloud src={cloudPanelEdge} width={192} height={192} className="absolute top-[1628px] right-0 h-auto w-[128px] xl:top-[1564px] xl:w-[192px]" />
 
         {/* Steps */}
-        <StepBlock step={s1} tone="paper" idPrefix="d" className="absolute top-[340px]" style={{ left: x(120), width: stepWidth }} />
-        <StepBlock step={s2} tone="paper" idPrefix="d" className="absolute top-[600px]" style={{ right: x(120), width: stepWidth }} />
+        <StepBlock step={s1} tone="paper" idPrefix="d" className="absolute top-[340px]" style={{ left: x(120), width: stepWidth }} reveal={reveal()} />
+        <StepBlock step={s2} tone="paper" idPrefix="d" className="absolute top-[600px]" style={{ right: x(120), width: stepWidth }} reveal={reveal()} />
         <div className="absolute top-[986px] w-[380px]" style={{ left: x(120) }}>
-          <Heading as="p" size="l" className="text-white/95 !text-wrap">
+          <Heading as="p" size="l" className="text-white/95 !text-wrap" {...reveal()}>
             Trusted tiny kernel.
           </Heading>
         </div>
-        <StepBlock step={s3} tone="ink" idPrefix="d" className="absolute top-[1156px]" style={{ left: x(120), width: stepWidth }} />
-        <StepBlock step={s4} tone="ink" idPrefix="d" className="absolute top-[1228px]" style={{ right: x(120), width: stepWidth }} />
+        <StepBlock step={s3} tone="ink" idPrefix="d" className="absolute top-[1156px]" style={{ left: x(120), width: stepWidth }} reveal={reveal()} />
+        <StepBlock step={s4} tone="ink" idPrefix="d" className="absolute top-[1228px]" style={{ right: x(120), width: stepWidth }} reveal={reveal()} />
 
-        <Limits className="absolute top-[1534px]" style={{ left: x(120), width: `max(${x(608)}, 480px)` }} />
+        <div className="absolute top-[1534px]" style={{ left: x(120), width: `max(${x(608)}, 480px)` }} {...reveal("rise")}>
+          <Limits />
+        </div>
       </div>
 
       {/* ═════════ <1024px · stacked (derived, no design) ═════════ */}
@@ -269,14 +276,15 @@ function MobileStep({
       <div className="relative flex justify-center">
         <span
           aria-hidden
+          data-reveal="grow-y"
           className={cn(
             "absolute top-8 bottom-0 left-1/2 w-px -translate-x-1/2",
             tone === "ink" ? "bg-white/60" : "bg-[#3E4989]",
           )}
         />
-        <span className="relative">{node}</span>
+        <span className="relative" data-reveal="pop">{node}</span>
       </div>
-      <div>{children}</div>
+      <div data-reveal="rise">{children}</div>
     </li>
   );
 }

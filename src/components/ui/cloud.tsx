@@ -10,12 +10,15 @@ type CloudProps = {
   className?: string;
   priority?: boolean;
   style?: CSSProperties;
+  /** Scroll-reveal attributes (see `reveal()` in lib/motion). */
+  "data-reveal"?: string;
 };
 
 /** Decorative halftone cloud plate ("Cloud · …" frames in Figma). */
-export function Cloud({ src, width, height, className, priority, style }: CloudProps) {
+export function Cloud({ src, width, height, className, priority, style, ...rest }: CloudProps) {
   return (
     <Image
+      {...rest}
       src={src}
       alt=""
       aria-hidden

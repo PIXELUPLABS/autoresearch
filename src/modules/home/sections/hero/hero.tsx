@@ -4,6 +4,7 @@ import { Cloud } from "@/components/ui/cloud";
 import { TextLink } from "@/components/ui/text-link";
 import { WordmarkTag } from "@/components/ui/wordmark-tag";
 import { siteConfig } from "@/config/site";
+import { delay } from "@/lib/motion";
 import cloudPanelCorner from "./assets/cloud-panel-corner.png";
 import { CandidatesFigure } from "./candidates-figure";
 import { FigureLegend } from "./figure-legend";
@@ -27,24 +28,28 @@ export function Hero() {
       {/* ── Headline + lead ───────────────────────────────────── */}
       <div className="content flex flex-col gap-10 pt-14 pb-14 md:pt-20 lg:flex-row lg:items-start lg:justify-between lg:gap-12 lg:pb-[86px] xl:pt-[100px]">
         <div className="flex max-w-[620px] flex-col gap-8 xl:-ml-[13px]">
-          <h1 id="hero-title" className="text-headline-xl max-w-[505px] text-ink">
+          <h1 id="hero-title" className="ar-intro text-headline-xl max-w-[505px] text-ink" style={delay(100)}>
             Can AI prove software works on{" "}
             <span className="relative inline-block italic">
-              <span aria-hidden className="absolute -top-px -right-2.5 -bottom-2 -left-1 -z-10 bg-lime" />
+              <span
+                aria-hidden
+                className="ar-intro-wipe absolute -top-px -right-2.5 -bottom-2 -left-1 -z-10 bg-lime [--dur:0.9s]"
+                style={delay(650)}
+              />
               every input?
             </span>
           </h1>
-          <p className="text-micro text-ink">
+          <p className="ar-intro text-micro text-ink" style={delay(300)}>
             Open-source Lean 4 proofs | sha256sum binary proved | Real spec bugs found
           </p>
         </div>
 
         <div className="flex max-w-[384px] flex-col gap-7 lg:mt-1 lg:w-[384px] lg:shrink-0 xl:mr-0">
-          <p className="text-lead text-ink-muted">
+          <p className="ar-intro text-lead text-ink-muted" style={delay(220)}>
             We use AI agent swarms and an independent proof checker to prove that real compiled binaries meet
             their specs on every possible input.
           </p>
-          <div className="flex flex-col items-start gap-5">
+          <div className="ar-intro flex flex-col items-start gap-5" style={delay(340)}>
             <ButtonLink href={siteConfig.links.github} className="max-sm:w-full max-sm:justify-between">
               Inspect the Lean 4 proofs on GitHub
             </ButtonLink>
@@ -54,27 +59,27 @@ export function Hero() {
       </div>
 
       {/* ── Figure band · ≥1024px (from design) ───────────────── */}
-      <div className="frame hidden aspect-[1440/444] lg:block" aria-label="Figure: candidate proofs searched from the compiled binary converge on a theorem" role="img">
+      <div className="ar-hero-figure frame hidden aspect-[1440/444] lg:block" aria-label="Figure: candidate proofs searched from the compiled binary converge on a theorem" role="img">
         <Cloud
           src={cloudPanelCorner}
           width={256}
           height={128}
           priority
-          className="absolute h-auto"
-          style={{ left: x(816), top: y(-64), width: x(256) }}
+          className="ar-intro-fade absolute h-auto"
+          style={{ left: x(816), top: y(-64), width: x(256), ...delay(900) }}
         />
         {/* Ink panel bleeds to the viewport's left edge above 1440px */}
         <div
-          className="absolute inset-y-0 bg-ink"
-          style={{ left: "min(0px, calc((100% - 100vw) / 2))", right: x(BAND_W - 880) }}
+          className="ar-intro-wipe absolute inset-y-0 bg-ink [--dur:1.2s]"
+          style={{ left: "min(0px, calc((100% - 100vw) / 2))", right: x(BAND_W - 880), ...delay(150) }}
         />
         <div className="absolute" style={{ left: x(64), top: y(72), width: x(1376) }}>
           <CandidatesFigure className="block w-full" />
         </div>
 
         <div
-          className="absolute flex flex-col gap-2 border border-white/55 px-3.5 py-2.5"
-          style={{ left: x(64.5), top: y(186), width: x(279) }}
+          className="ar-intro absolute flex flex-col gap-2 border border-white/55 px-3.5 py-2.5"
+          style={{ left: x(64.5), top: y(186), width: x(279), ...delay(450) }}
         >
           <p className="text-micro text-white/70">x86-64 ELF</p>
           <p className="font-sans text-[18px] leading-[1.1] tracking-[-0.03em] text-white">
@@ -82,18 +87,18 @@ export function Hero() {
           </p>
         </div>
 
-        <FigureLegend className="absolute gap-12" style={{ left: x(64), top: y(387) }} />
+        <FigureLegend className="ar-intro-fade absolute gap-12" style={{ left: x(64), top: y(387), ...delay(1500) }} />
 
-        <div className="absolute flex flex-col gap-3 text-ink" style={{ left: x(1124), top: y(188) }}>
+        <div className="ar-intro absolute flex flex-col gap-3 text-ink" style={{ left: x(1124), top: y(188), ...delay(2400) }}>
           <p className="font-mono text-[34px] leading-[40px] font-medium">Theorem</p>
           <p className="text-micro">Every input · Lean 4 kernel</p>
         </div>
 
-        <WordmarkTag className="absolute" style={{ left: x(756), top: y(364) }} />
+        <WordmarkTag className="ar-intro-wipe absolute [--dur:0.8s]" style={{ left: x(756), top: y(364), ...delay(2600) }} />
       </div>
 
       {/* ── Figure band · <1024px (derived, no design) ────────── */}
-      <div className="lg:hidden" role="img" aria-label="Figure: candidate proofs searched from the compiled binary converge on a theorem">
+      <div className="ar-hero-figure lg:hidden" role="img" aria-label="Figure: candidate proofs searched from the compiled binary converge on a theorem">
         {/* Cloud tucks half under the panel, hiding its baked-in paper corner */}
         <div className="relative">
           <Cloud
@@ -104,7 +109,7 @@ export function Hero() {
           />
         </div>
         <div className="relative bg-ink px-(--content-inset) pt-14 pb-6 md:pt-20">
-          <div className="relative flex max-w-[279px] flex-col gap-2 border border-white/55 px-3.5 py-2.5">
+          <div className="ar-intro relative flex max-w-[279px] flex-col gap-2 border border-white/55 px-3.5 py-2.5" style={delay(450)}>
             <p className="text-micro text-white/70">x86-64 ELF</p>
             <p className="font-sans text-[18px] leading-[1.1] tracking-[-0.03em] text-white">
               The compiled sha256sum binary
@@ -119,13 +124,13 @@ export function Hero() {
           <div className="w-[49.4%] bg-ink px-(--content-inset) pt-4 pb-8">
             <FigureLegend className="flex-col items-start gap-2.5" />
           </div>
-          <div className="flex flex-col items-end gap-3 pt-4 pr-(--content-inset) text-right">
+          <div className="ar-intro flex flex-col items-end gap-3 pt-4 pr-(--content-inset) text-right" style={delay(2400)}>
             <p className="font-mono text-[24px] leading-normal font-medium md:text-[34px]">Theorem</p>
             <p className="text-micro">Every input · Lean 4 kernel</p>
           </div>
         </div>
         <div className="content flex justify-end pt-8 pb-12">
-          <WordmarkTag />
+          <WordmarkTag className="ar-intro-wipe [--dur:0.8s]" style={delay(2600)} />
         </div>
       </div>
     </Section>

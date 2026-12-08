@@ -32,13 +32,13 @@ export function ButtonLink({ variant = "primary", showMark = true, className, ch
     <Link
       {...props}
       className={cn(
-        "inline-flex items-center gap-3 font-mono text-[12px] leading-[14px] uppercase whitespace-nowrap transition-colors",
+        "group/button inline-flex items-center gap-3 font-mono text-[12px] leading-[14px] uppercase whitespace-nowrap transition-[background-color,translate] duration-200 active:translate-y-px",
         v.box,
         className,
       )}
     >
       {children}
-      {showMark && <Mark tone={v.mark} />}
+      {showMark && <Mark tone={v.mark} className="transition-transform duration-300 ease-(--ease-out) group-hover/button:translate-x-[3px] group-focus-visible/button:translate-x-[3px]" />}
     </Link>
   );
 }

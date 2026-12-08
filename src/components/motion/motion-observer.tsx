@@ -1,0 +1,88 @@
+"use client";
+
+import { useEffect } from "react";
+
+declare global {
+  interface Window {
+    __arMotion?: boolean;
+  }
+}
+
+const SELECTOR = "[data-reveal],[data-draw]";
+
+/**
+ * Marks `[data-reveal]` / `[data-draw]` elements `data-inview` once they
+ * scroll into view (once only). Elements already scrolled past (anchor
+ * jumps, restored scroll, fast flings) are marked too.
+ * Mounted last in the page tree so it runs only after the page hydrated:
+ * the attributes it adds would otherwise fail React's hydration check.
+ * Also normalises the stroke-only paths inside `[data-draw]` figures to
+ * `pathLength="1"` so CSS can draw them in.
+ */
+export function MotionObserver() {
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!root.hasAttribute("data-motion")) return;
+    window.__arMotion = true;
+
+    document.querySelectorAll<SVGPathElement>("[data-draw] path").forEach((path) => {
+      const fill = path.getAttribute("fill");
+      if (path.getAttribute("stroke") && (!fill || fill === "none")) path.setAttribute("pathLength", "1");
+    });
+
+    const observers = new Map<string, IntersectionObserver>();
+    const observerFor = (line: string) => {
+      let io = observers.get(line);
+      if (!io) {
+        io = new IntersectionObserver(
+          (entries, self) => {
+            for (const entry of entries) {
+              const passed = entry.boundingClientRect.bottom < 0;
+              if (entry.isIntersecting || passed) {
+                entry.target.setAttribute("data-inview", "");
+                self.unobserve(entry.target);
+              }
+            }
+          },
+          { rootMargin: `0px 0px -${line}% 0px` },
+        );
+        observers.set(line, io);
+      }
+      return io;
+    };
+
+    const pending = new Set<Element>();
+    document.querySelectorAll(SELECTOR).forEach((el) => {
+      if (el.hasAttribute("data-inview")) return;
+      pending.add(el);
+      observerFor(el.getAttribute("data-reveal-line") ?? "8").observe(el);
+    });
+
+    // A jump (anchor link, fast fling) can carry an element from below the
+    // viewport to above it without it ever intersecting: reveal those too.
+    let frame = 0;
+    const sweep = () => {
+      frame = 0;
+      for (const el of pending) {
+        if (el.hasAttribute("data-inview")) pending.delete(el);
+        else if (el.getBoundingClientRect().bottom < 0) {
+          el.setAttribute("data-inview", "");
+          pending.delete(el);
+        }
+      }
+      if (!pending.size) window.removeEventListener("scroll", onScroll);
+    };
+    const onScroll = () => {
+      frame ||= requestAnimationFrame(sweep);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      observers.forEach((io) => io.disconnect());
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return null;
+}

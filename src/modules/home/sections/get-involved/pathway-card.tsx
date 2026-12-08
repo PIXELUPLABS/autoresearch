@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useId, useRef, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { usePathway } from "./pathway-context";
 import { Arrow, CollaboratorsFigure, JobSeekersFigure, ResearchersFigure } from "./pathway-figures";
 
 /*
@@ -62,10 +63,12 @@ const PATHWAYS: Pathway[] = [
 
 /** Full-width ink CTA at the foot of the card (Figma "Button · …"). */
 const ctaClass =
-  "flex w-full items-center justify-center gap-3 bg-ink px-5 py-[13px] text-center font-mono text-[15px] leading-[18px] font-medium tracking-[0.02em] text-white uppercase transition-colors hover:bg-ink-brown max-md:text-[13px]";
+  "group/cta flex w-full items-center justify-center gap-3 bg-ink px-5 py-[13px] text-center font-mono text-[15px] leading-[18px] font-medium tracking-[0.02em] text-white uppercase transition-colors hover:bg-ink-brown max-md:text-[13px]";
 
-export function PathwayCard({ className }: { className?: string }) {
-  const [active, setActive] = useState(0);
+type PathwayCardProps = { className?: string; "data-reveal"?: string; style?: CSSProperties };
+
+export function PathwayCard({ className, ...rest }: PathwayCardProps) {
+  const { active, setActive } = usePathway();
   const tabsRef = useRef<Array<HTMLButtonElement | null>>([]);
   const baseId = useId();
 
@@ -91,7 +94,7 @@ export function PathwayCard({ className }: { className?: string }) {
   };
 
   return (
-    <div className={cn("relative bg-paper", className)}>
+    <div {...rest} className={cn("relative bg-paper", className)}>
       {/* ── Tabs ─────────────────────────────────────────────── */}
       <div
         role="tablist"
@@ -135,7 +138,7 @@ export function PathwayCard({ className }: { className?: string }) {
           aria-labelledby={`${baseId}-tab-${p.key}`}
           hidden={i !== active}
           tabIndex={0}
-          className="focus-visible:-outline-offset-2"
+          className="ar-panel focus-visible:-outline-offset-2"
         >
           {/* Header */}
           <div className="flex items-start justify-between gap-4 border-b border-ink p-5 max-sm:flex-col max-sm:gap-2 font-mono text-[14px] leading-[17px] font-medium text-ink uppercase">
@@ -148,7 +151,9 @@ export function PathwayCard({ className }: { className?: string }) {
 
           {/* Item */}
           <div className="flex items-start gap-4 border-b border-ink p-5 md:gap-5">
-            <div className="size-[88px] shrink-0 overflow-clip bg-node-cream md:size-[110px]">{p.figure}</div>
+            <div className="size-[88px] shrink-0 overflow-clip bg-node-cream md:size-[110px]" data-draw style={{ "--dur": "1s" } as CSSProperties}>
+              {p.figure}
+            </div>
             <div className="flex min-w-0 flex-1 flex-col gap-3.5 pt-1 md:pt-2.5">
               <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                 <p className="font-mono text-[16px] leading-[19px] font-medium tracking-[0.02em] text-ink uppercase">
@@ -184,13 +189,13 @@ export function PathwayCard({ className }: { className?: string }) {
               {p.key === "collaborators" ? (
                 <a href="mailto:founders@autoresearch.inc" className={ctaClass}>
                   Email founders@autoresearch.inc
-                  <Arrow size={18} className="shrink-0" />
+                  <Arrow size={18} className="shrink-0 transition-transform duration-300 ease-(--ease-out) group-hover/cta:translate-x-[3px]" />
                 </a>
               ) : (
                 /* TODO: careers URL not supplied yet. */
                 <Link href="#" className={ctaClass}>
                   See open technical roles
-                  <Arrow size={18} className="shrink-0" />
+                  <Arrow size={18} className="shrink-0 transition-transform duration-300 ease-(--ease-out) group-hover/cta:translate-x-[3px]" />
                 </Link>
               )}
             </>
@@ -231,7 +236,7 @@ function ResearchersForm({ body }: { body: string }) {
       </div>
       <button type="submit" className={ctaClass}>
         Get new research notes by email
-        <Arrow size={18} className="shrink-0" />
+        <Arrow size={18} className="shrink-0 transition-transform duration-300 ease-(--ease-out) group-hover/cta:translate-x-[3px]" />
       </button>
     </form>
   );

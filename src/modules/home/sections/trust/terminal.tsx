@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { cn } from "@/lib/cn";
+import { reveal } from "@/lib/motion";
 import greenPlate from "./assets/green-plate.png";
 
 /* Continuation lines are indented with padding (not spaces) so they wrap cleanly on phones. */
@@ -18,7 +19,7 @@ const commands = [
  */
 export function Terminal({ className }: { className?: string }) {
   return (
-    <figure className={cn("relative overflow-clip bg-signal-green", className)}>
+    <figure className={cn("relative overflow-clip bg-signal-green", className)} {...reveal()}>
       <Image
         src={greenPlate}
         alt=""
@@ -31,15 +32,22 @@ export function Terminal({ className }: { className?: string }) {
         <figcaption className="text-micro text-white/80">Run it yourself</figcaption>
         <pre className="text-code whitespace-pre-wrap text-white [overflow-wrap:anywhere]">
           <code>
-            {commands.map((line) => (
-              <span key={line} className={cn("block", !line.startsWith("$") && "pl-[4ch]")}>
+            {commands.map((line, i) => (
+              <span
+                key={line}
+                className={cn("block w-fit", !line.startsWith("$") && "pl-[4ch]")}
+                {...reveal("type", 350 + i * 380)}
+              >
                 {line}
+                {i === commands.length - 1 && (
+                  <span aria-hidden className="ar-cursor ml-[1ch] inline-block h-[1.1em] w-[0.6ch] translate-y-[0.2em] bg-white/90" />
+                )}
               </span>
             ))}
           </code>
         </pre>
         <div aria-hidden className="min-h-4 flex-1" />
-        <p className="flex items-start gap-2 text-micro text-white/95">
+        <p className="flex items-start gap-2 text-micro text-white/95" {...reveal("fade", 350 + commands.length * 380)}>
           <span aria-hidden className="mt-[3.5px] size-1.5 shrink-0 bg-white" />
           make check compiles every Lean library module
         </p>

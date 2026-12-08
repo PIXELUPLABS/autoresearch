@@ -1,3 +1,4 @@
+import { MotionObserver } from "@/components/motion/motion-observer";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { GetInvolved } from "./sections/get-involved";
 import { Hero } from "./sections/hero";
@@ -21,6 +22,8 @@ export function HomePage() {
         <GetInvolved />
       </main>
       <SiteFooter />
+      {/* Last in the page tree: its effect runs once the page has hydrated */}
+      <MotionObserver />
     </>
   );
 }

@@ -1,0 +1,223 @@
+/* ------------------------------------------------------------------
+ * Motion · subtle, one-shot, and off when reduced motion is requested.
+ * Helpers and the system overview: src/lib/motion.ts.
+ * `--rd` is the per-element delay, `--dur` an optional duration.
+ * ------------------------------------------------------------------ */
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@keyframes ar-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+}
+@keyframes ar-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ar-wipe-x {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes ar-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ar-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+}
+@keyframes ar-lock {
+  from {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+@keyframes ar-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes ar-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes ar-march {
+  to {
+    background-position: 12.5px 0;
+  }
+}
+@keyframes ar-spine {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes ar-panel {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+}
+
+/* ── Load intros (no JS needed) ─────────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .ar-intro {
+    animation: ar-rise var(--dur, 1s) var(--ease-out) var(--rd, 0ms) both;
+  }
+  .ar-intro-fade {
+    animation: ar-fade var(--dur, 1s) ease var(--rd, 0ms) both;
+  }
+  .ar-intro-wipe {
+    animation: ar-wipe-x var(--dur, 1.1s) var(--ease-in-out) var(--rd, 0ms) both;
+  }
+
+  /* Hero figure: binary → candidate proofs → checked → theorem */
+  .ar-hero-figure path[pathLength] {
+    stroke-dasharray: 1;
+    animation: ar-draw var(--dur, 1s) var(--ease-in-out) var(--rd, 0ms) both;
+  }
+  .ar-hero-figure [data-part="fan"] {
+    --rd: 650ms;
+    --dur: 900ms;
+  }
+  .ar-hero-figure [data-part="rays"] {
+    --rd: 1250ms;
+    --dur: 800ms;
+  }
+  .ar-hero-figure [data-part="converge"] {
+    --rd: 1700ms;
+    --dur: 700ms;
+  }
+  .ar-hero-figure [data-part="theorem"] {
+    --rd: 2350ms;
+    --dur: 1000ms;
+  }
+  .ar-hero-figure [data-part="cand"] path {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ar-pop 0.6s var(--ease-out) var(--rd, 0ms) both;
+  }
+  /* The "searching" candidate keeps searching: its hatch breathes */
+  .ar-hero-figure [data-part="cand"][data-searching] path {
+    animation:
+      ar-pop 0.6s var(--ease-out) var(--rd, 0ms) both,
+      ar-pulse 2.6s ease-in-out calc(var(--rd, 0ms) + 1.6s) infinite;
+  }
+  .ar-hero-figure [data-part="lock"] path {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ar-lock 0.8s var(--ease-out) 2100ms both;
+  }
+  .ar-hero-figure [data-part="core"] path {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ar-pop 0.5s var(--ease-out) 2300ms both;
+  }
+}
+
+/* ── Scroll reveals (opted in by the boot script) ───────────────── */
+html[data-motion] [data-reveal] {
+  transition:
+    opacity 0.9s var(--ease-out) var(--rd, 0ms),
+    transform 0.9s var(--ease-out) var(--rd, 0ms),
+    clip-path 1.1s var(--ease-in-out) var(--rd, 0ms);
+}
+html[data-motion] [data-reveal]:not([data-inview]) {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+html[data-motion] [data-reveal="fade"]:not([data-inview]) {
+  transform: none;
+}
+html[data-motion] [data-reveal="pop"]:not([data-inview]) {
+  transform: scale(0.8);
+}
+html[data-motion] [data-reveal="wipe"],
+html[data-motion] [data-reveal="type"] {
+  clip-path: inset(0 0 0 0);
+}
+html[data-motion] [data-reveal="wipe"]:not([data-inview]),
+html[data-motion] [data-reveal="type"]:not([data-inview]) {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 100% 0 0);
+}
+/* Typed: the wipe advances in character-sized steps */
+html[data-motion] [data-reveal="type"] {
+  transition: clip-path var(--dur, 0.6s) steps(var(--steps, 24), end) var(--rd, 0ms);
+}
+html[data-motion] [data-reveal="grow-y"] {
+  transform-origin: top;
+  transition: transform 1.2s var(--ease-in-out) var(--rd, 0ms);
+}
+html[data-motion] [data-reveal="grow-y"]:not([data-inview]) {
+  opacity: 1;
+  transform: scaleY(0);
+}
+
+/* Figures that draw in: stroke-only paths are drawn, filled shapes pop.
+ * `animation` (not transition) so a figure redraws when it is re-shown. */
+html[data-motion] [data-draw]:not([data-inview]) path {
+  opacity: 0;
+}
+html[data-motion] [data-draw][data-inview] path[pathLength] {
+  stroke-dasharray: 1;
+  animation: ar-draw var(--dur, 1.3s) var(--ease-in-out) var(--rd, 0ms) both;
+}
+html[data-motion] [data-draw][data-inview] path:not([pathLength]) {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ar-pop 0.7s var(--ease-out) calc(var(--rd, 0ms) + var(--dur, 1.3s) * 0.45) both;
+}
+
+/* Proof spine: draws down the page with the scroll where supported */
+@supports (animation-timeline: view()) {
+  html[data-motion] .ar-spine-scroll {
+    animation: ar-spine linear both;
+    animation-timeline: view();
+    animation-range: cover 35vh cover calc(35vh + 1808px);
+  }
+}
+
+/* ── Small loops and panel switches ──────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .ar-cursor {
+    animation: ar-blink 1.1s steps(1, end) infinite;
+  }
+  .ar-march {
+    animation: ar-march 1.6s linear infinite;
+  }
+  .ar-panel {
+    animation: ar-panel 0.5s var(--ease-out) both;
+  }
+}
+
+/* Text that belongs to a drawn figure fades in once the lines are down */
+html[data-motion] [data-draw] [data-draw-after] {
+  transition: opacity 0.8s ease calc(var(--rd, 0ms) + var(--dur, 1.3s) * 0.7);
+}
+html[data-motion] [data-draw]:not([data-inview]) [data-draw-after] {
+  opacity: 0;
+}

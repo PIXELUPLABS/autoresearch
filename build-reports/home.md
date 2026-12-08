@@ -31,7 +31,7 @@
 - **Season Mix Italic** file is missing, so "every input?" uses a synthesized italic. Season Sans **Bold** is also missing, so the logo uses SemiBold. A Paper Mono **SemiBold** is needed for the 10px tags, which use Medium for now.
 - **Real URLs:** the nav "Blog", the LinkedIn links, careers, legal and the blog are `#`. The generic GitHub CTA points to `https://github.com/` (set it in `src/config/site.ts`).
 - **Researchers email form:** it doesn't submit anywhere yet; it needs a mailing-list endpoint.
-- **Motion:** none specified, so the page is built static.
+- **Motion:** Figma specifies none. A subtle motion layer was added on request; see "Motion" in `CLAUDE.md`. It was checked in headless Chromium at 1440 and 375 (no console errors, no horizontal overflow), with reduced motion on, and with JS off. The scroll-drawn spine needs `animation-timeline` (Chrome/Edge, Safari 26). Firefox shows the spine fully drawn.
 
 ## Not verified
 - Real-device iOS Safari (only WebKit in Playwright).

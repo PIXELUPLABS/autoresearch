@@ -4,11 +4,17 @@ import { spinePieces } from "./proof-spine-data";
 export type SpinePieceName = keyof typeof spinePieces;
 
 /** One rigid piece of the proof spine (node, bracket, reject mark…) at 1:1 Figma size. */
-export function SpineGlyph({ name, className, style }: { name: SpinePieceName; className?: string; style?: CSSProperties }) {
+export function SpineGlyph({
+  name,
+  className,
+  style,
+  ...rest
+}: { name: SpinePieceName; className?: string; style?: CSSProperties; "data-reveal"?: string; "data-reveal-line"?: string }) {
   const { box, paths } = spinePieces[name];
   const [x, y, w, h] = box;
   return (
     <svg
+      {...rest}
       aria-hidden
       width={w}
       height={h}

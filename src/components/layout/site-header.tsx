@@ -6,6 +6,7 @@ import { siteConfig } from "@/config/site";
 import { ButtonLink } from "@/components/ui/button";
 import { Logo } from "@/components/ui/logo";
 import { cn } from "@/lib/cn";
+import { delay } from "@/lib/motion";
 
 /**
  * Figma "Header" (3114:4379): 56px bar over the hero, logo · centred nav ·
@@ -26,7 +27,7 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header className="absolute inset-x-0 top-0 z-30">
+    <header className="ar-intro-fade absolute inset-x-0 top-0 z-30 [--dur:0.8s]">
       <div className="frame flex h-14 items-center justify-between pl-(--content-inset) pr-(--frame-inset)">
         <Link href="/" aria-label="Autoresearch home" className="relative z-10">
           <Logo />
@@ -38,7 +39,7 @@ export function SiteHeader() {
               <li key={item.label}>
                 <Link
                   href={item.href}
-                  className="font-mono text-[12px] leading-[14px] tracking-[0.06em] text-ink uppercase transition-opacity hover:opacity-60"
+                  className="relative font-mono text-[12px] leading-[14px] tracking-[0.06em] text-ink uppercase after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:origin-right after:scale-x-0 after:bg-ink after:transition-transform after:duration-300 after:ease-(--ease-out) hover:after:origin-left hover:after:scale-x-100 focus-visible:after:origin-left focus-visible:after:scale-x-100"
                 >
                   {item.label}
                 </Link>
@@ -76,8 +77,8 @@ export function SiteHeader() {
       >
         <nav aria-label="Mobile" className="flex h-full flex-col justify-between px-(--content-inset) pt-10 pb-8">
           <ul className="flex flex-col">
-            {siteConfig.nav.map((item) => (
-              <li key={item.label} className="border-b border-ink/14">
+            {siteConfig.nav.map((item, i) => (
+              <li key={item.label} className="ar-intro border-b border-ink/14 [--dur:0.7s]" style={delay(60 + i * 50)}>
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
@@ -88,7 +89,7 @@ export function SiteHeader() {
               </li>
             ))}
           </ul>
-          <ButtonLink variant="lime" href={siteConfig.links.github} className="w-full justify-between">
+          <ButtonLink variant="lime" href={siteConfig.links.github} className="ar-intro w-full justify-between [--dur:0.7s]" style={delay(280)}>
             Inspect Silmaril on GitHub
           </ButtonLink>
         </nav>

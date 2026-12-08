@@ -9,13 +9,19 @@ type StepBlockProps = {
   idPrefix: string;
   className?: string;
   style?: CSSProperties;
+  /** Scroll-reveal props from `reveal()`; its delay merges into `style`. */
+  reveal?: { "data-reveal": string; style?: CSSProperties };
 };
 
 /** One step: "Step 0n" label, h3, optional dashed tag, Input / Process / Output list with hairlines. */
-export function StepBlock({ step, tone, idPrefix, className, style }: StepBlockProps) {
+export function StepBlock({ step, tone, idPrefix, className, style, reveal }: StepBlockProps) {
   const onInk = tone === "ink";
   return (
-    <article className={cn("flex flex-col gap-2.5", className)} style={style} aria-labelledby={`how-it-works-${idPrefix}-step-${step.n}`}>
+    <article
+      className={cn("flex flex-col gap-2.5", className)}
+      data-reveal={reveal?.["data-reveal"]}
+      style={{ ...reveal?.style, ...style }}
+      aria-labelledby={`how-it-works-${idPrefix}-step-${step.n}`}>
       <p className={cn("text-micro", onInk ? "text-white/80" : "text-ink")}>Step {step.n}</p>
       <h3 id={`how-it-works-${idPrefix}-step-${step.n}`} className={cn("text-headline-s", onInk ? "text-white/95" : "text-ink")}>
         {step.title}

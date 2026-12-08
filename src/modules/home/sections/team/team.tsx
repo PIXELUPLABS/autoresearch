@@ -5,6 +5,7 @@ import { Heading } from "@/components/ui/heading";
 import { RunningHead } from "@/components/ui/running-head";
 import { TextLink } from "@/components/ui/text-link";
 import { cn } from "@/lib/cn";
+import { reveal } from "@/lib/motion";
 import cloudEdge from "./assets/cloud-edge.png";
 import portraitJad from "./assets/portrait-jad.png";
 import portraitKaran from "./assets/portrait-karan.png";
@@ -72,7 +73,7 @@ const inkTexture =
 
 function PersonCard({ person, index }: { person: Person; index: number }) {
   return (
-    <li className={cn("@container relative", stagger[index])}>
+    <li className={cn("group/person @container relative", stagger[index])}>
       {/* Ink block: from 240/416 down the portrait to the card bottom */}
       <div
         aria-hidden
@@ -83,13 +84,15 @@ function PersonCard({ person, index }: { person: Person; index: number }) {
         )}
         style={{ top: "calc(100cqw * 240 / 352)" }}
       />
-      <div className="flex flex-col gap-6 pb-12 lg:min-h-[calc(100cqw*740/352)]">
+      <div className="flex flex-col gap-6 pb-12 lg:min-h-[calc(100cqw*740/352)]" {...reveal("rise", index * 120)}>
+        <div className="overflow-clip">
         <Image
           src={person.portrait}
           alt={`Portrait placeholder for ${person.name}`}
           sizes="(min-width: 1440px) 352px, (min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
-          className="block h-auto w-full"
+          className="block h-auto w-full transition-transform duration-700 ease-(--ease-out) group-hover/person:scale-[1.03]"
         />
+        </div>
         <div className="flex flex-col items-start">
           <h3 className="text-headline-s text-white/95">{person.name}</h3>
           <p className="mt-2 text-micro text-white/80">{person.role}</p>
@@ -118,12 +121,12 @@ export function Team() {
         {/* ── Header ─────────────────────────────────────────── */}
         <div className="content flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
           <div className="flex flex-col gap-[26px]">
-            <RunningHead className="text-ink">Autoresearch / team / 004</RunningHead>
-            <Heading id="team-title" size="l" className="max-w-[760px] text-ink lg:text-wrap">
+            <RunningHead className="text-ink" {...reveal("fade")}>Autoresearch / team / 004</RunningHead>
+            <Heading id="team-title" size="l" className="max-w-[760px] text-ink lg:text-wrap" {...reveal("rise", 80)}>
               Built by formal methods researchers and systems engineers.
             </Heading>
           </div>
-          <p className="text-lead max-w-[384px] text-ink-muted lg:mt-[52px] lg:w-[384px] lg:shrink-0">
+          <p className="text-lead max-w-[384px] text-ink-muted lg:mt-[52px] lg:w-[384px] lg:shrink-0" {...reveal("rise", 160)}>
             We combine formal verification research, category-theoretic compiler foundations, and distributed
             systems engineering into one lab.
           </p>

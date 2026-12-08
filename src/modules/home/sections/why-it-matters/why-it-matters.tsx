@@ -3,6 +3,7 @@ import { Section } from "@/components/layout/section";
 import { Cloud } from "@/components/ui/cloud";
 import { RunningHead } from "@/components/ui/running-head";
 import { cn } from "@/lib/cn";
+import { reveal } from "@/lib/motion";
 import tileCloud from "./assets/tile-cloud.png";
 import { ChartsFigure } from "./charts-figure";
 import { ProofDagFigure } from "./proof-dag-figure";
@@ -37,7 +38,7 @@ type Label = {
 };
 
 function TileLabels({ labels, className }: { labels: Label[]; className?: string }) {
-  return labels.map((l) => {
+  return <div data-draw-after className="absolute inset-0">{labels.map((l) => {
     const style: CSSProperties = { top: `${(l.y / TILE_H) * 100}%` };
     if (l.anchor === "right") style.right = `${((TILE_W - l.x - l.w) / TILE_W) * 100}%`;
     else if (l.anchor === "center") {
@@ -53,7 +54,7 @@ function TileLabels({ labels, className }: { labels: Label[]; className?: string
         {l.text}
       </span>
     );
-  });
+  })}</div>;
 }
 
 const chartLabels: Label[] = [
@@ -159,14 +160,14 @@ export function WhyItMatters() {
   return (
     <Section id="why-it-matters" labelledBy="why-it-matters-title">
       <div className="content pt-(--section-pad) pb-14 lg:pb-[59px]">
-        <RunningHead className="text-ink">Autoresearch / Why it matters / 001</RunningHead>
+        <RunningHead className="text-ink" {...reveal("fade")}>Autoresearch / Why it matters / 001</RunningHead>
 
         {/* ── Header row ─────────────────────────────────────── */}
         <div className="mt-[26px] flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
-          <h2 id="why-it-matters-title" className="text-headline-l max-w-[640px] text-ink">
+          <h2 id="why-it-matters-title" className="text-headline-l max-w-[640px] text-ink" {...reveal("rise", 80)}>
             Why verification breaks at real software scale.
           </h2>
-          <p className="text-lead max-w-[384px] text-ink-muted lg:mt-3 lg:w-[384px] lg:shrink-0">
+          <p className="text-lead max-w-[384px] text-ink-muted lg:mt-3 lg:w-[384px] lg:shrink-0" {...reveal("rise", 160)}>
             AI now writes code and finds exploits faster than people can read or patch them. When plausible code is
             cheap, proving what is true becomes the bottleneck. Yet formal verification has stayed stuck on small
             academic kernels, held back by three barriers:
@@ -175,13 +176,15 @@ export function WhyItMatters() {
 
         {/* ── Barrier columns ────────────────────────────────── */}
         <ol className="mt-12 grid grid-cols-1 gap-y-14 md:grid-cols-2 md:gap-x-8 lg:mt-9 lg:grid-cols-[repeat(3,29.3334%)] lg:items-start lg:gap-x-[5.3333%]">
-          {barriers.map((b) => (
-            <li key={b.n} className={cn("flex max-w-[480px] flex-col md:max-w-none", b.offset)}>
+          {barriers.map((b, i) => (
+            <li key={b.n} className={cn("group/barrier flex max-w-[480px] flex-col md:max-w-none", b.offset)} {...reveal("rise", i * 120)}>
               <figure className="flex flex-col gap-3.5">
                 <div
                   className="relative aspect-[352/304] w-full"
                   role="img"
                   aria-label={`Figure: ${b.figureLabel}`}
+                  data-draw
+                  style={{ "--rd": `${250 + i * 120}ms` } as CSSProperties}
                 >
                   <div aria-hidden className="contents">
                     {b.tile}
@@ -201,7 +204,7 @@ export function WhyItMatters() {
         </ol>
 
         {/* ── Index ──────────────────────────────────────────── */}
-        <ul className="mt-14 flex flex-col gap-[3px] text-micro text-ink lg:-mt-[9px]">
+        <ul className="mt-14 flex flex-col gap-[3px] text-micro text-ink lg:-mt-[9px]" {...reveal("fade")}>
           <li>[01 / Spec]</li>
           <li>[02 / Compiler]</li>
           <li>[03 / Reuse]</li>

@@ -4,6 +4,7 @@ import { Heading } from "@/components/ui/heading";
 import { RunningHead } from "@/components/ui/running-head";
 import { TextLink } from "@/components/ui/text-link";
 import { siteConfig } from "@/config/site";
+import { reveal } from "@/lib/motion";
 import cloudEdge from "./assets/cloud-edge.png";
 import { Terminal } from "./terminal";
 
@@ -61,15 +62,16 @@ export function Trust() {
           <div aria-hidden className="absolute top-16 bottom-32 left-full hidden w-[8.889cqw] bg-ink lg:block" />
 
           <div className="relative flex flex-col pt-14 pb-14 pl-(--content-inset) pr-(--content-inset) md:pb-16 lg:pr-0 lg:pb-[157px]">
-            <RunningHead className="text-white/80">Autoresearch / trust &amp; open science / 005</RunningHead>
-            <Heading id="trust-title" size="xl" className="mt-[30px] max-w-[640px] text-white/95">
+            <RunningHead className="text-white/80" {...reveal("fade")}>Autoresearch / trust &amp; open science / 005</RunningHead>
+            <Heading id="trust-title" size="xl" className="mt-[30px] max-w-[640px] text-white/95" {...reveal("rise", 80)}>
               Verify our claims without trusting us.
             </Heading>
 
             <ul className="mt-12 flex flex-col lg:mt-[79px] lg:w-[calc(100cqw-2*var(--content-inset)-440px-48px)] xl:w-[calc(100cqw-2*var(--content-inset)-440px-80px)]">
-              {pillars.map((pillar) => (
+              {pillars.map((pillar, i) => (
                 <li
                   key={pillar.title}
+                  {...reveal("rise", i * 100)}
                   className="flex flex-col gap-2 border-t border-white/20 pt-[18px] pb-5 md:flex-row md:gap-6 lg:flex-col lg:gap-2 xl:flex-row xl:gap-6"
                 >
                   <div className="flex shrink-0 gap-2.5 md:w-[232px]">
@@ -102,7 +104,7 @@ export function Trust() {
             className="absolute top-6 right-0 h-auto w-[200px] md:top-8 md:w-[280px] lg:hidden"
           />
           <Terminal className="relative w-full max-w-[440px] md:min-h-[312px] lg:absolute lg:top-[400px] lg:right-(--content-inset) lg:w-[440px]" />
-          <ul className="mt-6 flex flex-col gap-[3px] text-micro text-ink lg:absolute lg:top-[760px] lg:left-[75.556cqw] lg:mt-0">
+          <ul className="mt-6 flex flex-col gap-[3px] text-micro text-ink lg:absolute lg:top-[760px] lg:left-[75.556cqw] lg:mt-0" {...reveal("fade", 200)}>
             {index.map((item) => (
               <li key={item}>{item}</li>
             ))}

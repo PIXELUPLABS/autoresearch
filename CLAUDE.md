@@ -101,6 +101,24 @@ public/textures/       paper ground textures (CSS backgrounds)
 | Headline styles | `components/ui/heading.tsx` | `size="xl|l|m|s"` |
 | Cloud plates | `components/ui/cloud.tsx` | `next/image` wrapper |
 
+## Motion
+
+Subtle and one-shot. Everything is off under `prefers-reduced-motion`, and all content is visible without JS.
+
+- **Files:** `src/lib/motion.ts` (helpers and boot script), `src/app/motion.css` (keyframes and rules), `src/components/motion/` (`MotionObserver`, mounted last in `home-page.tsx` so it runs after hydration; `InlineScript`).
+- **Load intros** (header, hero): CSS classes `ar-intro` (rise), `ar-intro-fade`, `ar-intro-wipe`. The delay is set with `style={delay(ms)}` and the duration with `[--dur:…]`. The hero figure is sequenced by `data-part` in `candidates-figure.tsx` (`.ar-hero-figure`).
+- **Scroll reveals:** spread `{...reveal(kind, delayMs, line?)}` onto an element. Kinds: `rise`, `fade`, `wipe`, `type` (stepped wipe; set `[--steps:n]` to the character count), `pop`, `grow-y`. Put reveals on wrappers, not on interactive elements.
+- **Figures that draw in:** `data-draw` on the figure box. Stroke-only paths draw, filled shapes pop, and `[data-draw-after]` text fades in after. They redraw when re-shown (tab panels).
+- **Proof spine:** `.ar-spine-scroll` draws with the scroll (`animation-timeline: view()`, where supported), and the nodes pop at the same line.
+- **Interactions:**
+  - The button mark nudges right on hover, and buttons press 1px.
+  - Links: the underline offset grows on hover.
+  - Header nav: the underline sweeps in.
+  - CTA arrows nudge right.
+  - Team portraits zoom 3%.
+  - In A7, the "three ways in" rows select the card's tab (shared through `pathway-context.tsx`).
+- **Small loops:** the hero's "searching" candidate breathes, the terminal cursor blinks, and the route line in A4 marches.
+
 ## Rules
 
 - Figma is the source of truth for sizes, colours, spacing and copy (word for word). Figma is read-only.

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { reveal } from "@/lib/motion";
 import { PaperGround } from "@/components/ui/paper-ground";
 import cloudEdge from "./site-footer/cloud-edge.png";
 
@@ -53,18 +54,18 @@ export function SiteFooter() {
       <div className="frame relative pr-6 pl-[calc(var(--frame-inset)+24px)] md:pr-[calc(var(--frame-inset)+24px)]">
         <div className="flex flex-col gap-10 pt-10 pb-12 md:flex-row md:items-start md:justify-between md:gap-12 lg:min-h-[276px] lg:pb-0">
           <div className="flex min-w-0 flex-col items-start">
-            <p className="inline-flex bg-lime leading-none px-[0.43em] py-[0.215em] text-[32px] md:text-[34px] lg:text-[53.129px]">
+            <p {...reveal("wipe")} className="inline-flex bg-lime leading-none px-[0.43em] py-[0.215em] text-[32px] md:text-[34px] lg:text-[53.129px]">
               <span className="font-wordmark leading-none font-semibold tracking-[-0.04em] whitespace-nowrap text-black/80">
                 [ Autoresearch, Inc. ]
               </span>
             </p>
-            <p className="text-body mt-6 max-w-[420px] text-mist lg:mt-[34px]">
+            <p className="text-body mt-6 max-w-[420px] text-mist lg:mt-[34px]" {...reveal("rise", 150)}>
               AI agent swarms and machine-checked Lean 4 proofs for real compiled software. Open-source proofs in
               Silmaril; building category.wiki.
             </p>
           </div>
 
-          <nav aria-label="Footer" className="w-full shrink-0 bg-paper px-6 py-[22px] md:w-[280px] lg:w-[304px]">
+          <nav aria-label="Footer" className="w-full shrink-0 bg-paper px-6 py-[22px] md:w-[280px] lg:w-[304px]" {...reveal("rise", 220)}>
             <div className="flex gap-16">
               {MENU.map((col, i) => (
                 <ul key={i} className="flex flex-col gap-3.5 max-md:gap-0">

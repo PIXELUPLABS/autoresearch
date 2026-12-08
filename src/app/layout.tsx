@@ -1,8 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { SiteHeader } from "@/components/layout/site-header";
+import { InlineScript } from "@/components/motion/inline-script";
 import { siteConfig } from "@/config/site";
 import { fontVariables } from "@/lib/fonts";
+import { MOTION_BOOT } from "@/lib/motion";
 import "./globals.css";
+import "./motion.css";
 
 export const metadata: Metadata = {
   title: "Autoresearch · Can AI prove software works on every input?",
@@ -15,7 +18,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${fontVariables} antialiased`}>
+    // data-motion is set by the boot script before first paint
+    <html lang="en" className={`${fontVariables} antialiased`} suppressHydrationWarning>
+      <head>
+        <InlineScript html={MOTION_BOOT} />
+      </head>
       <body className="relative min-h-dvh">
         <SiteHeader />
         {children}
