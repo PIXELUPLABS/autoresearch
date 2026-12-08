@@ -30,7 +30,7 @@ export function PathwayIndex({ className }: { className?: string }) {
               aria-label={`${row.key}: ${row.text}. Show in the card`}
               onClick={() => setActive(i)}
               className={cn(
-                "group/row relative flex w-full items-start gap-4 px-3 py-2.5 text-left text-ink transition-colors duration-300 max-md:min-h-11",
+                "group/row relative flex w-full items-start gap-4 px-3 py-2.5 text-left text-ink transition-colors duration-300 ease-(--ease-fade) max-md:min-h-11",
                 "focus-visible:-outline-offset-2",
                 monoRow,
                 selected ? "bg-ink/[0.06]" : "hover:bg-ink/[0.03]",
@@ -42,7 +42,7 @@ export function PathwayIndex({ className }: { className?: string }) {
               <span
                 aria-hidden
                 className={cn(
-                  "mt-[2.5px] size-[9px] shrink-0 bg-ink transition-[scale,opacity] duration-300 ease-(--ease-out)",
+                  "mt-[2.5px] size-[9px] shrink-0 bg-ink transition-[scale,opacity] duration-500 ease-(--ease-spring)",
                   selected ? "scale-100 opacity-100" : "scale-0 opacity-0 group-hover/row:scale-60 group-hover/row:opacity-40",
                 )}
               />

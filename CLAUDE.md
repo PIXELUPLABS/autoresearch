@@ -90,7 +90,7 @@ public/textures/       paper ground textures (CSS backgrounds)
 | AR/Ground · Paper (2676:106) | `components/ui/paper-ground.tsx` | Used by `Section` automatically |
 | Frame line | `components/ui/frame-lines.tsx` | Used by `Section`; `frameLineClassName` to change tone |
 | Section shell | `components/layout/section.tsx` | `<Section id labelledBy>` |
-| Header (3114:4379) | `components/layout/site-header.tsx` | Absolute over the hero |
+| Header (3114:4379) | `components/layout/site-header.tsx` | Fixed. Transparent over the hero at the top, hides on scroll down and returns on scroll up on frosted paper (`lib/use-scroll-header.ts`) |
 | Footer (A8) | `components/layout/site-footer.tsx` | |
 | AR/Logo (2673:152) | `components/ui/logo.tsx` | |
 | AR/Tag · Wordmark (2673:179) | `components/ui/wordmark-tag.tsx` | |
@@ -106,6 +106,14 @@ public/textures/       paper ground textures (CSS backgrounds)
 Subtle and one-shot. Everything is off under `prefers-reduced-motion`, and all content is visible without JS.
 
 - **Files:** `src/lib/motion.ts` (helpers and boot script), `src/app/motion.css` (keyframes and rules), `src/components/motion/` (`MotionObserver`, mounted last in `home-page.tsx` so it runs after hydration; `InlineScript`).
+- **Easing tokens** (in `motion.css`; use them in classes as `ease-(--ease-…)`):
+  - `--ease-out`: movement (quint out).
+  - `--ease-fade`: opacity and colour, an even curve so nothing pops.
+  - `--ease-in-out`: wipes.
+  - `--ease-draw`: line drawing.
+  - `--ease-spring`: pops and hover nudges. It's a damped spring with about 4% overshoot, written with `linear()`, with a cubic-bezier fallback.
+
+  Animate movement and opacity on separate curves. Never use the browser's default `ease`.
 - **Load intros** (header, hero): CSS classes `ar-intro` (rise), `ar-intro-fade`, `ar-intro-wipe`. The delay is set with `style={delay(ms)}` and the duration with `[--dur:…]`. The hero figure is sequenced by `data-part` in `candidates-figure.tsx` (`.ar-hero-figure`).
 - **Scroll reveals:** spread `{...reveal(kind, delayMs, line?)}` onto an element. Kinds: `rise`, `fade`, `wipe`, `type` (stepped wipe; set `[--steps:n]` to the character count), `pop`, `grow-y`. Put reveals on wrappers, not on interactive elements.
 - **Figures that draw in:** `data-draw` on the figure box. Stroke-only paths draw, filled shapes pop, and `[data-draw-after]` text fades in after. They redraw when re-shown (tab panels).

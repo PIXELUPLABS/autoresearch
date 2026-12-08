@@ -39,7 +39,7 @@ export function GetInvolved() {
             className="group/link mt-6 inline-flex items-center gap-2.5 font-medium tracking-[0.02em] text-ink max-md:min-h-11"
           >
             Read published notes on the blog
-            <Arrow size={14} className="shrink-0 transition-transform duration-300 ease-(--ease-out) group-hover/link:translate-x-[3px]" />
+            <Arrow size={14} className="shrink-0 transition-transform duration-500 ease-(--ease-spring) group-hover/link:translate-x-[3px]" />
           </TextLink>
         </div>
 

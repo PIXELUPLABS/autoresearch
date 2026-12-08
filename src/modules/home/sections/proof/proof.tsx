@@ -113,10 +113,10 @@ function Plate() {
           </p>
           <Link
             href={siteConfig.links.github}
-            className="group/button mt-6 inline-flex items-center gap-3 bg-lime px-5 py-[15px] font-mono text-[12px] leading-[14px] tracking-[0.05em] text-ink uppercase sm:whitespace-nowrap transition-colors hover:bg-[#d4d78c] max-sm:w-full max-sm:justify-between"
+            className="group/button mt-6 inline-flex items-center gap-3 bg-lime px-5 py-[15px] font-mono text-[12px] leading-[14px] tracking-[0.05em] text-ink uppercase sm:whitespace-nowrap transition-[background-color,translate] duration-250 ease-(--ease-fade) hover:bg-[#d4d78c] active:translate-y-px active:duration-100 max-sm:w-full max-sm:justify-between"
           >
             Inspect silmaril-lean on GitHub
-            <Mark tone="ink" className="transition-transform duration-300 ease-(--ease-out) group-hover/button:translate-x-[3px] group-focus-visible/button:translate-x-[3px]" />
+            <Mark tone="ink" className="transition-transform duration-500 ease-(--ease-spring) group-hover/button:translate-x-[3px] group-focus-visible/button:translate-x-[3px]" />
           </Link>
         </div>
 

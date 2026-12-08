@@ -8,7 +8,7 @@ export function TextLink({ className, ...props }: ComponentProps<typeof Link>) {
     <Link
       {...props}
       className={cn(
-        "text-label underline decoration-from-font underline-offset-[3px] transition-[opacity,text-underline-offset] duration-300 ease-out hover:underline-offset-[5px] hover:opacity-75 focus-visible:underline-offset-[5px]",
+        "text-label underline decoration-from-font underline-offset-[3px] transition-[opacity,text-underline-offset] duration-300 ease-(--ease-out) hover:underline-offset-[5px] hover:opacity-75 focus-visible:underline-offset-[5px]",
         className,
       )}
     />

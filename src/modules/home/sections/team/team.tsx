@@ -90,7 +90,7 @@ function PersonCard({ person, index }: { person: Person; index: number }) {
           src={person.portrait}
           alt={`Portrait placeholder for ${person.name}`}
           sizes="(min-width: 1440px) 352px, (min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
-          className="block h-auto w-full transition-transform duration-700 ease-(--ease-out) group-hover/person:scale-[1.03]"
+          className="block h-auto w-full transition-transform duration-[900ms] ease-(--ease-out) group-hover/person:scale-[1.03]"
         />
         </div>
         <div className="flex flex-col items-start">

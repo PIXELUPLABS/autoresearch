@@ -73,7 +73,7 @@ export function SiteFooter() {
                     <li key={item.label}>
                       <Link
                         href={item.href}
-                        className="block font-mono text-[12px] leading-[14px] tracking-[0.06em] text-ink uppercase transition-opacity hover:opacity-60 max-md:py-[15px]"
+                        className="block font-mono text-[12px] leading-[14px] tracking-[0.06em] text-ink uppercase transition-opacity duration-250 ease-(--ease-fade) hover:opacity-60 max-md:py-[15px]"
                       >
                         {item.label}
                       </Link>
@@ -93,7 +93,7 @@ export function SiteFooter() {
               <li key={label} className="flex items-center">
                 {i > 0 && <span aria-hidden>&nbsp;·&nbsp;</span>}
                 {/* TODO: legal page URLs not supplied yet. */}
-                <Link href="#" className="transition-opacity hover:opacity-70 max-md:inline-block max-md:py-3">
+                <Link href="#" className="transition-opacity duration-250 ease-(--ease-fade) hover:opacity-70 max-md:inline-block max-md:py-3">
                   {label}
                 </Link>
               </li>

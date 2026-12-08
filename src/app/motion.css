@@ -4,13 +4,25 @@
  * `--rd` is the per-element delay, `--dur` an optional duration.
  * ------------------------------------------------------------------ */
 :root {
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  /* Movement: decelerates and settles softly (quint out) */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Opacity: even, so nothing pops in */
+  --ease-fade: cubic-bezier(0.4, 0, 0.2, 1);
+  /* Wipes: a gentle glide in and out (quart in-out, softened) */
+  --ease-in-out: cubic-bezier(0.7, 0, 0.25, 1);
+  /* Line drawing: eases in, then a long, calm tail */
+  --ease-draw: cubic-bezier(0.5, 0, 0.15, 1);
+  /* Pops and nudges: a damped spring (ζ 0.72, ~4% overshoot) */
+  --ease-spring: cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ease-spring: linear(0, 0.0019 0.8%, 0.0166 2.5%, 0.0557 4.8%, 0.1256 7.6%, 0.226 10.9%, 0.3504 14.6%, 0.488 18.6%, 0.626 23.1%, 0.7526 27.9%, 0.8587 33%, 0.9393 38.4%, 0.9937 44.2%, 1.0247 50.2%, 1.0372 56.5%, 1.0372 63.1%, 1.0304 70%, 1.0212 77.1%, 1.0125 84.5%, 1.0058 92.1%, 1);
+  }
 }
 
 @keyframes ar-rise {
   from {
-    opacity: 0;
     transform: translate3d(0, 14px, 0);
   }
 }
@@ -37,14 +49,12 @@
 }
 @keyframes ar-pop {
   from {
-    opacity: 0;
-    transform: scale(0.55);
+    transform: scale(0.7);
   }
 }
 @keyframes ar-lock {
   from {
-    opacity: 0;
-    transform: scale(1.6);
+    transform: scale(1.35);
   }
 }
 @keyframes ar-pulse {
@@ -76,7 +86,6 @@
 }
 @keyframes ar-panel {
   from {
-    opacity: 0;
     transform: translate3d(0, 6px, 0);
   }
 }
@@ -84,10 +93,12 @@
 /* ── Load intros (no JS needed) ─────────────────────────────────── */
 @media (prefers-reduced-motion: no-preference) {
   .ar-intro {
-    animation: ar-rise var(--dur, 1s) var(--ease-out) var(--rd, 0ms) both;
+    animation:
+      ar-rise calc(var(--dur, 1s) * 1.15) var(--ease-out) var(--rd, 0ms) both,
+      ar-fade calc(var(--dur, 1s) * 0.75) var(--ease-fade) var(--rd, 0ms) both;
   }
   .ar-intro-fade {
-    animation: ar-fade var(--dur, 1s) ease var(--rd, 0ms) both;
+    animation: ar-fade var(--dur, 1s) var(--ease-fade) var(--rd, 0ms) both;
   }
   .ar-intro-wipe {
     animation: ar-wipe-x var(--dur, 1.1s) var(--ease-in-out) var(--rd, 0ms) both;
@@ -96,7 +107,7 @@
   /* Hero figure: binary → candidate proofs → checked → theorem */
   .ar-hero-figure path[pathLength] {
     stroke-dasharray: 1;
-    animation: ar-draw var(--dur, 1s) var(--ease-in-out) var(--rd, 0ms) both;
+    animation: ar-draw var(--dur, 1s) var(--ease-draw) var(--rd, 0ms) both;
   }
   .ar-hero-figure [data-part="fan"] {
     --rd: 650ms;
@@ -117,42 +128,54 @@
   .ar-hero-figure [data-part="cand"] path {
     transform-box: fill-box;
     transform-origin: center;
-    animation: ar-pop 0.6s var(--ease-out) var(--rd, 0ms) both;
+    animation:
+      ar-pop 0.7s var(--ease-spring) var(--rd, 0ms) both,
+      ar-fade 0.35s var(--ease-fade) var(--rd, 0ms) both;
   }
   /* The "searching" candidate keeps searching: its hatch breathes */
   .ar-hero-figure [data-part="cand"][data-searching] path {
     animation:
-      ar-pop 0.6s var(--ease-out) var(--rd, 0ms) both,
-      ar-pulse 2.6s ease-in-out calc(var(--rd, 0ms) + 1.6s) infinite;
+      ar-pop 0.7s var(--ease-spring) var(--rd, 0ms) both,
+      ar-fade 0.35s var(--ease-fade) var(--rd, 0ms) both,
+      ar-pulse 2.8s cubic-bezier(0.37, 0, 0.63, 1) calc(var(--rd, 0ms) + 1.6s) infinite;
   }
   .ar-hero-figure [data-part="lock"] path {
     transform-box: fill-box;
     transform-origin: center;
-    animation: ar-lock 0.8s var(--ease-out) 2100ms both;
+    animation:
+      ar-lock 0.9s var(--ease-spring) 2100ms both,
+      ar-fade 0.4s var(--ease-fade) 2100ms both;
   }
   .ar-hero-figure [data-part="core"] path {
     transform-box: fill-box;
     transform-origin: center;
-    animation: ar-pop 0.5s var(--ease-out) 2300ms both;
+    animation:
+      ar-pop 0.7s var(--ease-spring) 2300ms both,
+      ar-fade 0.3s var(--ease-fade) 2300ms both;
   }
 }
 
 /* ── Scroll reveals (opted in by the boot script) ───────────────── */
 html[data-motion] [data-reveal] {
   transition:
-    opacity 0.9s var(--ease-out) var(--rd, 0ms),
-    transform 0.9s var(--ease-out) var(--rd, 0ms),
+    opacity 0.75s var(--ease-fade) var(--rd, 0ms),
+    transform 1.15s var(--ease-out) var(--rd, 0ms),
     clip-path 1.1s var(--ease-in-out) var(--rd, 0ms);
 }
 html[data-motion] [data-reveal]:not([data-inview]) {
   opacity: 0;
-  transform: translate3d(0, 18px, 0);
+  transform: translate3d(0, 14px, 0);
 }
 html[data-motion] [data-reveal="fade"]:not([data-inview]) {
   transform: none;
 }
+html[data-motion] [data-reveal="pop"] {
+  transition:
+    opacity 0.4s var(--ease-fade) var(--rd, 0ms),
+    transform 0.8s var(--ease-spring) var(--rd, 0ms);
+}
 html[data-motion] [data-reveal="pop"]:not([data-inview]) {
-  transform: scale(0.8);
+  transform: scale(0.75);
 }
 html[data-motion] [data-reveal="wipe"],
 html[data-motion] [data-reveal="type"] {
@@ -170,7 +193,7 @@ html[data-motion] [data-reveal="type"] {
 }
 html[data-motion] [data-reveal="grow-y"] {
   transform-origin: top;
-  transition: transform 1.2s var(--ease-in-out) var(--rd, 0ms);
+  transition: transform 1.2s var(--ease-draw) var(--rd, 0ms);
 }
 html[data-motion] [data-reveal="grow-y"]:not([data-inview]) {
   opacity: 1;
@@ -184,12 +207,14 @@ html[data-motion] [data-draw]:not([data-inview]) path {
 }
 html[data-motion] [data-draw][data-inview] path[pathLength] {
   stroke-dasharray: 1;
-  animation: ar-draw var(--dur, 1.3s) var(--ease-in-out) var(--rd, 0ms) both;
+  animation: ar-draw var(--dur, 1.3s) var(--ease-draw) var(--rd, 0ms) both;
 }
 html[data-motion] [data-draw][data-inview] path:not([pathLength]) {
   transform-box: fill-box;
   transform-origin: center;
-  animation: ar-pop 0.7s var(--ease-out) calc(var(--rd, 0ms) + var(--dur, 1.3s) * 0.45) both;
+  animation:
+    ar-pop 0.75s var(--ease-spring) calc(var(--rd, 0ms) + var(--dur, 1.3s) * 0.45) both,
+    ar-fade 0.35s var(--ease-fade) calc(var(--rd, 0ms) + var(--dur, 1.3s) * 0.45) both;
 }
 
 /* Proof spine: draws down the page with the scroll where supported */
@@ -210,13 +235,15 @@ html[data-motion] [data-draw][data-inview] path:not([pathLength]) {
     animation: ar-march 1.6s linear infinite;
   }
   .ar-panel {
-    animation: ar-panel 0.5s var(--ease-out) both;
+    animation:
+      ar-panel 0.6s var(--ease-out) both,
+      ar-fade 0.35s var(--ease-fade) both;
   }
 }
 
 /* Text that belongs to a drawn figure fades in once the lines are down */
 html[data-motion] [data-draw] [data-draw-after] {
-  transition: opacity 0.8s ease calc(var(--rd, 0ms) + var(--dur, 1.3s) * 0.7);
+  transition: opacity 0.8s var(--ease-fade) calc(var(--rd, 0ms) + var(--dur, 1.3s) * 0.7);
 }
 html[data-motion] [data-draw]:not([data-inview]) [data-draw-after] {
   opacity: 0;

@@ -63,7 +63,7 @@ const PATHWAYS: Pathway[] = [
 
 /** Full-width ink CTA at the foot of the card (Figma "Button · …"). */
 const ctaClass =
-  "group/cta flex w-full items-center justify-center gap-3 bg-ink px-5 py-[13px] text-center font-mono text-[15px] leading-[18px] font-medium tracking-[0.02em] text-white uppercase transition-colors hover:bg-ink-brown max-md:text-[13px]";
+  "group/cta flex w-full items-center justify-center gap-3 bg-ink px-5 py-[13px] text-center font-mono text-[15px] leading-[18px] font-medium tracking-[0.02em] text-white uppercase transition-colors duration-250 ease-(--ease-fade) hover:bg-ink-brown max-md:text-[13px]";
 
 type PathwayCardProps = { className?: string; "data-reveal"?: string; style?: CSSProperties };
 
@@ -118,7 +118,7 @@ export function PathwayCard({ className, ...rest }: PathwayCardProps) {
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(i)}
               className={cn(
-                "flex shrink-0 items-center border-r border-white/15 px-[18px] py-2.5 font-mono text-[12px] leading-[14px] font-medium tracking-[0.02em] whitespace-nowrap uppercase transition-colors max-md:min-h-11",
+                "flex shrink-0 items-center border-r border-white/15 px-[18px] py-2.5 font-mono text-[12px] leading-[14px] font-medium tracking-[0.02em] whitespace-nowrap uppercase transition-colors duration-250 ease-(--ease-fade) max-md:min-h-11",
                 "focus-visible:-outline-offset-2 focus-visible:outline-lime",
                 selected ? "bg-white/10 text-white" : "text-white/70 hover:bg-white/5 hover:text-white",
               )}
@@ -189,13 +189,13 @@ export function PathwayCard({ className, ...rest }: PathwayCardProps) {
               {p.key === "collaborators" ? (
                 <a href="mailto:founders@autoresearch.inc" className={ctaClass}>
                   Email founders@autoresearch.inc
-                  <Arrow size={18} className="shrink-0 transition-transform duration-300 ease-(--ease-out) group-hover/cta:translate-x-[3px]" />
+                  <Arrow size={18} className="shrink-0 transition-transform duration-500 ease-(--ease-spring) group-hover/cta:translate-x-[3px]" />
                 </a>
               ) : (
                 /* TODO: careers URL not supplied yet. */
                 <Link href="#" className={ctaClass}>
                   See open technical roles
-                  <Arrow size={18} className="shrink-0 transition-transform duration-300 ease-(--ease-out) group-hover/cta:translate-x-[3px]" />
+                  <Arrow size={18} className="shrink-0 transition-transform duration-500 ease-(--ease-spring) group-hover/cta:translate-x-[3px]" />
                 </Link>
               )}
             </>
@@ -236,7 +236,7 @@ function ResearchersForm({ body }: { body: string }) {
       </div>
       <button type="submit" className={ctaClass}>
         Get new research notes by email
-        <Arrow size={18} className="shrink-0 transition-transform duration-300 ease-(--ease-out) group-hover/cta:translate-x-[3px]" />
+        <Arrow size={18} className="shrink-0 transition-transform duration-500 ease-(--ease-spring) group-hover/cta:translate-x-[3px]" />
       </button>
     </form>
   );
