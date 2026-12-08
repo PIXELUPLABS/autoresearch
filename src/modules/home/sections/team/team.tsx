@@ -1,11 +1,151 @@
+import Image, { type StaticImageData } from "next/image";
 import { Section } from "@/components/layout/section";
+import { Cloud } from "@/components/ui/cloud";
+import { Heading } from "@/components/ui/heading";
+import { RunningHead } from "@/components/ui/running-head";
+import { TextLink } from "@/components/ui/text-link";
+import { cn } from "@/lib/cn";
+import cloudEdge from "./assets/cloud-edge.png";
+import portraitJad from "./assets/portrait-jad.png";
+import portraitKaran from "./assets/portrait-karan.png";
+import portraitThomas from "./assets/portrait-thomas.png";
 
-/** Placeholder — replaced by the section build. */
+/*
+ * Figma "A5 · Team" (3114:3998) · 1440 × 1264.
+ * Header row (flow), then three staggered people (x 120 / 536 / 952,
+ * 352 wide, +64px down each) over a stepped ink band (3114:4008).
+ *
+ * The band is built per person: each card draws its own ink block from
+ * 240/416 down its portrait to the bottom of the card (740px below the
+ * card top at 1440). Blocks meet in the middle of the gutters, and the
+ * outer ones bleed to the viewport edge (the section clips overflow), so
+ * together they make the stepped shape and grow with longer bios.
+ * Below 1024 the stagger goes, cards go 2-up (md) or stack, and every
+ * ink block bleeds full width so each row sits on its own band.
+ */
+
+type Person = {
+  name: string;
+  role: string;
+  bio: string;
+  portrait: StaticImageData;
+  href: string;
+};
+
+const people: Person[] = [
+  {
+    name: "Karan Brar",
+    role: "CEO, Co-founder",
+    bio: "Leads strategy, research operations, and partnerships with frontier AI labs and security-critical engineering teams.",
+    portrait: portraitKaran,
+    href: "#",
+  },
+  {
+    name: "Thomas Boser",
+    role: "CTO, Co-founder",
+    bio: "Architects our verification compute platform, sandboxed agent-swarm infrastructure, and distributed storage systems.",
+    portrait: portraitThomas,
+    href: "#",
+  },
+  {
+    name: "Jad Ghalayini, PhD",
+    role: "CSO, Co-founder",
+    bio: "Cambridge PhD in formal methods and programming-language foundations (ICFP 2023: categorical SSA semantics, refinement types). Leads our mathematical architecture across Silmaril, category.wiki, and Covalence.",
+    portrait: portraitJad,
+    href: "#",
+  },
+];
+
+/* Stagger (lg+): 64px per column at 1440, as a share of the 1184px grid. */
+const stagger = ["", "lg:mt-[calc(100cqw*64/1184)]", "lg:mt-[calc(100cqw*128/1184)]"];
+/* Ink block edges (lg+): half gutter = 32/352 of a card; outer edges bleed. */
+/* md (2-up): blocks meet mid-gutter (16px) so a card's ink never paints over its neighbour. */
+const inkEdges = [
+  "md:-right-4 lg:-left-[100vw] lg:-right-[9.091%]",
+  "md:-left-4 lg:-left-[9.091%] lg:-right-[9.091%]",
+  "lg:-left-[9.091%] lg:-right-[100vw]",
+];
+
+/* 5% white dot grid on the ink (Figma pattern: 1.54px squares every 13.86px). */
+const inkTexture =
+  "bg-[url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13.86' height='13.86'%3E%3Crect width='1.54' height='1.54' fill='white' fill-opacity='0.05'/%3E%3C/svg%3E\")]";
+
+function PersonCard({ person, index }: { person: Person; index: number }) {
+  return (
+    <li className={cn("@container relative", stagger[index])}>
+      {/* Ink block: from 240/416 down the portrait to the card bottom */}
+      <div
+        aria-hidden
+        className={cn(
+          "absolute -right-[100vw] bottom-0 -left-[100vw] -z-10 bg-ink",
+          inkTexture,
+          inkEdges[index],
+        )}
+        style={{ top: "calc(100cqw * 240 / 352)" }}
+      />
+      <div className="flex flex-col gap-6 pb-12 lg:min-h-[calc(100cqw*740/352)]">
+        <Image
+          src={person.portrait}
+          alt={`Portrait placeholder for ${person.name}`}
+          sizes="(min-width: 1440px) 352px, (min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
+          className="block h-auto w-full"
+        />
+        <div className="flex flex-col items-start">
+          <h3 className="text-headline-s text-white/95">{person.name}</h3>
+          <p className="mt-2 text-micro text-white/80">{person.role}</p>
+          <p className="mt-[18px] text-small text-mist">{person.bio}</p>
+          <TextLink href={person.href} className="relative mt-5 text-white before:absolute before:inset-x-0 before:-inset-y-[15px] before:content-['']">
+            LinkedIn<span className="sr-only"> · {person.name}</span>
+          </TextLink>
+        </div>
+      </div>
+    </li>
+  );
+}
+
 export function Team() {
   return (
     <Section id="team" labelledBy="team-title">
-      <div className="content py-(--section-pad)">
-        <h2 id="team-title" className="text-headline-l">Team</h2>
+      <div className="frame pt-(--section-pad) pb-14 lg:pb-[52px]">
+        {/* Cloud · edge (3114:4002): 256 × 192 at x 1184, y 248 */}
+        <Cloud
+          src={cloudEdge}
+          width={256}
+          height={192}
+          className="absolute top-[248px] left-[82.222%] hidden h-auto w-[17.778%] lg:block"
+        />
+
+        {/* ── Header ─────────────────────────────────────────── */}
+        <div className="content flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
+          <div className="flex flex-col gap-[26px]">
+            <RunningHead className="text-ink">Autoresearch / team / 004</RunningHead>
+            <Heading id="team-title" size="l" className="max-w-[760px] text-ink lg:text-wrap">
+              Built by formal methods researchers and systems engineers.
+            </Heading>
+          </div>
+          <p className="text-lead max-w-[384px] text-ink-muted lg:mt-[52px] lg:w-[384px] lg:shrink-0">
+            We combine formal verification research, category-theoretic compiler foundations, and distributed
+            systems engineering into one lab.
+          </p>
+        </div>
+
+        {/* ── People ─────────────────────────────────────────── */}
+        <div className="content mt-12 lg:mt-[51px]">
+          <div className="@container relative lg:w-[calc(100%*1184/1200)]">
+            <ul className="relative isolate grid items-start gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-[calc(100cqw*64/1184)]">
+              {people.map((person, i) => (
+                <PersonCard key={person.name} person={person} index={i} />
+              ))}
+            </ul>
+            {/* y 1172 = 828px below the first card's top at 1440 */}
+            <TextLink
+              href="#get-involved"
+              className="relative mt-10 inline-block text-ink before:absolute before:inset-x-0 before:-inset-y-[15px] before:content-[''] lg:absolute lg:top-[calc(100cqw*828/1184)] lg:left-0 lg:mt-0"
+            >
+              Meet the team &amp; read our mission
+            </TextLink>
+          </div>
+        </div>
       </div>
     </Section>
   );

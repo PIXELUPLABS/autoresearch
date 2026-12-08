@@ -1,12 +1,282 @@
+import type { CSSProperties } from "react";
 import { Section } from "@/components/layout/section";
+import { Cloud } from "@/components/ui/cloud";
+import { Heading } from "@/components/ui/heading";
+import { RunningHead } from "@/components/ui/running-head";
+import { cn } from "@/lib/cn";
+import cloudPanelEdge from "./assets/cloud-panel-edge.png";
+import { SpineLines } from "./proof-spine-data";
+import { LegendIcon, SpineGlyph, type SpinePieceName } from "./spine-glyph";
+import { StepBlock } from "./step-block";
+import { elfBytes, limitsText, limitsTitle, steps } from "./steps";
 
-/** Placeholder — replaced by the section build. */
+/*
+ * Figma "A3 · How it works" (3114:4121) · 1440 × 1970.
+ *
+ * ≥1024px: the desktop composition. Everything sits in one 1970px-tall band.
+ * Horizontal positions are % of the 1440 frame (the hero technique); vertical
+ * positions stay in Figma px, so the text blocks keep the room they need as
+ * the frame narrows. The spine's connector lines stretch horizontally with the
+ * frame; its boxes, nodes and marks are rigid glyphs anchored on the lines.
+ *
+ * <1024px (derived, no design): header → steps 01–04 stacked along a simple
+ * vertical spine with numbered nodes; steps 03–04 sit in the ink panel with
+ * "Trusted tiny kernel."; then the limits box.
+ */
+
+const W = 1440;
+const x = (px: number) => `${(px / W) * 100}%`;
+/** Left edge for a 1:1 glyph whose Figma anchor `ax` must stay on the stretched line. */
+const at = (ax: number, left: number) => `calc(${x(ax)} - ${(ax - left).toFixed(2)}px)`;
+const BLEED = "min(0px, calc((100% - 100vw) / 2))";
+
+const [s1, s2, s3, s4] = steps;
+
+const microInk = "text-micro text-ink whitespace-nowrap";
+
+function Glyph({ name, ax, top, left }: { name: SpinePieceName; ax: number; top: number; left: number }) {
+  return <SpineGlyph name={name} className="absolute" style={{ left: at(ax, left), top }} />;
+}
+
+/** A node square on the spine with its number centred in it. */
+function SpineNode({
+  name,
+  n,
+  className,
+  style,
+  numberClassName,
+}: {
+  name: "node01" | "node02" | "node03" | "node04";
+  n: string;
+  className?: string;
+  style?: CSSProperties;
+  numberClassName?: string;
+}) {
+  return (
+    <span className={cn("grid place-items-center", className)} style={style}>
+      <SpineGlyph name={name} className="col-start-1 row-start-1" />
+      <span className={cn("col-start-1 row-start-1 text-micro", numberClassName)}>{n}</span>
+    </span>
+  );
+}
+
+function ElfBox({ className, style }: { className?: string; style?: CSSProperties }) {
+  return (
+    <div className={cn("flex flex-col items-center gap-[7px]", className)} style={style}>
+      <p className="text-micro whitespace-nowrap text-ink">x86-64 ELF · header bytes</p>
+      <div className="flex h-[76px] w-[200px] flex-col gap-1 border border-ink bg-node-cream pt-2.5 pl-[9px]">
+        {elfBytes.map((row) => (
+          <p key={row} className="text-label whitespace-nowrap text-ink">
+            {row}
+          </p>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Entry → Loop → Exit control-flow sketch with its three labels (1:1 Figma size, 137 × 153). */
+function EntryLoopExit({ className, style }: { className?: string; style?: CSSProperties }) {
+  return (
+    <div className={cn("relative h-[153px] w-[140px]", className)} style={style}>
+      {/* glyph box starts at Figma (975.5, 401.5); labels relative to it */}
+      <SpineGlyph name="entryLoopExit" className="absolute top-[15.5px] left-0" />
+      <span className={cn(microInk, "absolute top-0 left-[0.5px]")}>Entry</span>
+      <span className={cn(microInk, "absolute top-[140px] left-[0.5px]")}>Loop</span>
+      <span className={cn(microInk, "absolute top-[140px] left-[110.5px]")}>Exit</span>
+    </div>
+  );
+}
+
+const legend = [
+  { kind: "candidate", label: "Candidate proof · untrusted" },
+  { kind: "checked", label: "Checked by the kernel" },
+  { kind: "rejected", label: "Rejected" },
+] as const;
+
+function Legend({ className, style }: { className?: string; style?: CSSProperties }) {
+  return (
+    <ul className={cn("flex flex-col gap-[7px]", className)} style={style}>
+      {legend.map((item) => (
+        <li key={item.kind} className="flex items-center gap-3">
+          <LegendIcon kind={item.kind} />
+          <span className="text-micro text-ink">{item.label}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Limits({ className, style }: { className?: string; style?: CSSProperties }) {
+  return (
+    <aside
+      aria-label={limitsTitle}
+      className={cn("flex flex-col gap-3 bg-lavender px-7 pt-[26px] pb-7 text-ink", className)}
+      style={style}
+    >
+      <p className="text-label">{limitsTitle}</p>
+      <p className="text-body">{limitsText}</p>
+    </aside>
+  );
+}
+
+const diagramLabel =
+  "Proof spine: the compiled binary's ELF header bytes are lifted into a model (entry, loop, exit), AI agents search for candidate proofs, and only the proofs checked by the kernel cross the trust boundary to become a machine-checked theorem.";
+
+/* Step blocks: Figma 368px wide at x 120 / 952; never narrower than 352px (the h3s stay on one line) so the text keeps its rhythm at 1024. */
+const stepWidth = `max(${x(368)}, 352px)`;
+
 export function HowItWorks() {
   return (
     <Section id="how-it-works" labelledBy="how-it-works-title">
-      <div className="content py-(--section-pad)">
-        <h2 id="how-it-works-title" className="text-headline-l">HowItWorks</h2>
+      {/* Header · in flow below 1024px, over the band from 1024px */}
+      <div className="content relative z-10 flex flex-col gap-6 pt-(--section-pad) pb-12 md:gap-8 lg:absolute lg:inset-x-0 lg:top-0 lg:flex-row lg:items-start lg:justify-between lg:gap-12 lg:px-[min(120px,8.333vw)] lg:pt-[72px] lg:pb-0">
+        <div className="flex min-w-0 flex-col gap-6 md:gap-8 lg:gap-[26px]">
+          <RunningHead className="text-ink">Autoresearch / How it works / 002</RunningHead>
+          <Heading id="how-it-works-title" size="l" className="text-ink lg:max-w-[640px]">
+            Untrusted AI search.
+          </Heading>
+        </div>
+        <p className="text-lead max-w-[520px] text-ink-muted lg:mt-[52px] lg:w-[min(384px,26.667vw)] lg:max-w-none lg:shrink-0">
+          We separate finding a proof (hard, creative, parallelizable) from checking a proof (fast, deterministic,
+          mathematically airtight).
+        </p>
+      </div>
+
+      {/* ═════════ ≥1024px · desktop composition (from design) ═════════ */}
+      <div className="frame hidden h-[1970px] lg:block">
+        {/* Ink panel · stepped (3114:4125): three rectangles, bleeding at both frame edges */}
+        <div aria-hidden className="absolute top-[876px] h-[778px] bg-ink" style={{ left: BLEED, right: x(W - 416) }} />
+        <div aria-hidden className="absolute top-[940px] h-[714px] bg-ink" style={{ left: x(416), right: x(W - 1024) }} />
+        <div aria-hidden className="absolute top-[1004px] h-[707px] bg-ink" style={{ left: x(792), right: BLEED }} />
+        <div aria-hidden className="absolute top-[940px] h-[64px] bg-ink" style={{ left: x(792), right: x(W - 1024) }} />
+
+        {/* Proof spine (3114:4132) */}
+        <div role="img" aria-label={diagramLabel} className="pointer-events-none absolute inset-0">
+          <SpineLines className="absolute inset-x-0 top-0 h-[1808px] w-full" />
+          <ElfBox className="absolute top-[216px] -translate-x-1/2" style={{ left: x(720) }} />
+          <SpineNode name="node01" n="01" className="absolute top-[399.5px]" style={{ left: at(720, 704.5) }} numberClassName="text-ink" />
+          <span className={cn(microInk, "absolute top-[399px] -translate-x-1/2")} style={{ left: x(856.5) }}>
+            Lift
+          </span>
+          <EntryLoopExit className="absolute top-[386px]" style={{ left: at(976, 975.5) }} />
+          <span
+            className={cn(microInk, "absolute top-[552px] xl:top-[410px] xl:[--o:154px]")}
+            style={{ left: `calc(${x(976)} + var(--o, 0px))` }}
+          >
+            Lifted model · SSA IR
+          </span>
+          <SpineNode name="node02" n="02" className="absolute top-[684px]" style={{ left: at(720, 704) }} numberClassName="text-ink" />
+          <Legend className="absolute top-[780px]" style={{ left: x(120) }} />
+          {/* Sits on the paper step above the panel; wraps to two lines once the fan leaves it less than 100px */}
+          <span
+            className="absolute top-[909px] w-[60px] text-micro text-ink frame:top-[922px] frame:w-auto frame:whitespace-nowrap"
+            style={{ left: `calc(${x(416)} + 8px)` }}
+          >
+            Trust boundary
+          </span>
+          <Glyph name="rejectLeft" ax={636.8} left={631.8} top={985.05} />
+          <Glyph name="rejectRight" ax={803.2} left={798.2} top={985.05} />
+          <SpineNode name="node03" n="03" className="absolute top-[1072px]" style={{ left: at(720, 692) }} numberClassName="text-ink" />
+          <span className="absolute top-[1080px] text-micro whitespace-nowrap text-white/95" style={{ right: x(120) }}>
+            Machine-checked theorem
+          </span>
+          <span className="absolute top-[1110px] text-micro whitespace-nowrap text-white/80" style={{ right: x(120) }}>
+            Re-run locally in seconds
+          </span>
+          <SpineNode name="node04" n="04" className="absolute top-[1289px]" style={{ left: at(720, 704) }} numberClassName="text-white" />
+          <Glyph name="bracketLeft" ax={664} left={655} top={1479} />
+          <Glyph name="bracketMid" ax={720} left={711} top={1479} />
+          <Glyph name="bracketRight" ax={776} left={767} top={1479} />
+        </div>
+
+        <Cloud src={cloudPanelEdge} width={192} height={192} className="absolute top-[1628px] right-0 h-auto w-[128px] xl:top-[1564px] xl:w-[192px]" />
+
+        {/* Steps */}
+        <StepBlock step={s1} tone="paper" idPrefix="d" className="absolute top-[340px]" style={{ left: x(120), width: stepWidth }} />
+        <StepBlock step={s2} tone="paper" idPrefix="d" className="absolute top-[600px]" style={{ right: x(120), width: stepWidth }} />
+        <div className="absolute top-[986px] w-[380px]" style={{ left: x(120) }}>
+          <Heading as="p" size="l" className="text-white/95 !text-wrap">
+            Trusted tiny kernel.
+          </Heading>
+        </div>
+        <StepBlock step={s3} tone="ink" idPrefix="d" className="absolute top-[1156px]" style={{ left: x(120), width: stepWidth }} />
+        <StepBlock step={s4} tone="ink" idPrefix="d" className="absolute top-[1228px]" style={{ right: x(120), width: stepWidth }} />
+
+        <Limits className="absolute top-[1534px]" style={{ left: x(120), width: `max(${x(608)}, 480px)` }} />
+      </div>
+
+      {/* ═════════ <1024px · stacked (derived, no design) ═════════ */}
+      <div className="lg:hidden">
+        <ol className="content flex flex-col">
+          <MobileStep node={<SpineNode name="node01" n="01" numberClassName="text-ink" />} tone="paper">
+            <ElfBox className="mb-8 items-start" />
+            <StepBlock step={s1} tone="paper" idPrefix="m" />
+            <div className="mt-6 flex flex-wrap items-start gap-x-6 gap-y-3">
+              <EntryLoopExit />
+              <p className="pt-[29px] text-micro text-ink">Lift → Lifted model · SSA IR</p>
+            </div>
+          </MobileStep>
+          <MobileStep node={<SpineNode name="node02" n="02" numberClassName="text-ink" />} tone="paper">
+            <StepBlock step={s2} tone="paper" idPrefix="m" />
+          </MobileStep>
+        </ol>
+
+        <div className="relative mt-10 bg-ink pt-12 pb-16 md:pt-16">
+          <div className="content flex flex-col">
+            <p className="text-micro text-white/80">Trust boundary</p>
+            <Heading as="p" size="l" className="mt-4 mb-10 max-w-[380px] text-white/95">
+              Trusted tiny kernel.
+            </Heading>
+            <ol className="flex flex-col">
+              <MobileStep
+                node={<SpineNode name="node03" n="03" numberClassName="text-ink" />}
+                tone="ink"
+              >
+                <StepBlock step={s3} tone="ink" idPrefix="m" />
+              </MobileStep>
+              <MobileStep node={<SpineNode name="node04" n="04" numberClassName="text-white" />} tone="ink">
+                <StepBlock step={s4} tone="ink" idPrefix="m" />
+              </MobileStep>
+            </ol>
+            <Limits className="mt-4" />
+          </div>
+          <Cloud
+            src={cloudPanelEdge}
+            width={192}
+            height={192}
+            className="absolute right-0 -bottom-20 h-auto w-[128px] md:-bottom-36 md:w-[192px]"
+          />
+        </div>
+        <div aria-hidden className="h-28 md:h-48" />
       </div>
     </Section>
+  );
+}
+
+/** Stacked step with a numbered node and a vertical spine line down to the next step. */
+function MobileStep({
+  node,
+  tone,
+  children,
+}: {
+  node: React.ReactNode;
+  tone: "paper" | "ink";
+  children: React.ReactNode;
+}) {
+  return (
+    <li className="relative grid grid-cols-[32px_minmax(0,1fr)] gap-x-5 pb-12 md:gap-x-8">
+      <div className="relative flex justify-center">
+        <span
+          aria-hidden
+          className={cn(
+            "absolute top-8 bottom-0 left-1/2 w-px -translate-x-1/2",
+            tone === "ink" ? "bg-white/60" : "bg-[#3E4989]",
+          )}
+        />
+        <span className="relative">{node}</span>
+      </div>
+      <div>{children}</div>
+    </li>
   );
 }

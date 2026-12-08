@@ -94,13 +94,16 @@ export function Hero() {
 
       {/* ── Figure band · <1024px (derived, no design) ────────── */}
       <div className="lg:hidden" role="img" aria-label="Figure: candidate proofs searched from the compiled binary converge on a theorem">
-        <div className="relative bg-ink px-(--content-inset) pt-10 pb-6">
+        {/* Cloud tucks half under the panel, hiding its baked-in paper corner */}
+        <div className="relative">
           <Cloud
             src={cloudPanelCorner}
             width={256}
             height={128}
-            className="absolute -top-12 right-0 h-auto w-[160px] md:w-[256px] md:-top-16"
+            className="absolute right-0 bottom-0 h-auto w-[176px] translate-y-1/2 md:w-[256px]"
           />
+        </div>
+        <div className="relative bg-ink px-(--content-inset) pt-14 pb-6 md:pt-20">
           <div className="relative flex max-w-[279px] flex-col gap-2 border border-white/55 px-3.5 py-2.5">
             <p className="text-micro text-white/70">x86-64 ELF</p>
             <p className="font-sans text-[18px] leading-[1.1] tracking-[-0.03em] text-white">

@@ -1,4 +1,106 @@
-/** Placeholder — replaced by the A8 footer build. */
+import Image from "next/image";
+import Link from "next/link";
+import { PaperGround } from "@/components/ui/paper-ground";
+import cloudEdge from "./site-footer/cloud-edge.png";
+
+/*
+ * Figma "A8 · Footer" (3114:3723) · 1440 × 340.
+ * Lime band (96 wide, 3114:3725) on the left edge, the ink footer panel
+ * (3114:3726) and a 96-wide stepped cloud strip (3114:3742) on the right.
+ * The bands are as wide as the frame inset (96 / 64 / 32 / 16) and hug the
+ * viewport edges above 1440; the ink panel fills the space between them,
+ * the content stays in the 1440 frame (x 120 = 24 inside the ink panel).
+ * Below 1024 the columns go 2-up (tablet) and stack (phone); derived.
+ */
+
+const MENU: Array<Array<{ label: string; href: string }>> = [
+  [
+    { label: "Research", href: "#how-it-works" },
+    { label: "Proofs", href: "#proof" },
+    { label: "Blog", href: "#" },
+  ],
+  [
+    { label: "About", href: "#team" },
+    { label: "Careers", href: "#get-involved" },
+  ],
+];
+
+const LEGAL = ["Security", "Privacy", "Terms", "Subprocessors"];
+
 export function SiteFooter() {
-  return <footer className="h-[340px] bg-paper" />;
+  return (
+    <footer className="relative isolate overflow-clip">
+      <PaperGround />
+
+      {/* Lime band · left viewport edge */}
+      <div aria-hidden className="absolute inset-y-0 left-0 w-(--frame-inset) bg-lime" />
+
+      {/* Ink panel · between the two bands */}
+      <div
+        aria-hidden
+        className="absolute inset-y-0 left-(--frame-inset) right-0 bg-ink md:right-(--frame-inset)"
+      />
+
+      {/* Cloud strip · right viewport edge (stepped notch shows the paper) */}
+      <Image
+        src={cloudEdge}
+        alt=""
+        aria-hidden
+        sizes="96px"
+        className="pointer-events-none absolute inset-y-0 right-0 hidden h-full w-(--frame-inset) object-cover object-left select-none md:block"
+      />
+
+      <div className="frame relative pr-6 pl-[calc(var(--frame-inset)+24px)] md:pr-[calc(var(--frame-inset)+24px)]">
+        <div className="flex flex-col gap-10 pt-10 pb-12 md:flex-row md:items-start md:justify-between md:gap-12 lg:min-h-[276px] lg:pb-0">
+          <div className="flex min-w-0 flex-col items-start">
+            <p className="inline-flex bg-lime leading-none px-[0.43em] py-[0.215em] text-[32px] md:text-[34px] lg:text-[53.129px]">
+              <span className="font-wordmark leading-none font-semibold tracking-[-0.04em] whitespace-nowrap text-black/80">
+                [ Autoresearch, Inc. ]
+              </span>
+            </p>
+            <p className="text-body mt-6 max-w-[420px] text-mist lg:mt-[34px]">
+              AI agent swarms and machine-checked Lean 4 proofs for real compiled software. Open-source proofs in
+              Silmaril; building category.wiki.
+            </p>
+          </div>
+
+          <nav aria-label="Footer" className="w-full shrink-0 bg-paper px-6 py-[22px] md:w-[280px] lg:w-[304px]">
+            <div className="flex gap-16">
+              {MENU.map((col, i) => (
+                <ul key={i} className="flex flex-col gap-3.5 max-md:gap-0">
+                  {col.map((item) => (
+                    <li key={item.label}>
+                      <Link
+                        href={item.href}
+                        className="block font-mono text-[12px] leading-[14px] tracking-[0.06em] text-ink uppercase transition-opacity hover:opacity-60 max-md:py-[15px]"
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </nav>
+        </div>
+
+        <div className="h-px bg-white/12" />
+
+        <div className="flex flex-col gap-4 pt-[21px] pb-[29px] font-mono text-[11px] leading-[13px] tracking-[0.06em] text-white/80 uppercase md:flex-row md:items-start md:justify-between">
+          <ul className="flex flex-wrap items-center">
+            {LEGAL.map((label, i) => (
+              <li key={label} className="flex items-center">
+                {i > 0 && <span aria-hidden>&nbsp;·&nbsp;</span>}
+                {/* TODO: legal page URLs not supplied yet. */}
+                <Link href="#" className="transition-opacity hover:opacity-70 max-md:inline-block max-md:py-3">
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p>© 2026 Autoresearch, Inc.</p>
+        </div>
+      </div>
+    </footer>
+  );
 }

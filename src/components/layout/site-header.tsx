@@ -47,9 +47,11 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <ButtonLink variant="lime" href={siteConfig.links.github} className="hidden lg:inline-flex">
-          Inspect Silmaril on GitHub
-        </ButtonLink>
+        <div className="hidden lg:block">
+          <ButtonLink variant="lime" href={siteConfig.links.github}>
+            Inspect Silmaril on GitHub
+          </ButtonLink>
+        </div>
 
         <button
           type="button"

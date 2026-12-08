@@ -1,0 +1,39 @@
+import type { CSSProperties } from "react";
+import { cn } from "@/lib/cn";
+import type { Step } from "./steps";
+
+type StepBlockProps = {
+  step: Step;
+  tone: "paper" | "ink";
+  /** Keeps heading ids unique when the step renders in both layouts. */
+  idPrefix: string;
+  className?: string;
+  style?: CSSProperties;
+};
+
+/** One step: "Step 0n" label, h3, optional dashed tag, Input / Process / Output list with hairlines. */
+export function StepBlock({ step, tone, idPrefix, className, style }: StepBlockProps) {
+  const onInk = tone === "ink";
+  return (
+    <article className={cn("flex flex-col gap-2.5", className)} style={style} aria-labelledby={`how-it-works-${idPrefix}-step-${step.n}`}>
+      <p className={cn("text-micro", onInk ? "text-white/80" : "text-ink")}>Step {step.n}</p>
+      <h3 id={`how-it-works-${idPrefix}-step-${step.n}`} className={cn("text-headline-s", onInk ? "text-white/95" : "text-ink")}>
+        {step.title}
+      </h3>
+      {step.tag && (
+        <p className="self-start border border-dashed border-white/70 px-2 py-[5px] text-micro text-white/90">{step.tag}</p>
+      )}
+      <dl className="flex flex-col pt-1.5">
+        {step.rows.map((row) => (
+          <div
+            key={row.key}
+            className={cn("flex items-start gap-3 border-t py-2.5", onInk ? "border-white/20" : "border-ink/16")}
+          >
+            <dt className={cn("w-16 shrink-0 pt-[5px] text-micro", onInk ? "text-white/80" : "text-ink")}>{row.key}</dt>
+            <dd className={cn("min-w-0 flex-1 text-small", onInk ? "text-mist" : "text-ink-muted")}>{row.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </article>
+  );
+}

@@ -13,7 +13,7 @@ export function Logo({ className }: { className?: string }) {
           <rect key={`${x}-${y}`} x={x * 2.4} y={y * 2.4} width="2.4" height="2.4" />
         ))}
       </svg>
-      <span className="font-wordmark text-[16.127px] leading-none font-semibold tracking-[-0.04em]">AUTO-RE</span>
+      <span className="font-wordmark text-[16.127px] leading-none font-semibold tracking-[-0.04em] whitespace-nowrap">AUTO-RE</span>
     </span>
   );
 }
