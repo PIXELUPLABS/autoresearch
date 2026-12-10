@@ -34,7 +34,7 @@
 /* Layout tokens — the Figma frame is 1440 wide, frame lines sit 96px in,
  * content starts 120px in. They shrink at smaller breakpoints. */
 :root {
-  --frame-max: 1440px;
+  --frame-max: 1660px;
   --frame-inset: 16px; /* frame line distance from frame edge */
   --content-inset: 24px; /* content padding from frame edge */
   --section-pad: 56px; /* vertical section padding (Figma: 72px top) */
