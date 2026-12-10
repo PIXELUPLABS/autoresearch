@@ -11,14 +11,16 @@ import { cn } from "@/lib/cn";
 import { reveal } from "@/lib/motion";
 import cloudEdge from "./assets/cloud-edge.png";
 import cloudPlateCorner from "./assets/cloud-plate-corner.png";
-import greenCode from "./assets/green-code.png";
+import codeBlock from "./assets/code-block.png";
 
 /*
- * Figma "A4 · Proof & artifacts" (3114:4446) · 1440 × 1093.
+ * Figma "A4 · Proof & artifacts" (v2: 3245:612) · 1440 × 1091.
  * Header (running head + H2 | lead), then the ink plate (Silmaril) beside the
  * "Shipped artifacts" list, then the route line into three "active research"
- * cards. Flow layout throughout; the clouds, the green code tile and the route
- * line are decorative and positioned against the blocks they belong to.
+ * cards. Flow layout throughout; the clouds and the route line are decorative
+ * and positioned against the blocks they belong to. The periwinkle "Code
+ * block" tile in the statement column is Figma's 2x export (riso shader and
+ * ghost code baked in, decorative).
  * Below 1024px: plate and list stack, cards go 2-up (md) / stack (phone),
  * the dashed route line is dropped (the label and corner brackets stay).
  */
@@ -67,11 +69,11 @@ function Status({ children, tone }: { children: React.ReactNode; tone: "ink" | "
   );
 }
 
-/** 30 × 30 corner bracket marking a research card on the route. */
+/** 30 × 30 corner bracket marking a research card on the route (stroke centred on the box edge). */
 function Bracket({ className }: { className?: string }) {
   return (
-    <svg aria-hidden width="30" height="30" viewBox="0 0 30 30" fill="none" className={className}>
-      <path d="M0.5 8V0.5H8M22 0.5H29.5V8M29.5 22V29.5H22M8 29.5H0.5V22" stroke="#1A1B20" />
+    <svg aria-hidden width="30" height="30" viewBox="0 0 30 30" fill="none" overflow="visible" className={className}>
+      <path d="M0 8V0H8M22 0H30V8M30 22V30H22M8 30H0V22" stroke="#1A1B20" />
     </svg>
   );
 }
@@ -94,15 +96,7 @@ function DashedRule({ className }: { className?: string }) {
 function Plate() {
   return (
     <div className="relative" {...reveal()}>
-      {/* Green code tile peeks out under the plate's bottom-right corner (≥1024) */}
-      <Image
-        src={greenCode}
-        alt=""
-        aria-hidden
-        sizes="192px"
-        className="pointer-events-none absolute -right-[29px] -bottom-[42px] hidden h-[108px] w-[192px] select-none lg:block"
-      />
-      <article className="relative flex flex-col gap-9 bg-ink frame:min-h-[476px] p-4 sm:p-6 md:flex-row md:p-9 lg:flex-col xl:flex-row">
+      <article className="relative flex flex-col gap-9 bg-ink frame:min-h-[476px] p-4 sm:max-md:p-6 md:flex-row md:p-9 lg:flex-col xl:flex-row">
         <div className="flex flex-col items-start gap-4 md:w-[calc((100%-36px)*0.5102)] md:shrink-0 lg:w-auto xl:w-[calc((100%-36px)*0.5102)]">
           <Status tone="white">Shipped · open source</Status>
           <h3 className="text-headline-m text-white/95">Silmaril &amp; a proved sha256sum binary</h3>
@@ -115,7 +109,7 @@ function Plate() {
             href={siteConfig.links.github}
             className="group/button mt-6 inline-flex items-center gap-3 bg-lime px-5 py-[15px] font-mono text-[12px] leading-[14px] tracking-[0.05em] text-ink uppercase sm:whitespace-nowrap transition-[background-color,translate] duration-250 ease-(--ease-fade) hover:bg-[#d4d78c] active:translate-y-px active:duration-100 max-sm:w-full max-sm:justify-between"
           >
-            Inspect silmaril-lean on GitHub
+            Inspect Silmaril on GitHub
             <Mark tone="ink" className="transition-transform duration-500 ease-(--ease-spring) group-hover/button:translate-x-[3px] group-focus-visible/button:translate-x-[3px]" />
           </Link>
         </div>
@@ -131,8 +125,10 @@ function Plate() {
               ))}
             </code>
           </pre>
-          <div aria-hidden className="min-h-4 flex-1" />
-          <p className="flex items-center gap-2 text-micro text-white/90" {...reveal("fade", 1900)}>
+          <div aria-hidden className="w-[192px] max-w-full" {...reveal("wipe", 1800)}>
+            <Image src={codeBlock} alt="" sizes="192px" className="pointer-events-none block h-auto w-full select-none" />
+          </div>
+          <p className="mt-[22px] flex items-center gap-2 text-micro text-white/90" {...reveal("fade", 2200)}>
             <span aria-hidden className="size-1.5 shrink-0 bg-white" />
             Checked by the Lean 4 kernel
           </p>
@@ -166,13 +162,13 @@ export function Proof() {
             src={cloudPlateCorner}
             width={256}
             height={192}
-            className="absolute -top-16 -left-4 h-auto w-[160px] md:-left-(--content-inset) md:w-[200px] lg:-left-16 lg:w-[256px]"
+            className="absolute mix-blend-darken -top-[46px] -left-4 h-auto w-[160px] md:-left-(--content-inset) md:w-[200px] lg:-left-16 lg:w-[256px]"
           />
           <Cloud
             src={cloudEdge}
             width={256}
             height={192}
-            className="absolute right-[calc(-1*var(--content-inset))] -top-16 hidden h-auto w-[256px] lg:block"
+            className="absolute mix-blend-darken right-[calc(-1*var(--content-inset))] -top-[46px] hidden h-auto w-[256px] lg:block"
           />
 
           <Plate />
@@ -194,10 +190,10 @@ export function Proof() {
         </div>
 
         {/* ── Route · shipped to active research ─────────────── */}
-        <div className="relative mt-12 lg:mt-0 lg:pt-[53px]">
+        <div className="relative mt-12 lg:mt-0 lg:pt-[71px]">
           {/* vertical rule from the plate down to the first bracket */}
-          <span aria-hidden data-reveal="grow-y" className="absolute top-0 left-[14.4px] hidden h-[53px] w-[1.2px] bg-ink lg:block" />
-          <p className="text-micro mb-6 w-fit text-ink lg:absolute lg:top-6 lg:left-10 lg:mb-0" {...reveal("type", 300)}>
+          <span aria-hidden data-reveal="grow-y" className="absolute top-0 left-[14.4px] hidden h-[71px] w-[1.2px] bg-ink lg:block" />
+          <p className="text-micro mb-6 w-fit text-ink lg:absolute lg:top-[42px] lg:left-10 lg:mb-0" {...reveal("type", 300)}>
             Active research · not yet shipped
           </p>
 
@@ -211,7 +207,7 @@ export function Proof() {
                   <DashedRule className="top-[14.5px] right-[calc(-40px-var(--content-inset))] left-[30px] hidden lg:block" />
                 )}
                 <h3 className="text-label mt-[19px] text-ink">{item.title}</h3>
-                <p className="text-small mt-2.5 text-ink-muted">{item.body}</p>
+                <p className="text-small mt-2 text-ink-muted">{item.body}</p>
               </li>
             ))}
           </ul>

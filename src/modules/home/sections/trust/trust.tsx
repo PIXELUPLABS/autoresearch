@@ -9,9 +9,9 @@ import cloudEdge from "./assets/cloud-edge.png";
 import { Terminal } from "./terminal";
 
 /*
- * Figma "A6 · Trust & open science" (3114:3946) · 1440 × 980.
+ * Figma "A6 · Trust & open science" (3245:739) · 1440 × 887.
  * ≥1024px: a stepped ink panel (bleeds left) holds the copy in flow;
- * the cloud, the green terminal plate and the index list sit on top,
+ * the cloud and the periwinkle terminal plate sit on top,
  * placed against the 1440 frame (the frame is a size container, so
  * `cqw` = frame width). Below 1024px (derived, no design) the panel
  * goes full bleed and the terminal follows it on paper.
@@ -37,18 +37,16 @@ const repositories = [
   { label: "piloop on GitHub", href: siteConfig.links.github },
 ];
 
-const index = ["[KERNEL / LEAN 4]", "[LICENCE / MIT]", "[REPOS / 02]"];
-
 export function Trust() {
   return (
     <Section id="trust" labelledBy="trust-title">
-      <div className="frame @container pb-14 md:pb-16 lg:py-24">
+      <div className="frame @container pb-14 md:pb-16 lg:pt-24 lg:pb-[3px]">
         {/* ── Cloud · edge (336 × 192 at x 1104, y 160) ───────── */}
         <Cloud
           src={cloudEdge}
           width={336}
           height={192}
-          className="absolute right-0 hidden h-auto w-[23.333cqw] lg:top-[160px] lg:block"
+          className="absolute right-0 hidden h-auto w-[23.333cqw] mix-blend-darken lg:top-[160px] lg:block"
         />
 
         {/* ── Ink panel · stepped ─────────────────────────────── */}
@@ -67,7 +65,7 @@ export function Trust() {
               Verify our claims without trusting us.
             </Heading>
 
-            <ul className="mt-12 flex flex-col lg:mt-[79px] lg:w-[calc(100cqw-2*var(--content-inset)-440px-48px)] xl:w-[calc(100cqw-2*var(--content-inset)-440px-80px)]">
+            <ul className="mt-12 flex flex-col lg:mt-[51px] lg:w-[calc(100cqw-2*var(--content-inset)-440px-48px)] xl:w-[calc(100cqw-2*var(--content-inset)-440px-80px)]">
               {pillars.map((pillar, i) => (
                 <li
                   key={pillar.title}
@@ -95,7 +93,7 @@ export function Trust() {
           </div>
         </div>
 
-        {/* ── Terminal + index ───────────────────────────────── */}
+        {/* ── Terminal (440 × 312 at x 880, y 400) ───────────── */}
         <div className="relative px-(--content-inset) pt-14 md:pt-16 lg:static lg:p-0">
           <Cloud
             src={cloudEdge}
@@ -104,11 +102,6 @@ export function Trust() {
             className="absolute top-6 right-0 h-auto w-[200px] md:top-8 md:w-[280px] lg:hidden"
           />
           <Terminal className="relative w-full max-w-[440px] md:min-h-[312px] lg:absolute lg:top-[400px] lg:right-(--content-inset) lg:w-[440px]" />
-          <ul className="mt-6 flex flex-col gap-[3px] text-micro text-ink lg:absolute lg:top-[760px] lg:left-[75.556cqw] lg:mt-0" {...reveal("fade", 200)}>
-            {index.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
         </div>
       </div>
     </Section>

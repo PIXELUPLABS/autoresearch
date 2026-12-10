@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { cn } from "@/lib/cn";
 import { reveal } from "@/lib/motion";
-import greenPlate from "./assets/green-plate.png";
+import periwinklePlate from "./assets/periwinkle-plate.png";
 
 /* Continuation lines are indented with padding (not spaces) so they wrap cleanly on phones. */
 const commands = [
@@ -13,22 +13,22 @@ const commands = [
 ];
 
 /**
- * Figma "Green plate" (3114:3985) + "Terminal" (3114:3987) · 440 × 312.
- * The plate's risograph shader is baked into a 2x PNG export; the
- * commands stay real text.
+ * Figma "Terminal · run it yourself" (3245:780) · 440 × 312, periwinkle.
+ * The cloud plate (3245:779, risograph shader, 55% darken) is baked into
+ * a 2x PNG export over the periwinkle fill; the commands stay real text.
  */
 export function Terminal({ className }: { className?: string }) {
   return (
-    <figure className={cn("relative overflow-clip bg-signal-green", className)} {...reveal()}>
+    <figure className={cn("relative flex flex-col overflow-clip bg-periwinkle", className)} {...reveal()}>
       <Image
-        src={greenPlate}
+        src={periwinklePlate}
         alt=""
         aria-hidden
         fill
         sizes="440px"
         className="pointer-events-none object-cover select-none"
       />
-      <div className="relative flex h-full flex-col gap-3.5 p-5 sm:p-6">
+      <div className="relative flex flex-1 flex-col gap-3.5 p-5 sm:p-6">
         <figcaption className="text-micro text-white/80">Run it yourself</figcaption>
         <pre className="text-code whitespace-pre-wrap text-white [overflow-wrap:anywhere]">
           <code>

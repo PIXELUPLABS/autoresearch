@@ -10,7 +10,7 @@ import { CandidatesFigure } from "./candidates-figure";
 import { FigureLegend } from "./figure-legend";
 
 /*
- * Figma "A1 · Hero" (3114:4374) · 1440 × 960.
+ * Figma "A1 · Hero" (3245:317, v2) · 1440 × 960.
  * Top: headline + lead (flow layout). Bottom: the ink panel and the
  * "candidates → theorem" figure, laid out in % of the 1440 × 444 band
  * so it scales with the frame from 1024px up. Below 1024px the band
@@ -27,7 +27,7 @@ export function Hero() {
     <Section id="hero" labelledBy="hero-title" className="pt-14">
       {/* ── Headline + lead ───────────────────────────────────── */}
       <div className="content flex flex-col gap-10 pt-14 pb-14 md:pt-20 lg:flex-row lg:items-start lg:justify-between lg:gap-12 lg:pb-[86px] xl:pt-[100px]">
-        <div className="flex max-w-[620px] flex-col gap-8 xl:-ml-[13px]">
+        <div className="flex max-w-[620px] flex-col gap-8">
           <h1 id="hero-title" className="ar-intro text-headline-xl max-w-[505px] text-ink" style={delay(100)}>
             Can AI prove software works on{" "}
             <span className="relative inline-block italic">
@@ -40,7 +40,7 @@ export function Hero() {
             </span>
           </h1>
           <p className="ar-intro text-micro text-ink" style={delay(300)}>
-            Open-source Lean 4 proofs | sha256sum binary proved | Real spec bugs found
+            Open-source Lean 4 proofs · sha256sum binary proved · Real spec bugs found
           </p>
         </div>
 
@@ -66,7 +66,7 @@ export function Hero() {
           height={128}
           priority
           className="ar-intro-fade absolute h-auto"
-          style={{ left: x(816), top: y(-64), width: x(256), ...delay(900) }}
+          style={{ left: x(776), top: y(-44), width: x(256), ...delay(900) }}
         />
         {/* Ink panel bleeds to the viewport's left edge above 1440px */}
         <div
@@ -89,12 +89,12 @@ export function Hero() {
 
         <FigureLegend className="ar-intro-fade absolute gap-12" style={{ left: x(64), top: y(387), ...delay(1500) }} />
 
-        <div className="ar-intro absolute flex flex-col gap-3 text-ink" style={{ left: x(1124), top: y(188), ...delay(2400) }}>
-          <p className="font-mono text-[34px] leading-[40px] font-medium">Theorem</p>
+        <div className="ar-intro absolute flex flex-col gap-3 text-ink" style={{ left: x(1124), top: y(182), ...delay(2400) }}>
+          <p className="font-mono text-[34px] leading-[41px] font-medium">Theorem</p>
           <p className="text-micro">Every input · Lean 4 kernel</p>
         </div>
 
-        <WordmarkTag className="ar-intro-wipe absolute [--dur:0.8s]" style={{ left: x(756), top: y(364), ...delay(2600) }} />
+        <WordmarkTag className="ar-intro-wipe absolute [--dur:0.8s]" style={{ left: x(936), top: y(364), ...delay(2600) }} />
       </div>
 
       {/* ── Figure band · <1024px (derived, no design) ────────── */}
@@ -117,11 +117,11 @@ export function Hero() {
           </div>
         </div>
         <div className="relative">
-          <div aria-hidden className="absolute inset-y-0 left-0 w-[49.4%] bg-ink" />
-          <CandidatesFigure viewBox="270 0 1106 328" className="relative block w-full" />
+          <div aria-hidden className="absolute inset-y-0 left-0 w-[54.06%] bg-ink" />
+          <CandidatesFigure viewBox="270 0 1010 328" className="relative block w-full" />
         </div>
         <div className="flex items-start justify-between gap-6">
-          <div className="w-[49.4%] bg-ink px-(--content-inset) pt-4 pb-8">
+          <div className="w-[54.06%] bg-ink px-(--content-inset) pt-4 pb-8">
             <FigureLegend className="flex-col items-start gap-2.5" />
           </div>
           <div className="ar-intro flex flex-col items-end gap-3 pt-4 pr-(--content-inset) text-right" style={delay(2400)}>

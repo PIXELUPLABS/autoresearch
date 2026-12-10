@@ -12,9 +12,10 @@ import { StepBlock } from "./step-block";
 import { elfBytes, limitsText, limitsTitle, steps } from "./steps";
 
 /*
- * Figma "A3 · How it works" (3114:4121) · 1440 × 1970.
+ * Figma "A3 · How it works" (v2 3245:476, was 3114:4121) · 1440 × 1780.
  *
- * ≥1024px: the desktop composition. Everything sits in one 1970px-tall band.
+ * ≥1024px: the desktop composition. Everything sits in one 1780px-tall band (the spine
+ * figure itself is 1808 tall and is clipped by the section).
  * Horizontal positions are % of the 1440 frame (the hero technique); vertical
  * positions stay in Figma px, so the text blocks keep the room they need as
  * the frame narrows. The spine's connector lines stretch horizontally with the
@@ -32,6 +33,13 @@ const at = (ax: number, left: number) => `calc(${x(ax)} - ${(ax - left).toFixed(
 const BLEED = "min(0px, calc((100% - 100vw) / 2))";
 
 const [s1, s2, s3, s4] = steps;
+
+/** Ink panel dot grid (Figma AR/Panel · Ink dot-grid): ~1.5px dots, 13.85px pitch, first dot at (12.7, 15.5). */
+const inkDots: CSSProperties = {
+  backgroundImage: "radial-gradient(circle, rgb(37 38 43) 0.75px, transparent 1.25px)",
+  backgroundSize: "13.85px 13.85px",
+  backgroundPosition: "5.8px 8.6px",
+};
 
 const microInk = "text-micro text-ink whitespace-nowrap";
 
@@ -116,7 +124,7 @@ function Limits({ className, style }: { className?: string; style?: CSSPropertie
   return (
     <aside
       aria-label={limitsTitle}
-      className={cn("flex flex-col gap-3 bg-lavender px-7 pt-[26px] pb-7 text-ink", className)}
+      className={cn("flex flex-col gap-2 bg-lavender px-7 py-6 text-ink", className)}
       style={style}
     >
       <p className="text-label">{limitsTitle}</p>
@@ -149,12 +157,14 @@ export function HowItWorks() {
       </div>
 
       {/* ═════════ ≥1024px · desktop composition (from design) ═════════ */}
-      <div className="frame hidden h-[1970px] lg:block">
+      <div className="frame hidden h-[1780px] lg:block">
         {/* Ink panel · stepped (3114:4125): three rectangles, bleeding at both frame edges */}
         <div aria-hidden className="absolute top-[876px] h-[778px] bg-ink" style={{ left: BLEED, right: x(W - 416) }} />
         <div aria-hidden className="absolute top-[940px] h-[714px] bg-ink" style={{ left: x(416), right: x(W - 1024) }} />
         <div aria-hidden className="absolute top-[1004px] h-[707px] bg-ink" style={{ left: x(792), right: BLEED }} />
         <div aria-hidden className="absolute top-[940px] h-[64px] bg-ink" style={{ left: x(792), right: x(W - 1024) }} />
+        {/* AR/Panel · Ink dot-grid: one layer over the whole panel box; `lighten` shows the dots on ink only (paper is lighter) */}
+        <div aria-hidden className="absolute top-[876px] h-[835px] mix-blend-lighten" style={{ left: BLEED, right: BLEED, ...inkDots }} />
 
         {/* Proof spine (3114:4132) */}
         <div role="img" aria-label={diagramLabel} className="pointer-events-none absolute inset-0">
@@ -198,17 +208,17 @@ export function HowItWorks() {
         <Cloud src={cloudPanelEdge} width={192} height={192} className="absolute top-[1628px] right-0 h-auto w-[128px] xl:top-[1564px] xl:w-[192px]" />
 
         {/* Steps */}
-        <StepBlock step={s1} tone="paper" idPrefix="d" className="absolute top-[340px]" style={{ left: x(120), width: stepWidth }} reveal={reveal()} />
-        <StepBlock step={s2} tone="paper" idPrefix="d" className="absolute top-[600px]" style={{ right: x(120), width: stepWidth }} reveal={reveal()} />
-        <div className="absolute top-[986px] w-[380px]" style={{ left: x(120) }}>
+        <StepBlock step={s1} tone="paper" idPrefix="d" className="absolute top-[322px]" style={{ left: x(120), width: stepWidth }} reveal={reveal()} />
+        <StepBlock step={s2} tone="paper" idPrefix="d" className="absolute top-[582px]" style={{ right: x(120), width: stepWidth }} reveal={reveal()} />
+        <div className="absolute top-[968px] w-[380px]" style={{ left: x(120) }}>
           <Heading as="p" size="l" className="text-white/95 !text-wrap" {...reveal()}>
             Trusted tiny kernel.
           </Heading>
         </div>
-        <StepBlock step={s3} tone="ink" idPrefix="d" className="absolute top-[1156px]" style={{ left: x(120), width: stepWidth }} reveal={reveal()} />
-        <StepBlock step={s4} tone="ink" idPrefix="d" className="absolute top-[1228px]" style={{ right: x(120), width: stepWidth }} reveal={reveal()} />
+        <StepBlock step={s3} tone="ink" idPrefix="d" className="absolute top-[1138px]" style={{ left: x(120), width: stepWidth }} reveal={reveal()} />
+        <StepBlock step={s4} tone="ink" idPrefix="d" className="absolute top-[1210px]" style={{ right: x(120), width: stepWidth }} reveal={reveal()} />
 
-        <div className="absolute top-[1534px]" style={{ left: x(120), width: `max(${x(608)}, 480px)` }} {...reveal("rise")}>
+        <div className="absolute top-[1516px]" style={{ left: x(120), width: `max(${x(608)}, 480px)` }} {...reveal("rise")}>
           <Limits />
         </div>
       </div>
@@ -229,7 +239,7 @@ export function HowItWorks() {
           </MobileStep>
         </ol>
 
-        <div className="relative mt-10 bg-ink pt-12 pb-16 md:pt-16">
+        <div className="relative mt-10 bg-ink pt-12 pb-16 md:pt-16" style={inkDots}>
           <div className="content flex flex-col">
             <p className="text-micro text-white/80">Trust boundary</p>
             <Heading as="p" size="l" className="mt-4 mb-10 max-w-[380px] text-white/95">

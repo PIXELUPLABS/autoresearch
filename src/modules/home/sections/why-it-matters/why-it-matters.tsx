@@ -6,14 +6,14 @@ import { cn } from "@/lib/cn";
 import { reveal } from "@/lib/motion";
 import tileCloud from "./assets/tile-cloud.png";
 import { ChartsFigure } from "./charts-figure";
-import { ProofDagFigure } from "./proof-dag-figure";
+import { DAG_AT, ProofDagFigure } from "./proof-dag-figure";
 import { SquareFigure } from "./square-figure";
 
 /*
- * Figma "A2 · Why it matters" (3114:4517) · 1440 × 1184.
+ * Figma "A2 · Why it matters" (3245:387, v2) · 1440 × 1117.
  * Header row (H2 + lead) and three barrier columns in flow layout.
  * Each column = a 352 × 304 figure tile (labels are HTML, placed in % of
- * the tile) + caption + h3 + body. From 1024px up the columns are
+ * the tile) + h3 + body (no captions in v2). From 1024px up the columns are
  * staggered 96px; below that they lose the offset (2-up on tablet,
  * stacked on phones).
  */
@@ -35,11 +35,16 @@ type Label = {
    */
   anchor?: "right" | "center";
   className?: string;
+  /** Staged figures only: when this label fades in (ms after the tile's delay). */
+  at?: number;
 };
 
 function TileLabels({ labels, className }: { labels: Label[]; className?: string }) {
-  return <div data-draw-after className="absolute inset-0">{labels.map((l) => {
-    const style: CSSProperties = { top: `${(l.y / TILE_H) * 100}%` };
+  // Staged labels time themselves; the rest fade in together after the lines.
+  const staged = labels.some((l) => l.at !== undefined);
+  return <div data-draw-after={staged ? undefined : true} className="absolute inset-0">{labels.map((l) => {
+    const style = { top: `${(l.y / TILE_H) * 100}%` } as CSSProperties & Record<"--at", string>;
+    if (l.at !== undefined) style["--at"] = `${l.at}ms`;
     if (l.anchor === "right") style.right = `${((TILE_W - l.x - l.w) / TILE_W) * 100}%`;
     else if (l.anchor === "center") {
       style.left = `${((l.x + l.w / 2) / TILE_W) * 100}%`;
@@ -48,7 +53,7 @@ function TileLabels({ labels, className }: { labels: Label[]; className?: string
     return (
       <span
         key={l.text}
-        className={cn("absolute text-micro whitespace-nowrap", className, l.className)}
+        className={cn("absolute text-micro whitespace-nowrap", l.at !== undefined && "ar-staged", className, l.className)}
         style={style}
       >
         {l.text}
@@ -79,37 +84,38 @@ const squareLabels: Label[] = [
 ];
 
 const dagLabels: Label[] = [
-  { text: "#a91f", x: 160, y: 50, w: 36, anchor: "center" },
-  { text: "#3c07", x: 84, y: 130, w: 36, anchor: "center" },
-  { text: "#e5b2", x: 236, y: 130, w: 36, anchor: "center" },
-  { text: "#77d0", x: 28, y: 210, w: 36, anchor: "center" },
-  { text: "#0f4a", x: 160, y: 210, w: 36, anchor: "center", className: "text-white" },
-  { text: "#c218", x: 292, y: 210, w: 36, anchor: "center" },
-  { text: "Lean 4", x: 16, y: 238, w: 43 },
-  { text: "HOL", x: 148, y: 238, w: 21 },
-  { text: "Verified once", x: 148, y: 252, w: 93 },
-  { text: "Binary", x: 280, y: 238, w: 43, anchor: "right" },
+  { text: "#a91f", x: 160, y: 50, w: 36, anchor: "center", at: DAG_AT.root + 150 },
+  { text: "#3c07", x: 84, y: 130, w: 36, anchor: "center", at: DAG_AT.tier2 + 150 },
+  { text: "#e5b2", x: 236, y: 130, w: 36, anchor: "center", at: DAG_AT.tier2 + 230 },
+  { text: "#77d0", x: 28, y: 210, w: 36, anchor: "center", at: DAG_AT.tier3 + 150 },
+  { text: "#0f4a", x: 160, y: 210, w: 36, anchor: "center", className: "text-white", at: DAG_AT.tier3 + 230 },
+  { text: "#c218", x: 292, y: 210, w: 36, anchor: "center", at: DAG_AT.tier3 + 310 },
+  { text: "Lean 4", x: 16, y: 238, w: 43, at: DAG_AT.legend },
+  { text: "HOL", x: 148, y: 238, w: 21, at: DAG_AT.legend + 80 },
+  { text: "Verified once", x: 148, y: 252, w: 93, at: DAG_AT.legend + 80 },
+  { text: "Binary", x: 280, y: 238, w: 43, anchor: "right", at: DAG_AT.legend + 160 },
 ];
 
 type Barrier = {
   n: string;
-  caption: string;
   title: string;
   body: string;
   figureLabel: string;
   tile: ReactNode;
   /** Stagger from 1024px up (Figma: 0 / 96 / 192). */
   offset: string;
+  /** Title → body gap (Figma: 14 in column 1, 12 in columns 2 and 3). */
+  textGap: string;
 };
 
 const barriers: Barrier[] = [
   {
     n: "01",
-    caption: "Fig. 2.1 — Partial specs · 2 charts, 1 overlap",
     title: "No one has a complete spec",
     body: "Classic verification needs one complete specification before you can prove anything. Real software is thousands of libraries with moving requirements. We build compositional specs grounded in institution theory: partial specs that fit together across modules, like overlapping charts in an atlas.",
     figureLabel: "Two overlapping charts, U1 and U2, linking module A to module C through the region where the specs agree",
     offset: "lg:mt-0",
+    textGap: "gap-3.5",
     tile: (
       <>
         <Cloud
@@ -126,11 +132,11 @@ const barriers: Barrier[] = [
   },
   {
     n: "02",
-    caption: "Fig. 2.2 — Commutative square · compiler untrusted",
     title: "Compilers and binaries break source assumptions",
     body: "Proving a simplified model of C or Rust still means trusting the compiler, linker, and toolchain. We verify compiled x86-64 ELF and WebAssembly binaries directly, lifting machine code into SSA IR, so the theorem covers the exact bytes that run.",
     figureLabel: "Commutative square: source compiles to x86-64 ELF bytes outside the trusted base; the bytes are lifted to SSA IR, which matches the behavioral spec",
     offset: "lg:mt-24",
+    textGap: "gap-3",
     tile: (
       <>
         <div className="absolute inset-0 bg-ink" />
@@ -141,11 +147,11 @@ const barriers: Barrier[] = [
   },
   {
     n: "03",
-    caption: "Fig. 2.3 — Content-addressed proof DAG · schematic",
     title: "Every verification project starts from zero",
     body: "A proof in Lean, Coq/Rocq, Isabelle, or HOL stays trapped in one repo and breaks when a dependency changes. We are building category.wiki, a content-addressed home for specs and proofs, so a library is verified once and composed everywhere.",
     figureLabel: "Proof DAG of content-addressed nodes; Lean 4, HOL and binary proofs share one node that is verified once",
     offset: "lg:mt-48",
+    textGap: "gap-3",
     tile: (
       <>
         <div className="absolute inset-0 bg-lavender" />
@@ -178,21 +184,18 @@ export function WhyItMatters() {
         <ol className="mt-12 grid grid-cols-1 gap-y-14 md:grid-cols-2 md:gap-x-8 lg:mt-9 lg:grid-cols-[repeat(3,29.3334%)] lg:items-start lg:gap-x-[5.3333%]">
           {barriers.map((b, i) => (
             <li key={b.n} className={cn("group/barrier flex max-w-[480px] flex-col md:max-w-none", b.offset)} {...reveal("rise", i * 120)}>
-              <figure className="flex flex-col gap-3.5">
-                <div
-                  className="relative aspect-[352/304] w-full"
-                  role="img"
-                  aria-label={`Figure: ${b.figureLabel}`}
-                  data-draw
-                  style={{ "--rd": `${250 + i * 120}ms` } as CSSProperties}
-                >
-                  <div aria-hidden className="contents">
-                    {b.tile}
-                  </div>
+              <div
+                className="relative aspect-[352/304] w-full"
+                role="img"
+                aria-label={`Figure: ${b.figureLabel}`}
+                data-draw
+                style={{ "--rd": `${250 + i * 120}ms` } as CSSProperties}
+              >
+                <div aria-hidden className="contents">
+                  {b.tile}
                 </div>
-                <figcaption className="text-micro text-ink">{b.caption}</figcaption>
-              </figure>
-              <div className="mt-[34px] flex flex-col gap-3.5">
+              </div>
+              <div className={cn("mt-8 flex flex-col", b.textGap)}>
                 <h3 className="text-headline-s text-ink">
                   <span className="sr-only">Barrier {b.n}: </span>
                   {b.title}
@@ -204,7 +207,7 @@ export function WhyItMatters() {
         </ol>
 
         {/* ── Index ──────────────────────────────────────────── */}
-        <ul className="mt-14 flex flex-col gap-[3px] text-micro text-ink lg:-mt-[9px]" {...reveal("fade")}>
+        <ul className="mt-14 flex flex-col gap-[3px] text-micro text-ink lg:mt-1" {...reveal("fade")}>
           <li>[01 / Spec]</li>
           <li>[02 / Compiler]</li>
           <li>[03 / Reuse]</li>

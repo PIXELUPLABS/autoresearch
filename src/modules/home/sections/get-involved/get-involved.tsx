@@ -1,6 +1,7 @@
 import { Section } from "@/components/layout/section";
 import { Cloud } from "@/components/ui/cloud";
 import { Heading } from "@/components/ui/heading";
+import { RunningHead } from "@/components/ui/running-head";
 import { TextLink } from "@/components/ui/text-link";
 import { reveal } from "@/lib/motion";
 import cloudCardCorner from "./assets/cloud-card-corner.png";
@@ -10,22 +11,24 @@ import { PathwayIndex } from "./pathway-index";
 import { Arrow } from "./pathway-figures";
 
 /*
- * Figma "A7 · Get involved" (3114:3748) · 1440 × 733.
- * Intro (x 120, y 150, 560 wide) and the tabbed pathway card (x 800, y 136,
- * 520 wide) sit at the two ends of the content row; the stepped cloud plate
- * (3114:3752, 312 × 256 at x 1128, y 72) peeks out from behind the card's
+ * Figma "A7 · Get involved" (v2 3245:791) · 1440 × 733.
+ * Intro column (running head, then H2 at +40; x 120, y 72, 560 wide) and the
+ * tabbed pathway card (x 800, y 136, 520 wide) sit at the two ends of the
+ * content row; the stepped cloud plate (3245:795, 312 × 256 at x 1128, y 72)
+ * peeks out from behind the card's
  * top-right corner and runs to the frame edge. Below 1024 the intro stacks
  * above the card (derived).
  */
 
 export function GetInvolved() {
   return (
-    <Section id="get-involved" labelledBy="get-involved-title" frameLineClassName="bg-ink">
+    <Section id="get-involved" labelledBy="get-involved-title">
       <PathwayProvider>
-      <div className="content flex flex-col gap-16 pt-(--section-pad) pb-(--section-pad) md:gap-28 lg:flex-row lg:items-start lg:justify-between lg:gap-12 lg:pt-[136px] lg:pb-[120px]">
+      <div className="content flex flex-col gap-16 pt-(--section-pad) pb-(--section-pad) md:gap-28 lg:flex-row lg:items-start lg:justify-between lg:gap-12 lg:pb-[120px]">
         {/* ── Intro ─────────────────────────────────────────── */}
-        <div className="flex min-w-0 flex-col items-start lg:mt-3.5 lg:max-w-[560px] lg:flex-1">
-          <Heading id="get-involved-title" size="l" className="text-ink" {...reveal()}>
+        <div className="flex min-w-0 flex-col items-start lg:max-w-[560px] lg:flex-1">
+          <RunningHead className="text-ink" {...reveal("fade")}>Autoresearch / get involved / 006</RunningHead>
+          <Heading id="get-involved-title" size="l" className="mt-[26px] text-ink" {...reveal()}>
             Read the proofs, collaborate, or join.
           </Heading>
           <p className="text-body mt-6 max-w-[400px] text-ink" {...reveal("rise", 80)}>
@@ -44,7 +47,7 @@ export function GetInvolved() {
         </div>
 
         {/* ── Pathway card + cloud plate ────────────────────── */}
-        <div className="relative w-full lg:min-h-[477px] lg:w-[46%] lg:max-w-[520px] lg:shrink-0 xl:w-[520px]">
+        <div className="relative w-full lg:mt-16 lg:min-h-[477px] lg:w-[46%] lg:max-w-[520px] lg:shrink-0 xl:w-[520px]">
           <Cloud
             src={cloudCardCorner}
             width={312}

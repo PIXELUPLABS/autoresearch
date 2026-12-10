@@ -248,3 +248,18 @@ html[data-motion] [data-draw] [data-draw-after] {
 html[data-motion] [data-draw]:not([data-inview]) [data-draw-after] {
   opacity: 0;
 }
+
+/* A2 proof DAG builds top-down, one tier at a time (`--at` per part,
+ * set in proof-dag-figure.tsx). Labels arrive with their node. */
+html[data-motion] [data-draw][data-inview] .ar-dag path {
+  animation-delay: calc(var(--rd, 0ms) + var(--at, 0ms));
+}
+html[data-motion] [data-draw][data-inview] .ar-dag path[pathLength] {
+  animation-duration: 0.65s;
+}
+html[data-motion] [data-draw] .ar-staged {
+  transition: opacity 0.5s var(--ease-fade) calc(var(--rd, 0ms) + var(--at, 0ms));
+}
+html[data-motion] [data-draw]:not([data-inview]) .ar-staged {
+  opacity: 0;
+}

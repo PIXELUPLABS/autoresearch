@@ -121,7 +121,7 @@
   font-family: var(--font-sans);
   font-weight: 400;
   font-size: 16px;
-  line-height: 1.55;
+  line-height: 1.2;
   letter-spacing: -0.005em;
   @media (min-width: 768px) {
     font-size: 18px;

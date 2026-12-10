@@ -19,7 +19,7 @@ export function CandidatesFigure({ className, viewBox, preserveAspectRatio }: Pr
       <svg data-part="cand" style={{ "--rd": "1330ms" } as CSSProperties} x="543.93" y="303.99" width="24.08" height="24.01" viewBox="0 0 24 24" preserveAspectRatio="none" overflow="visible"><path d="M24 0H0V24H24V0Z" fill="white"/></svg>
       <svg data-part="core" x="1017.96" y="147.99" width="16.1" height="16.01" viewBox="0 0 16 16" preserveAspectRatio="none" overflow="visible"><path d="M16 0H0V16H16V0Z" fill="#1A1B20"/></svg>
       <svg data-part="lock" x="1005.49" y="135.49" width="41.04" height="41.02" viewBox="0 0 41 41" preserveAspectRatio="none" overflow="visible"><path d="M0.5 10.5V0.5H10.5M30.5 0.5H40.5V10.5M40.5 30.5V40.5H30.5M10.5 40.5H0.5V30.5" stroke="#1A1B20"/></svg>
-      <svg data-part="theorem" x="1046" y="155.5" width="330" height="1" viewBox="0 0 330 1" preserveAspectRatio="none" overflow="visible"><path pathLength="1" d="M0 0.5H330" stroke="#1A1B20"/></svg>
+      <svg data-part="theorem" x="1046" y="155.5" width="234" height="1" viewBox="0 0 234 1" preserveAspectRatio="none" overflow="visible"><path pathLength="1" d="M0 0.5H234" stroke="#1A1B20"/></svg>
     </svg>
   );
 }

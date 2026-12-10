@@ -6,20 +6,19 @@ Next.js 16 (App Router) + Tailwind 4 landing page built from Figma.
 
 ## Design source
 
-- Figma file: https://www.figma.com/design/rMT8Z7vLxerrOEwRRC30Zk/Autoresearch--For-Work-?node-id=3114-3722 (section "Direction A")
-- Only the **first option** of each section is built (left column, x=40). Frames named "… · 2" (right column) are the alternate options and are **not** built.
+- Figma file: https://www.figma.com/design/rMT8Z7vLxerrOEwRRC30Zk/Autoresearch--For-Work-?node-id=3245-316 (frame "Home · v2 FIxed", the full landing page; earlier builds used the "Direction A" sections at 3114:3722)
 - Desktop frames are 1440 wide. There are no tablet or mobile frames: those layouts are derived (see Responsive rules).
 
 | Section | Figma node | Module |
 |---|---|---|
-| A1 · Hero (+ header) | 3114:4374 | `src/modules/home/sections/hero/` |
-| A2 · Why it matters | 3114:4517 | `src/modules/home/sections/why-it-matters/` |
-| A3 · How it works | 3114:4121 | `src/modules/home/sections/how-it-works/` |
-| A4 · Proof & artifacts | 3114:4446 | `src/modules/home/sections/proof/` |
-| A5 · Team | 3114:3998 | `src/modules/home/sections/team/` |
-| A6 · Trust & open science | 3114:3946 | `src/modules/home/sections/trust/` |
-| A7 · Get involved (+ card states 3114:3827 as tabs) | 3114:3748 | `src/modules/home/sections/get-involved/` |
-| A8 · Footer | 3114:3723 | `src/components/layout/site-footer.tsx` |
+| A1 · Hero (+ header) | 3245:317 | `src/modules/home/sections/hero/` |
+| A2 · Why it matters | 3245:387 | `src/modules/home/sections/why-it-matters/` |
+| A3 · How it works | 3245:476 | `src/modules/home/sections/how-it-works/` |
+| A4 · Proof & artifacts | 3245:612 | `src/modules/home/sections/proof/` |
+| A5 · Team | 3245:683 | `src/modules/home/sections/team/` |
+| A6 · Trust & open science | 3245:739 | `src/modules/home/sections/trust/` |
+| A7 · Get involved (+ card states 3114:3827 as tabs) | 3245:791 | `src/modules/home/sections/get-involved/` |
+| A8 · Footer | 3245:871 | `src/components/layout/site-footer.tsx` |
 
 ## Commands
 
@@ -54,7 +53,7 @@ public/textures/       paper ground textures (CSS backgrounds)
 - Colours (`bg-*`, `text-*`): `paper`, `lime`, `ink`, `ink-brown`, `ink-muted` (#5e5b58), `node-cream`, `cream-line`, `periwinkle`, `mist`, `signal-green`, `lavender`.
 - Type utilities (one per Figma style; size + line height + tracking together):
   `text-headline-xl` 72 · `text-headline-l` 56 · `text-headline-m` 40 · `text-headline-s` 26 (Season Mix),
-  `text-lead` 18 · `text-body` 15 · `text-body-strong` 15/500 · `text-small` 14 (Geist),
+  `text-lead` 18/1.2 · `text-body` 15 · `text-body-strong` 15/500 · `text-small` 14 (Geist),
   `text-label` 12 · `text-micro` 11 (Paper Mono, uppercase) · `text-code` 13.
 - Fonts: `font-display` (Season Mix), `font-wordmark` (Season Sans), `font-sans` (Geist), `font-mono` (Paper Mono).
 - Layout vars: `--frame-max` 1440, `--frame-inset` (frame hairlines: 96 / 64 / 32 / 16), `--content-inset` (content padding: 120 / 88 / 48 / 24), `--section-pad` (72 / 72 / 64 / 56).
@@ -125,6 +124,7 @@ Subtle and one-shot. Everything is off under `prefers-reduced-motion`, and all c
   - CTA arrows nudge right.
   - Team portraits zoom 3%.
   - In A7, the "three ways in" rows select the card's tab (shared through `pathway-context.tsx`).
+  - The A2 proof DAG builds top-down, one row at a time (`DAG_AT` in `proof-dag-figure.tsx`).
 - **Small loops:** the hero's "searching" candidate breathes, the terminal cursor blinks, and the route line in A4 marches.
 
 ## Rules
