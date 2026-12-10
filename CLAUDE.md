@@ -119,14 +119,15 @@ Subtle and one-shot. Everything is off under `prefers-reduced-motion`, and all c
 - **Proof spine:** `.ar-spine-scroll` draws with the scroll (`animation-timeline: view()`, where supported), and the nodes pop at the same line.
 - **Interactions:**
   - Buttons keep their colour and their mark stays put on hover (only the label shuffles); buttons press 1px.
-  - Links: the underline offset grows on hover.
+  - Links (`TextLink`): the underline wipes on hover and focus, sliding out to the right and drawing back from the left without moving off its line (`.ar-link-line`).
   - Header nav: the underline sweeps in.
   - CTA arrows nudge right.
   - Button labels shuffle on hover (fine pointer) and keyboard focus, after sui.io's footer links: a random 2…n−2 of the letters flicker, 40ms apart, through 4 random glyphs each (periwinkle, 60ms per flicker), then settle. Mark the button `data-shuffle` and wrap its label in `<ShuffleText>` (`components/ui/shuffle-text.tsx`); `ButtonLink` does both. Driven by `components/motion/shuffle-hover.tsx`, mounted in the root layout.
   - Team portraits zoom 3%.
   - In A7, the "three ways in" rows select the card's tab (shared through `pathway-context.tsx`).
   - The A2 proof DAG builds top-down, one row at a time (`DAG_AT` in `proof-dag-figure.tsx`).
-- **Small loops:** the hero's "searching" candidate breathes, the terminal cursor blinks, and the route line in A4 marches.
+- **Hero figure loop** (`hero/figure-loop.tsx`): after the intro, one candidate changes state every 1.7s (waiting → searching → checked or rejected → waiting); a checked candidate's line draws to the theorem, white across the ink, then indigo across the paper. It pauses off-screen and in background tabs. Without JS or with reduced motion, Figma's state shows.
+- **Small loops:** searching candidates breathe, the terminal cursor blinks, and the route line in A4 marches.
 
 ## Rules
 

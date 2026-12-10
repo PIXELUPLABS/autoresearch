@@ -7,6 +7,7 @@ import { siteConfig } from "@/config/site";
 import { delay } from "@/lib/motion";
 import cloudPanelCorner from "./assets/cloud-panel-corner.png";
 import { CandidatesFigure } from "./candidates-figure";
+import { FigureLoop } from "./figure-loop";
 import { FigureLegend } from "./figure-legend";
 
 /*
@@ -76,7 +77,7 @@ export function Hero() {
           style={{ left: "min(0px, calc((100% - 100vw) / 2))", right: x(BAND_W - 880), ...delay(150) }}
         />
         <div className="absolute" style={{ left: x(64), top: y(72), width: x(1376) }}>
-          <CandidatesFigure className="block w-full" />
+          <CandidatesFigure idPrefix="hero-fig-lg" className="block w-full" />
         </div>
 
         <div
@@ -123,7 +124,7 @@ export function Hero() {
         </div>
         <div className="relative">
           <div aria-hidden className="absolute inset-y-0 left-0 w-[54.06%] bg-ink" />
-          <CandidatesFigure viewBox="270 0 1010 328" className="relative block w-full" />
+          <CandidatesFigure idPrefix="hero-fig-sm" viewBox="270 0 1010 328" className="relative block w-full" />
         </div>
         <div className="flex items-start justify-between gap-6">
           <div className="w-[54.06%] bg-ink px-(--content-inset) pt-4 pb-8">
@@ -138,6 +139,8 @@ export function Hero() {
           <WordmarkTag className="ar-intro-wipe [--dur:0.8s]" style={delay(2600)} />
         </div>
       </div>
+
+      <FigureLoop />
     </Section>
   );
 }

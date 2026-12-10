@@ -105,7 +105,7 @@
   }
 
   /* Hero figure: binary → candidate proofs → checked → theorem */
-  .ar-hero-figure path[pathLength] {
+  .ar-hero-figure svg[data-part] > path[pathLength] {
     stroke-dasharray: 1;
     animation: ar-draw var(--dur, 1s) var(--ease-draw) var(--rd, 0ms) both;
   }
@@ -113,31 +113,33 @@
     --rd: 650ms;
     --dur: 900ms;
   }
-  .ar-hero-figure [data-part="rays"] {
-    --rd: 1250ms;
-    --dur: 800ms;
-  }
-  .ar-hero-figure [data-part="converge"] {
-    --rd: 1700ms;
-    --dur: 700ms;
-  }
   .ar-hero-figure [data-part="theorem"] {
     --rd: 2350ms;
     --dur: 1000ms;
   }
-  .ar-hero-figure [data-part="cand"] path {
+  .ar-hero-figure [data-pop] {
     transform-box: fill-box;
     transform-origin: center;
     animation:
       ar-pop 0.7s var(--ease-spring) var(--rd, 0ms) both,
       ar-fade 0.35s var(--ease-fade) var(--rd, 0ms) both;
   }
-  /* The "searching" candidate keeps searching: its hatch breathes */
-  .ar-hero-figure [data-part="cand"][data-searching] path {
-    animation:
-      ar-pop 0.7s var(--ease-spring) var(--rd, 0ms) both,
-      ar-fade 0.35s var(--ease-fade) var(--rd, 0ms) both,
-      ar-pulse 2.8s cubic-bezier(0.37, 0, 0.63, 1) calc(var(--rd, 0ms) + 1.6s) infinite;
+  /* Searching candidates breathe */
+  .ar-hero-figure [data-hatch] {
+    animation: ar-pulse 2.8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  }
+  /* The loop (FigureLoop): candidates cross-fade between states; a checked
+     candidate's line draws to the theorem in one motion and retracts back
+     to it when the candidate is sent back. */
+  .ar-hero-figure [data-layer] {
+    transition: opacity 0.5s var(--ease-fade);
+  }
+  .ar-hero-figure [data-out] path {
+    transition: stroke-dashoffset 1.1s var(--ease-draw);
+  }
+  /* Until the loop takes over, output lines wait undrawn; it then draws the checked ones in */
+  html[data-motion] .ar-hero-figure svg[data-hero-figure]:not([data-live]) [data-out] path {
+    stroke-dashoffset: 1;
   }
   .ar-hero-figure [data-part="lock"] path {
     transform-box: fill-box;
@@ -262,4 +264,58 @@ html[data-motion] [data-draw] .ar-staged {
 }
 html[data-motion] [data-draw]:not([data-inview]) .ar-staged {
   opacity: 0;
+}
+
+/* ── Hero figure states (static; the loop only flips data-s / data-on) ── */
+.ar-hero-figure [data-layer] {
+  opacity: 0;
+}
+.ar-hero-figure [data-s="v"] [data-layer="v"],
+.ar-hero-figure [data-s="x"] [data-layer="x"],
+.ar-hero-figure [data-s="r"] [data-layer="r"],
+.ar-hero-figure [data-s="n"] [data-layer="n"] {
+  opacity: 1;
+}
+.ar-hero-figure [data-out] path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.ar-hero-figure [data-out][data-on="1"] path {
+  stroke-dashoffset: 0;
+}
+
+/* ── Text link underline (TextLink) ─────────────────────────────── */
+/* Drawn as a background so it can wipe; sits where the font's underline did. */
+.ar-link-line {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  background-position: 0 100%;
+  padding-bottom: 1px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+@keyframes ar-underline-wipe {
+  0% {
+    background-size: 100% 1px;
+    background-position: 100% 100%;
+  }
+  45% {
+    background-size: 0% 1px;
+    background-position: 100% 100%;
+  }
+  45.01% {
+    background-size: 0% 1px;
+    background-position: 0 100%;
+  }
+  100% {
+    background-size: 100% 1px;
+    background-position: 0 100%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :hover > .ar-link-line,
+  :focus-visible > .ar-link-line {
+    animation: ar-underline-wipe 0.8s var(--ease-in-out);
+  }
 }
