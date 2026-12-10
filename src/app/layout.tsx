@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { SiteHeader } from "@/components/layout/site-header";
 import { InlineScript } from "@/components/motion/inline-script";
-import { ScrambleHover } from "@/components/motion/scramble-hover";
+import { ShuffleHover } from "@/components/motion/shuffle-hover";
 import { siteConfig } from "@/config/site";
 import { fontVariables } from "@/lib/fonts";
 import { MOTION_BOOT } from "@/lib/motion";
@@ -27,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="relative min-h-dvh">
         <SiteHeader />
         {children}
-        <ScrambleHover />
+        <ShuffleHover />
       </body>
     </html>
   );

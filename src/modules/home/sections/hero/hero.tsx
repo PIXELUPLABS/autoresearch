@@ -91,7 +91,10 @@ export function Hero() {
 
         <FigureLegend className="ar-intro-fade absolute gap-12" style={{ left: x(64), top: y(387), ...delay(1500) }} />
 
-        <div className="ar-intro absolute flex flex-col gap-3 text-ink" style={{ left: x(1124), top: y(182), ...delay(2400) }}>
+        {/* Anchored to the theorem rule (band y 228), not to the band's top: the band
+            scales with the frame but the text doesn't, so the rule stays midway
+            between the two lines' letters (11.4px each side) at every width. */}
+        <div className="ar-intro absolute flex flex-col gap-3 text-ink" style={{ left: x(1124), top: `calc(${y(228)} - 44.3px)`, ...delay(2400) }}>
           <p className="font-mono text-[34px] leading-[41px] font-medium">Theorem</p>
           <p className="text-micro">Every input · Lean 4 kernel</p>
         </div>

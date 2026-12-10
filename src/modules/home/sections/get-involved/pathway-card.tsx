@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useId, useRef, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
-import { ScrambleText } from "@/components/ui/scramble-text";
+import { ShuffleText } from "@/components/ui/shuffle-text";
 import { cn } from "@/lib/cn";
 import { usePathway } from "./pathway-context";
 import { Arrow, CollaboratorsFigure, JobSeekersFigure, ResearchersFigure } from "./pathway-figures";
@@ -64,7 +64,7 @@ const PATHWAYS: Pathway[] = [
 
 /** Full-width ink CTA at the foot of the card (Figma "Button · …"). */
 const ctaClass =
-  "group/cta flex w-full items-center justify-center gap-3 bg-ink px-5 py-[13px] text-center font-mono text-[15px] leading-[18px] font-medium tracking-[0.02em] text-white uppercase transition-colors duration-250 ease-(--ease-fade) hover:bg-ink-brown max-md:text-[13px]";
+  "group/cta flex w-full items-center justify-center gap-3 bg-ink px-5 py-[13px] text-center font-mono text-[15px] leading-[18px] font-medium tracking-[0.02em] text-white uppercase max-md:text-[13px]";
 
 type PathwayCardProps = { className?: string; "data-reveal"?: string; style?: CSSProperties };
 
@@ -188,14 +188,14 @@ export function PathwayCard({ className, ...rest }: PathwayCardProps) {
                 <p className="text-small text-ink">{p.body}</p>
               </div>
               {p.key === "collaborators" ? (
-                <a data-scramble href="mailto:founders@autoresearch.inc" className={ctaClass}>
-                  <ScrambleText>Email founders@autoresearch.inc</ScrambleText>
+                <a data-shuffle href="mailto:founders@autoresearch.inc" className={ctaClass}>
+                  <ShuffleText>Email founders@autoresearch.inc</ShuffleText>
                   <Arrow size={18} className="shrink-0 transition-transform duration-500 ease-(--ease-spring) group-hover/cta:translate-x-[3px]" />
                 </a>
               ) : (
                 /* TODO: careers URL not supplied yet. */
-                <Link data-scramble href="#" className={ctaClass}>
-                  <ScrambleText>See open technical roles</ScrambleText>
+                <Link data-shuffle href="#" className={ctaClass}>
+                  <ShuffleText>See open technical roles</ShuffleText>
                   <Arrow size={18} className="shrink-0 transition-transform duration-500 ease-(--ease-spring) group-hover/cta:translate-x-[3px]" />
                 </Link>
               )}
@@ -235,8 +235,8 @@ function ResearchersForm({ body }: { body: string }) {
           A few emails a year · one-click unsubscribe
         </p>
       </div>
-      <button data-scramble type="submit" className={ctaClass}>
-        <ScrambleText>Get new research notes by email</ScrambleText>
+      <button data-shuffle type="submit" className={ctaClass}>
+        <ShuffleText>Get new research notes by email</ShuffleText>
         <Arrow size={18} className="shrink-0 transition-transform duration-500 ease-(--ease-spring) group-hover/cta:translate-x-[3px]" />
       </button>
     </form>

@@ -118,11 +118,11 @@ Subtle and one-shot. Everything is off under `prefers-reduced-motion`, and all c
 - **Figures that draw in:** `data-draw` on the figure box. Stroke-only paths draw, filled shapes pop, and `[data-draw-after]` text fades in after. They redraw when re-shown (tab panels).
 - **Proof spine:** `.ar-spine-scroll` draws with the scroll (`animation-timeline: view()`, where supported), and the nodes pop at the same line.
 - **Interactions:**
-  - The button mark nudges right on hover, and buttons press 1px.
+  - Buttons keep their colour and their mark stays put on hover (only the label shuffles); buttons press 1px.
   - Links: the underline offset grows on hover.
   - Header nav: the underline sweeps in.
   - CTA arrows nudge right.
-  - Button labels scramble through the letters of "AUTORESEARCH" and resolve left to right over 0.8s on hover (fine pointer, ≥700px) and keyboard focus. Mark the button `data-scramble` and wrap its label in `<ScrambleText>` (`components/ui/scramble-text.tsx`); `ButtonLink` does both. Driven by `components/motion/scramble-hover.tsx`, mounted in the root layout.
+  - Button labels shuffle on hover (fine pointer) and keyboard focus, after sui.io's footer links: a random 2…n−2 of the letters flicker, 40ms apart, through 4 random glyphs each (periwinkle, 60ms per flicker), then settle. Mark the button `data-shuffle` and wrap its label in `<ShuffleText>` (`components/ui/shuffle-text.tsx`); `ButtonLink` does both. Driven by `components/motion/shuffle-hover.tsx`, mounted in the root layout.
   - Team portraits zoom 3%.
   - In A7, the "three ways in" rows select the card's tab (shared through `pathway-context.tsx`).
   - The A2 proof DAG builds top-down, one row at a time (`DAG_AT` in `proof-dag-figure.tsx`).

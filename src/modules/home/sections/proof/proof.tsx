@@ -5,7 +5,7 @@ import { Cloud } from "@/components/ui/cloud";
 import { Heading } from "@/components/ui/heading";
 import { Mark } from "@/components/ui/mark";
 import { RunningHead } from "@/components/ui/running-head";
-import { ScrambleText } from "@/components/ui/scramble-text";
+import { ShuffleText } from "@/components/ui/shuffle-text";
 import { TextLink } from "@/components/ui/text-link";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/cn";
@@ -114,12 +114,12 @@ function Plate() {
             real binaries.
           </p>
           <Link
-            data-scramble
+            data-shuffle
             href={siteConfig.links.github}
-            className="group/button mt-6 inline-flex items-center gap-3 bg-lime px-5 py-[15px] font-mono text-[12px] leading-[14px] tracking-[0.05em] text-ink uppercase sm:whitespace-nowrap transition-[background-color,translate] duration-250 ease-(--ease-fade) hover:bg-[#d4d78c] active:translate-y-px active:duration-100 max-sm:w-full max-sm:justify-between"
+            className="group/button mt-6 inline-flex items-center gap-3 bg-lime px-5 py-[15px] font-mono text-[12px] leading-[14px] tracking-[0.05em] text-ink uppercase sm:whitespace-nowrap transition-[translate] duration-250 ease-(--ease-out) active:translate-y-px active:duration-100 max-sm:w-full max-sm:justify-between"
           >
-            <ScrambleText>Inspect Silmaril on GitHub</ScrambleText>
-            <Mark tone="ink" className="transition-transform duration-500 ease-(--ease-spring) group-hover/button:translate-x-[3px] group-focus-visible/button:translate-x-[3px]" />
+            <ShuffleText>Inspect Silmaril on GitHub</ShuffleText>
+            <Mark tone="ink" />
           </Link>
         </div>
 
