@@ -8,6 +8,12 @@ type MarkProps = {
 
 const tones = { ink: "bg-ink", lime: "bg-lime", paper: "bg-paper" } as const;
 
+/**
+ * Sits beside 12px mono caps: raised 0.75px so it centres on the capitals
+ * rather than resting on the baseline (the caps sit high in their line box).
+ */
 export function Mark({ tone = "ink", className }: MarkProps) {
-  return <span aria-hidden className={cn("inline-block size-[9px] shrink-0", tones[tone], className)} />;
+  return (
+    <span aria-hidden className={cn("relative -top-[0.75px] inline-block size-[9px] shrink-0", tones[tone], className)} />
+  );
 }
