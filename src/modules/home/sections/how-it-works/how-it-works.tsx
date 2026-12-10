@@ -150,7 +150,7 @@ export function HowItWorks() {
             Untrusted AI search.
           </Heading>
         </div>
-        <p className="text-lead max-w-[520px] text-ink-muted lg:mt-[52px] lg:w-[min(384px,26.667vw)] lg:max-w-none lg:shrink-0" {...reveal("rise", 160)}>
+        <p className="text-lead max-w-[520px] text-ink-muted lg:mt-[52px] lg:w-[29.3333%] lg:max-w-none lg:shrink-0" {...reveal("rise", 160)}>
           We separate finding a proof (hard, creative, parallelizable) from checking a proof (fast, deterministic,
           mathematically airtight).
         </p>

@@ -154,7 +154,7 @@ export function Team() {
             </Heading>
           </div>
           <p
-            className="text-lead max-w-[384px] text-ink-muted lg:mt-[52px] lg:w-[384px] lg:shrink-0"
+            className="text-lead max-w-[384px] text-ink-muted lg:mt-[52px] lg:w-[29.3333%] lg:max-w-none lg:shrink-0"
             {...reveal("rise", 160)}
           >
             We combine formal verification research, category-theoretic compiler

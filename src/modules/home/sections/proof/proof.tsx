@@ -174,7 +174,7 @@ export function Proof() {
               Inspect what is proved today.
             </Heading>
           </div>
-          <p className="text-lead max-w-[384px] text-ink-muted lg:mt-[52px] lg:w-[384px] lg:shrink-0" {...reveal("rise", 160)}>
+          <p className="text-lead max-w-[384px] text-ink-muted lg:mt-[52px] lg:w-[29.3333%] lg:max-w-none lg:shrink-0" {...reveal("rise", 160)}>
             Everything below is either in an open-source repo you can run today, or clearly labeled as active research.
           </p>
         </div>

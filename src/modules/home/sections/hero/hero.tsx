@@ -47,7 +47,7 @@ export function Hero() {
           </p>
         </div>
 
-        <div className="flex max-w-[384px] flex-col gap-7 lg:mt-1 lg:w-[384px] lg:shrink-0">
+        <div className="flex max-w-[384px] flex-col gap-7 lg:mt-1 lg:w-[29.3333%] lg:max-w-none lg:shrink-0">
           <p className="ar-intro text-lead text-ink-muted" style={delay(220)}>
             We use AI agent swarms and an independent proof checker to prove that real compiled binaries meet
             their specs on every possible input.

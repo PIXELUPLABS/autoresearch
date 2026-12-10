@@ -276,7 +276,11 @@ export function WhyItMatters() {
         </RunningHead>
 
         {/* ── Header row ─────────────────────────────────────── */}
-        <div className="mt-[26px] flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
+        {/* From 1024px the row keeps Figma's height (162 = lead top 12 + 150) and the
+            lead hangs from its top: one card wide, it wraps a line longer than in
+            Figma, and that line sits beside the third card's stagger instead of
+            pushing the cards down. */}
+        <div className="relative mt-[26px] flex flex-col gap-6 lg:min-h-[162px] lg:flex-row lg:items-start lg:justify-between lg:gap-12">
           <h2
             id="why-it-matters-title"
             className="text-headline-l max-w-[640px] text-ink"
@@ -285,7 +289,7 @@ export function WhyItMatters() {
             Why verification breaks at real software scale.
           </h2>
           <p
-            className="text-lead max-w-[384px] text-ink-muted lg:mt-3 lg:w-[384px] lg:shrink-0"
+            className="text-lead max-w-[384px] text-ink-muted lg:absolute lg:top-3 lg:right-0 lg:w-[29.3333%] lg:max-w-none"
             {...reveal("rise", 160)}
           >
             AI now writes code and finds exploits faster than people can read or
