@@ -12,7 +12,7 @@ import portraitKaran from "./assets/portrait-karan.png";
 import portraitThomas from "./assets/portrait-thomas.png";
 
 /*
- * Figma "A5 · Team" (3114:3998) · 1440 × 1264.
+ * Figma "A5 · Team" (v2 3245:683, was 3114:3998) · 1440 × 1264.
  * Header row (flow), then three staggered people (x 120 / 536 / 952,
  * 352 wide, +64px down each) over a stepped ink band (3114:4008).
  *
@@ -126,14 +126,14 @@ export function Team() {
               Built by formal methods researchers and systems engineers.
             </Heading>
           </div>
-          <p className="text-lead max-w-[384px] text-ink-muted lg:mt-[52px] lg:w-[384px] lg:shrink-0" {...reveal("rise", 160)}>
+          <p className="text-lead max-w-[384px] text-ink-muted lg:mt-[52px] lg:-mr-[min(14px,0.972vw)] lg:w-[384px] lg:shrink-0" {...reveal("rise", 160)}>
             We combine formal verification research, category-theoretic compiler foundations, and distributed
             systems engineering into one lab.
           </p>
         </div>
 
         {/* ── People ─────────────────────────────────────────── */}
-        <div className="content mt-12 lg:mt-[51px]">
+        <div className="content mt-12 lg:mt-[52px]">
           <div className="@container relative lg:w-[calc(100%*1184/1200)]">
             <ul className="relative isolate grid items-start gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-[calc(100cqw*64/1184)]">
               {people.map((person, i) => (

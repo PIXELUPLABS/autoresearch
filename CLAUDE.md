@@ -51,9 +51,9 @@ public/textures/       paper ground textures (CSS backgrounds)
 ## Design tokens (`src/app/globals.css`)
 
 - Colours (`bg-*`, `text-*`): `paper`, `lime`, `ink`, `ink-brown`, `ink-muted` (#5e5b58), `node-cream`, `cream-line`, `periwinkle`, `mist`, `signal-green`, `lavender`.
-- Type utilities (one per Figma style; size + line height + tracking together):
+- Type utilities (one per Figma style; size + line height + tracking together; full-size line heights are whole px, as Figma rounds them: 76 / 60 / 45 / 31, lead 25, body and small 20, code 21):
   `text-headline-xl` 72 · `text-headline-l` 56 · `text-headline-m` 40 · `text-headline-s` 26 (Season Mix),
-  `text-lead` 18/1.2 · `text-body` 15 · `text-body-strong` 15/500 · `text-small` 14 (Geist),
+  `text-lead` 18/1.4 · `text-body` 14/1.4 · `text-body-strong` 15/500/1.2 · `text-small` 14/1.4 (Geist),
   `text-label` 12 · `text-micro` 11 (Paper Mono, uppercase) · `text-code` 13.
 - Fonts: `font-display` (Season Mix), `font-wordmark` (Season Sans), `font-sans` (Geist), `font-mono` (Paper Mono).
 - Layout vars: `--frame-max` 1440, `--frame-inset` (frame hairlines: 96 / 64 / 32 / 16), `--content-inset` (content padding: 120 / 88 / 48 / 24), `--section-pad` (72 / 72 / 64 / 56).
@@ -122,6 +122,7 @@ Subtle and one-shot. Everything is off under `prefers-reduced-motion`, and all c
   - Links: the underline offset grows on hover.
   - Header nav: the underline sweeps in.
   - CTA arrows nudge right.
+  - Button labels scramble through the letters of "AUTORESEARCH" and resolve left to right over 0.8s on hover (fine pointer, ≥700px) and keyboard focus. Mark the button `data-scramble` and wrap its label in `<ScrambleText>` (`components/ui/scramble-text.tsx`); `ButtonLink` does both. Driven by `components/motion/scramble-hover.tsx`, mounted in the root layout.
   - Team portraits zoom 3%.
   - In A7, the "three ways in" rows select the card's tab (shared through `pathway-context.tsx`).
   - The A2 proof DAG builds top-down, one row at a time (`DAG_AT` in `proof-dag-figure.tsx`).

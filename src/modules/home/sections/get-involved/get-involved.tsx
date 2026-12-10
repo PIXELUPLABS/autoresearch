@@ -11,12 +11,12 @@ import { PathwayIndex } from "./pathway-index";
 import { Arrow } from "./pathway-figures";
 
 /*
- * Figma "A7 · Get involved" (v2 3245:791) · 1440 × 733.
+ * Figma "A7 · Get involved" (v2 3245:791) · 1440 × 669.
  * Intro column (running head, then H2 at +40; x 120, y 72, 560 wide) and the
- * tabbed pathway card (x 800, y 136, 520 wide) sit at the two ends of the
- * content row; the stepped cloud plate (3245:795, 312 × 256 at x 1128, y 72)
- * peeks out from behind the card's
- * top-right corner and runs to the frame edge. Below 1024 the intro stacks
+ * tabbed pathway card (x 800, y 72, 520 × 477) sit at the two ends of the
+ * content row, both flush with its top; the stepped cloud plate (3245:795,
+ * 312 × 256 at x 1128, y 72) sits behind the card's top-right corner and
+ * runs to the frame edge. Below 1024 the intro stacks
  * above the card (derived).
  */
 
@@ -47,12 +47,12 @@ export function GetInvolved() {
         </div>
 
         {/* ── Pathway card + cloud plate ────────────────────── */}
-        <div className="relative w-full lg:mt-16 lg:min-h-[477px] lg:w-[46%] lg:max-w-[520px] lg:shrink-0 xl:w-[520px]">
+        <div className="relative w-full lg:min-h-[477px] lg:w-[46%] lg:max-w-[520px] lg:shrink-0 xl:w-[520px]">
           <Cloud
             src={cloudCardCorner}
             width={312}
             height={256}
-            className="absolute -top-10 right-[calc(-1*var(--content-inset))] h-auto w-[200px] md:-top-16 md:w-[312px]"
+            className="absolute -top-10 right-[calc(-1*var(--content-inset))] h-auto w-[200px] md:-top-16 md:w-[312px] lg:top-0"
           />
           <PathwayCard className="z-10" {...reveal("rise", 120)} />
         </div>

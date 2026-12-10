@@ -12,9 +12,9 @@ import { StepBlock } from "./step-block";
 import { elfBytes, limitsText, limitsTitle, steps } from "./steps";
 
 /*
- * Figma "A3 · How it works" (v2 3245:476, was 3114:4121) · 1440 × 1780.
+ * Figma "A3 · How it works" (v2 3245:476, was 3114:4121) · 1440 × 1774.
  *
- * ≥1024px: the desktop composition. Everything sits in one 1780px-tall band (the spine
+ * ≥1024px: the desktop composition. Everything sits in one 1774px-tall band (the spine
  * figure itself is 1808 tall and is clipped by the section).
  * Horizontal positions are % of the 1440 frame (the hero technique); vertical
  * positions stay in Figma px, so the text blocks keep the room they need as
@@ -145,19 +145,19 @@ export function HowItWorks() {
       {/* Header · in flow below 1024px, over the band from 1024px */}
       <div className="content relative z-10 flex flex-col gap-6 pt-(--section-pad) pb-12 md:gap-8 lg:absolute lg:inset-x-0 lg:top-0 lg:flex-row lg:items-start lg:justify-between lg:gap-12 lg:px-[min(120px,8.333vw)] lg:pt-[72px] lg:pb-0">
         <div className="flex min-w-0 flex-col gap-6 md:gap-8 lg:gap-[26px]">
-          <RunningHead className="text-ink" {...reveal("fade")}>Autoresearch / How it works / 002</RunningHead>
+          <RunningHead className="text-ink" {...reveal("fade")}>Autoresearch / how it works / 002</RunningHead>
           <Heading id="how-it-works-title" size="l" className="text-ink lg:max-w-[640px]" {...reveal("rise", 80)}>
             Untrusted AI search.
           </Heading>
         </div>
-        <p className="text-lead max-w-[520px] text-ink-muted lg:mt-[52px] lg:w-[min(384px,26.667vw)] lg:max-w-none lg:shrink-0" {...reveal("rise", 160)}>
+        <p className="text-lead max-w-[520px] text-ink-muted lg:mt-[52px] lg:-mr-[min(14px,0.972vw)] lg:w-[min(384px,26.667vw)] lg:max-w-none lg:shrink-0" {...reveal("rise", 160)}>
           We separate finding a proof (hard, creative, parallelizable) from checking a proof (fast, deterministic,
           mathematically airtight).
         </p>
       </div>
 
       {/* ═════════ ≥1024px · desktop composition (from design) ═════════ */}
-      <div className="frame hidden h-[1780px] lg:block">
+      <div className="frame hidden h-[1774px] lg:block">
         {/* Ink panel · stepped (3114:4125): three rectangles, bleeding at both frame edges */}
         <div aria-hidden className="absolute top-[876px] h-[778px] bg-ink" style={{ left: BLEED, right: x(W - 416) }} />
         <div aria-hidden className="absolute top-[940px] h-[714px] bg-ink" style={{ left: x(416), right: x(W - 1024) }} />
@@ -208,17 +208,17 @@ export function HowItWorks() {
         <Cloud src={cloudPanelEdge} width={192} height={192} className="absolute top-[1628px] right-0 h-auto w-[128px] xl:top-[1564px] xl:w-[192px]" />
 
         {/* Steps */}
-        <StepBlock step={s1} tone="paper" idPrefix="d" className="absolute top-[322px]" style={{ left: x(120), width: stepWidth }} reveal={reveal()} />
-        <StepBlock step={s2} tone="paper" idPrefix="d" className="absolute top-[582px]" style={{ right: x(120), width: stepWidth }} reveal={reveal()} />
-        <div className="absolute top-[968px] w-[380px]" style={{ left: x(120) }}>
+        <StepBlock step={s1} tone="paper" idPrefix="d" className="absolute top-[331px]" style={{ left: x(120), width: stepWidth }} reveal={reveal()} />
+        <StepBlock step={s2} tone="paper" idPrefix="d" className="absolute top-[591px]" style={{ right: x(120), width: stepWidth }} reveal={reveal()} />
+        <div className="absolute top-[977px] w-[380px]" style={{ left: x(120) }}>
           <Heading as="p" size="l" className="text-white/95 !text-wrap" {...reveal()}>
             Trusted tiny kernel.
           </Heading>
         </div>
-        <StepBlock step={s3} tone="ink" idPrefix="d" className="absolute top-[1138px]" style={{ left: x(120), width: stepWidth }} reveal={reveal()} />
-        <StepBlock step={s4} tone="ink" idPrefix="d" className="absolute top-[1210px]" style={{ right: x(120), width: stepWidth }} reveal={reveal()} />
+        <StepBlock step={s3} tone="ink" idPrefix="d" className="absolute top-[1147px]" style={{ left: x(120), width: stepWidth }} reveal={reveal()} />
+        <StepBlock step={s4} tone="ink" idPrefix="d" className="absolute top-[1219px]" style={{ right: x(120), width: stepWidth }} reveal={reveal()} />
 
-        <div className="absolute top-[1516px]" style={{ left: x(120), width: `max(${x(608)}, 480px)` }} {...reveal("rise")}>
+        <div className="absolute top-[1525px]" style={{ left: x(120), width: `max(${x(608)}, 480px)` }} {...reveal("rise")}>
           <Limits />
         </div>
       </div>

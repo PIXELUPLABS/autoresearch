@@ -5,22 +5,23 @@ import { Cloud } from "@/components/ui/cloud";
 import { Heading } from "@/components/ui/heading";
 import { Mark } from "@/components/ui/mark";
 import { RunningHead } from "@/components/ui/running-head";
+import { ScrambleText } from "@/components/ui/scramble-text";
 import { TextLink } from "@/components/ui/text-link";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { reveal } from "@/lib/motion";
 import cloudEdge from "./assets/cloud-edge.png";
 import cloudPlateCorner from "./assets/cloud-plate-corner.png";
-import codeBlock from "./assets/code-block.png";
+import codeHalftone from "./assets/code-halftone.png";
 
 /*
- * Figma "A4 · Proof & artifacts" (v2: 3245:612) · 1440 × 1091.
+ * Figma "A4 · Proof & artifacts" (v2: 3245:612) · 1440 × 1101.
  * Header (running head + H2 | lead), then the ink plate (Silmaril) beside the
  * "Shipped artifacts" list, then the route line into three "active research"
  * cards. Flow layout throughout; the clouds and the route line are decorative
  * and positioned against the blocks they belong to. The periwinkle "Code
- * block" tile in the statement column is Figma's 2x export (riso shader and
- * ghost code baked in, decorative).
+ * block" tile (3317:3964) in the statement column is decorative: Figma's 2x
+ * export of the riso halftone (darken) under live ghost code.
  * Below 1024px: plate and list stack, cards go 2-up (md) / stack (phone),
  * the dashed route line is dropped (the label and corner brackets stay).
  */
@@ -29,14 +30,18 @@ const shipped = [
   {
     status: "Shipped · real bugs found",
     title: "Spec bugs in Metamath & WebAssembly",
-    body: "Working through foundational systems with our stack, we found a logical inconsistency in Metamath's HOL.mm, spec errata across all three versions of the WebAssembly standard, and real bugs in the wasmi runtime. Formalizing real standards finds what years of review and fuzzing miss.",
+    body: "A logical inconsistency in Metamath's HOL.mm, spec errata across all three versions of the WebAssembly standard, and real bugs in the wasmi runtime.",
     link: { label: "Read technical writeups on the blog", href: "#" },
+    titleClassName: "max-w-[380px] text-wrap", // plain wrap, as Figma: breaks after "&"
+    bodyClassName: undefined,
   },
   {
     status: "Shipped · open source",
     title: "piloop: autoresearch orchestration",
     body: "Our MIT-licensed harness for automated research loops on any repo: coding agents try ideas, score every commit against measurable checks, and keep what wins.",
     link: { label: "Explore hiloopai/piloop on GitHub", href: siteConfig.links.github },
+    titleClassName: undefined,
+    bodyClassName: "max-w-[370px]",
   },
 ] as const;
 
@@ -59,6 +64,10 @@ const code = `theorem
 for every input : bytes,
   run sha256sum.elf input
     = SHA-256 input`;
+
+/** Ghost code in the "Code block" tile (as Figma renders 3317:3966; wraps at 176.8px). */
+const ghostCode =
+  "def research(question, budget):    findings = []    for step in range(budget):        hypothesis = propose(question, findings)        result = run(hypothesis, seeds=3)        if verify(result, baseline):";
 
 function Status({ children, tone }: { children: React.ReactNode; tone: "ink" | "white" }) {
   return (
@@ -95,21 +104,21 @@ function DashedRule({ className }: { className?: string }) {
 
 function Plate() {
   return (
-    <div className="relative" {...reveal()}>
-      <article className="relative flex flex-col gap-9 bg-ink frame:min-h-[476px] p-4 sm:max-md:p-6 md:flex-row md:p-9 lg:flex-col xl:flex-row">
-        <div className="flex flex-col items-start gap-4 md:w-[calc((100%-36px)*0.5102)] md:shrink-0 lg:w-auto xl:w-[calc((100%-36px)*0.5102)]">
+    <div className="relative flex flex-col" {...reveal()}>
+      <article className="relative flex flex-col gap-9 bg-ink p-4 sm:max-md:p-6 md:flex-row md:p-9 lg:flex-col xl:flex-row">
+        <div className="flex flex-col items-start gap-4 md:w-[calc((100%-36px)*0.4902)] md:shrink-0 lg:w-auto xl:w-[calc((100%-36px)*0.4902)]">
           <Status tone="white">Shipped · open source</Status>
           <h3 className="text-headline-m text-white/95">Silmaril &amp; a proved sha256sum binary</h3>
           <p className="text-small text-mist">
             Our MIT-licensed Lean 4 library for formalizing program behavior, compiler foundations, WebAssembly, and
-            real binaries. It includes an end-to-end machine-checked proof that a compiled x86-64 sha256sum ELF binary
-            matches the SHA-256 spec on every possible input.
+            real binaries.
           </p>
           <Link
+            data-scramble
             href={siteConfig.links.github}
             className="group/button mt-6 inline-flex items-center gap-3 bg-lime px-5 py-[15px] font-mono text-[12px] leading-[14px] tracking-[0.05em] text-ink uppercase sm:whitespace-nowrap transition-[background-color,translate] duration-250 ease-(--ease-fade) hover:bg-[#d4d78c] active:translate-y-px active:duration-100 max-sm:w-full max-sm:justify-between"
           >
-            Inspect Silmaril on GitHub
+            <ScrambleText>Inspect Silmaril on GitHub</ScrambleText>
             <Mark tone="ink" className="transition-transform duration-500 ease-(--ease-spring) group-hover/button:translate-x-[3px] group-focus-visible/button:translate-x-[3px]" />
           </Link>
         </div>
@@ -125,8 +134,15 @@ function Plate() {
               ))}
             </code>
           </pre>
-          <div aria-hidden className="w-[192px] max-w-full" {...reveal("wipe", 1800)}>
-            <Image src={codeBlock} alt="" sizes="192px" className="pointer-events-none block h-auto w-full select-none" />
+          <div
+            aria-hidden
+            className="pointer-events-none relative isolate h-[108px] w-[220px] max-w-full shrink-0 overflow-hidden bg-periwinkle select-none"
+            {...reveal("wipe", 1800)}
+          >
+            <Image src={codeHalftone} alt="" sizes="220px" className="absolute inset-0 size-full object-cover mix-blend-darken" />
+            <p className="absolute top-1.5 left-0 w-[176.8px] font-mono text-[9.6px] leading-[1.49] font-medium wrap-break-word whitespace-pre-wrap text-white uppercase opacity-27">
+              {ghostCode}
+            </p>
           </div>
           <p className="mt-[22px] flex items-center gap-2 text-micro text-white/90" {...reveal("fade", 2200)}>
             <span aria-hidden className="size-1.5 shrink-0 bg-white" />
@@ -135,6 +151,13 @@ function Plate() {
           <p className="text-micro text-white/80">Lean 4 source: silmaril-lean</p>
         </div>
       </article>
+      {/* Route · vertical rule from the plate's foot down to the first bracket
+          (fills the rest of the grid row, then the route's 101px top padding). */}
+      <span
+        aria-hidden
+        data-reveal="grow-y"
+        className="relative ml-[14.4px] hidden w-[1.2px] flex-1 bg-ink after:absolute after:inset-x-0 after:top-full after:h-[101px] after:bg-ink lg:block"
+      />
     </div>
   );
 }
@@ -144,8 +167,8 @@ export function Proof() {
     <Section id="proof" labelledBy="proof-title">
       <div className="content pt-(--section-pad) pb-14 md:pb-16 lg:pb-[111px]">
         {/* ── Header ─────────────────────────────────────────── */}
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
-          <div className="flex flex-col gap-[26px] lg:max-w-[760px]">
+        <div className="flex flex-col gap-6 lg:-mr-3.5 lg:flex-row lg:items-start lg:gap-[70px]">
+          <div className="flex min-w-0 flex-col gap-[26px] lg:max-w-[760px] lg:flex-1">
             <RunningHead className="text-ink" {...reveal("fade")}>Autoresearch / proof &amp; artifacts / 003</RunningHead>
             <Heading id="proof-title" size="l" className="text-ink" {...reveal("rise", 80)}>
               Inspect what is proved today.
@@ -157,18 +180,19 @@ export function Proof() {
         </div>
 
         {/* ── Plate + shipped artifacts ──────────────────────── */}
-        <div className="relative mt-24 grid grid-cols-[minmax(0,1fr)] gap-10 lg:mt-[92px] lg:grid-cols-[696fr_456fr] lg:gap-12">
+        {/* At lg+ the row runs past the content edge to the frame line (Figma: 1224 wide). */}
+        <div className="relative mt-24 grid grid-cols-[minmax(0,1fr)] gap-10 lg:mt-[92px] lg:-mr-[calc(var(--content-inset)-var(--frame-inset))] lg:grid-cols-[720fr_391fr] lg:gap-16 xl:gap-[113px]">
           <Cloud
             src={cloudPlateCorner}
             width={256}
             height={192}
-            className="absolute mix-blend-darken -top-[46px] -left-4 h-auto w-[160px] md:-left-(--content-inset) md:w-[200px] lg:-left-16 lg:w-[256px]"
+            className="absolute mix-blend-darken -top-[55px] -left-4 h-auto w-[160px] md:-left-(--content-inset) md:w-[200px] lg:-left-16 lg:w-[256px]"
           />
           <Cloud
             src={cloudEdge}
             width={256}
             height={192}
-            className="absolute mix-blend-darken right-[calc(-1*var(--content-inset))] -top-[46px] hidden h-auto w-[256px] lg:block"
+            className="absolute mix-blend-darken right-[calc(-1*var(--frame-inset))] -top-[55px] hidden h-auto w-[256px] lg:block"
           />
 
           <Plate />
@@ -177,10 +201,10 @@ export function Proof() {
             {shipped.map((item, i) => (
               <li key={item.title} className="flex flex-col items-start gap-3 border-t border-ink/16 pt-5 pb-7" {...reveal("rise", 120 + i * 120)}>
                 <Status tone="ink">{item.status}</Status>
-                <Heading as="h3" size="s" className="text-ink">
+                <Heading as="h3" size="s" className={cn("text-ink", item.titleClassName)}>
                   {item.title}
                 </Heading>
-                <p className="text-small text-ink-muted">{item.body}</p>
+                <p className={cn("text-small text-ink-muted", item.bodyClassName)}>{item.body}</p>
                 <TextLink href={item.link.href} className="text-ink">
                   {item.link.label}
                 </TextLink>
@@ -190,23 +214,21 @@ export function Proof() {
         </div>
 
         {/* ── Route · shipped to active research ─────────────── */}
-        <div className="relative mt-12 lg:mt-0 lg:pt-[71px]">
-          {/* vertical rule from the plate down to the first bracket */}
-          <span aria-hidden data-reveal="grow-y" className="absolute top-0 left-[14.4px] hidden h-[71px] w-[1.2px] bg-ink lg:block" />
-          <p className="text-micro mb-6 w-fit text-ink lg:absolute lg:top-[42px] lg:left-10 lg:mb-0" {...reveal("type", 300)}>
+        <div className="relative mt-12 lg:mt-0 lg:pt-[101px]">
+          <p className="text-micro mb-6 w-fit text-ink lg:absolute lg:top-[72px] lg:left-10 lg:mb-0" {...reveal("type", 300)}>
             Active research · not yet shipped
           </p>
 
-          <ul className="grid gap-10 md:grid-cols-2 md:gap-x-12 lg:w-[calc(100%-40px)] lg:grid-cols-3 lg:gap-x-16">
+          <ul className="grid gap-10 md:grid-cols-2 md:gap-x-12 lg:w-[calc(100%-26px)] lg:grid-cols-3 lg:gap-x-[71px]">
             {research.map((item, i) => (
               <li key={item.title} className="relative flex flex-col" {...reveal("rise", 150 + i * 120)}>
                 <Bracket className="shrink-0" />
                 {i < research.length - 1 ? (
-                  <DashedRule className="top-[14.5px] right-[-64px] left-[30px] hidden lg:block" />
+                  <DashedRule className="top-[14.5px] right-[-71px] left-[30px] hidden lg:block" />
                 ) : (
-                  <DashedRule className="top-[14.5px] right-[calc(-40px-var(--content-inset))] left-[30px] hidden lg:block" />
+                  <DashedRule className="top-[14.5px] right-[calc(-26px-var(--content-inset))] left-[30px] hidden lg:block" />
                 )}
-                <h3 className="text-label mt-[19px] text-ink">{item.title}</h3>
+                <h3 className="text-label mt-[29px] text-ink">{item.title}</h3>
                 <p className="text-small mt-2 text-ink-muted">{item.body}</p>
               </li>
             ))}

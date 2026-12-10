@@ -5,7 +5,7 @@ import { PaperGround } from "@/components/ui/paper-ground";
 import cloudEdge from "./site-footer/cloud-edge.png";
 
 /*
- * Figma "A8 · Footer" (3114:3723) · 1440 × 340.
+ * Figma "A8 · Footer" (v2 3245:871) · 1440 × 340.
  * Lime band (96 wide, 3114:3725) on the left edge, the ink footer panel
  * (3114:3726) and a 96-wide stepped cloud strip (3114:3742) on the right.
  * The bands are as wide as the frame inset (96 / 64 / 32 / 16) and hug the
@@ -59,7 +59,7 @@ export function SiteFooter() {
                 [ Autoresearch, Inc. ]
               </span>
             </p>
-            <p className="text-body mt-6 max-w-[420px] text-mist lg:mt-[34px]" {...reveal("rise", 150)}>
+            <p className="mt-6 max-w-[420px] font-sans text-[15px] leading-[1.4] tracking-[-0.005em] text-mist lg:mt-[34px]" {...reveal("rise", 150)}>
               AI agent swarms and machine-checked Lean 4 proofs for real compiled software. Open-source proofs in
               Silmaril; building category.wiki.
             </p>

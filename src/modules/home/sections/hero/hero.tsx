@@ -15,6 +15,8 @@ import { FigureLegend } from "./figure-legend";
  * "candidates → theorem" figure, laid out in % of the 1440 × 444 band
  * so it scales with the frame from 1024px up. Below 1024px the band
  * stacks (derived, no design).
+ * From 1440px the lead sits on A2's third barrier column (69.33% of the
+ * content box); at 1440 that is Figma's x 950, 14px past the content edge.
  */
 
 const BAND_W = 1440;
@@ -26,7 +28,7 @@ export function Hero() {
   return (
     <Section id="hero" labelledBy="hero-title" className="pt-14">
       {/* ── Headline + lead ───────────────────────────────────── */}
-      <div className="content flex flex-col gap-10 pt-14 pb-14 md:pt-20 lg:flex-row lg:items-start lg:justify-between lg:gap-12 lg:pb-[86px] xl:pt-[100px]">
+      <div className="content flex flex-col gap-10 pt-14 pb-14 md:pt-20 lg:flex-row lg:items-start lg:justify-between lg:gap-12 lg:pb-[87px] xl:pt-[100px]">
         <div className="flex max-w-[620px] flex-col gap-8">
           <h1 id="hero-title" className="ar-intro text-headline-xl max-w-[505px] text-ink" style={delay(100)}>
             Can AI prove software works on{" "}
@@ -44,7 +46,7 @@ export function Hero() {
           </p>
         </div>
 
-        <div className="flex max-w-[384px] flex-col gap-7 lg:mt-1 lg:w-[384px] lg:shrink-0 xl:mr-0">
+        <div className="flex max-w-[384px] flex-col gap-7 lg:mt-1 lg:w-[384px] lg:shrink-0 frame:mr-[max(-14px,calc(30.6667%_-_384px))]">
           <p className="ar-intro text-lead text-ink-muted" style={delay(220)}>
             We use AI agent swarms and an independent proof checker to prove that real compiled binaries meet
             their specs on every possible input.

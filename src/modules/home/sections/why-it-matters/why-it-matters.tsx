@@ -10,12 +10,13 @@ import { DAG_AT, ProofDagFigure } from "./proof-dag-figure";
 import { SquareFigure } from "./square-figure";
 
 /*
- * Figma "A2 · Why it matters" (3245:387, v2) · 1440 × 1117.
+ * Figma "A2 · Why it matters" (3245:387, v2) · 1440 × 1120.
  * Header row (H2 + lead) and three barrier columns in flow layout.
  * Each column = a 352 × 304 figure tile (labels are HTML, placed in % of
  * the tile) + h3 + body (no captions in v2). From 1024px up the columns are
  * staggered 96px; below that they lose the offset (2-up on tablet,
- * stacked on phones).
+ * stacked on phones). From 1440px the lead lines up with the third column
+ * (Figma x 833 in the 1200 head, 17px past the content edge at 1440).
  */
 
 const TILE_W = 352;
@@ -166,14 +167,14 @@ export function WhyItMatters() {
   return (
     <Section id="why-it-matters" labelledBy="why-it-matters-title">
       <div className="content pt-(--section-pad) pb-14 lg:pb-[59px]">
-        <RunningHead className="text-ink" {...reveal("fade")}>Autoresearch / Why it matters / 001</RunningHead>
+        <RunningHead className="text-ink" {...reveal("fade")}>Autoresearch / why it matters / 001</RunningHead>
 
         {/* ── Header row ─────────────────────────────────────── */}
         <div className="mt-[26px] flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
           <h2 id="why-it-matters-title" className="text-headline-l max-w-[640px] text-ink" {...reveal("rise", 80)}>
             Why verification breaks at real software scale.
           </h2>
-          <p className="text-lead max-w-[384px] text-ink-muted lg:mt-3 lg:w-[384px] lg:shrink-0" {...reveal("rise", 160)}>
+          <p className="text-lead max-w-[384px] text-ink-muted lg:mt-3 lg:w-[384px] lg:shrink-0 frame:mr-[max(-17px,calc(30.6667%_-_385px))]" {...reveal("rise", 160)}>
             AI now writes code and finds exploits faster than people can read or patch them. When plausible code is
             cheap, proving what is true becomes the bottleneck. Yet formal verification has stayed stuck on small
             academic kernels, held back by three barriers:
@@ -208,9 +209,9 @@ export function WhyItMatters() {
 
         {/* ── Index ──────────────────────────────────────────── */}
         <ul className="mt-14 flex flex-col gap-[3px] text-micro text-ink lg:mt-1" {...reveal("fade")}>
-          <li>[01 / Spec]</li>
-          <li>[02 / Compiler]</li>
-          <li>[03 / Reuse]</li>
+          <li>[01 / SPEC]</li>
+          <li>[02 / COMPILER]</li>
+          <li>[03 / REUSE]</li>
         </ul>
       </div>
     </Section>
