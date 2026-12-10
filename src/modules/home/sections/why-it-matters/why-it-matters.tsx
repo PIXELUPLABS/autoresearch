@@ -8,6 +8,7 @@ import tileCloud from "./assets/tile-cloud.png";
 import { ChartsFigure } from "./charts-figure";
 import { DAG_AT, ProofDagFigure } from "./proof-dag-figure";
 import { SquareFigure } from "./square-figure";
+import { ScrollDrift } from "@/components/motion/scroll-drift";
 
 /*
  * Figma "A2 · Why it matters" (3245:387, v2) · 1440 × 1120.
@@ -22,7 +23,8 @@ import { SquareFigure } from "./square-figure";
 const TILE_W = 352;
 const TILE_H = 304;
 /** "Stepped mask" of the cloud tile: 288 × 304 + 64 × 240 (top-right corner cut). */
-const STEPPED_MASK = "polygon(0 0, 81.818% 0, 81.818% 21.053%, 100% 21.053%, 100% 100%, 0 100%)";
+const STEPPED_MASK =
+  "polygon(0 0, 81.818% 0, 81.818% 21.053%, 100% 21.053%, 100% 100%, 0 100%)";
 
 type Label = {
   text: string;
@@ -40,27 +42,47 @@ type Label = {
   at?: number;
 };
 
-function TileLabels({ labels, className }: { labels: Label[]; className?: string }) {
+function TileLabels({
+  labels,
+  className,
+}: {
+  labels: Label[];
+  className?: string;
+}) {
   // Staged labels time themselves; the rest fade in together after the lines.
   const staged = labels.some((l) => l.at !== undefined);
-  return <div data-draw-after={staged ? undefined : true} className="absolute inset-0">{labels.map((l) => {
-    const style = { top: `${(l.y / TILE_H) * 100}%` } as CSSProperties & Record<"--at", string>;
-    if (l.at !== undefined) style["--at"] = `${l.at}ms`;
-    if (l.anchor === "right") style.right = `${((TILE_W - l.x - l.w) / TILE_W) * 100}%`;
-    else if (l.anchor === "center") {
-      style.left = `${((l.x + l.w / 2) / TILE_W) * 100}%`;
-      style.transform = "translateX(-50%)";
-    } else style.left = `${(l.x / TILE_W) * 100}%`;
-    return (
-      <span
-        key={l.text}
-        className={cn("absolute text-micro whitespace-nowrap", l.at !== undefined && "ar-staged", className, l.className)}
-        style={style}
-      >
-        {l.text}
-      </span>
-    );
-  })}</div>;
+  return (
+    <div
+      data-draw-after={staged ? undefined : true}
+      className="absolute inset-0"
+    >
+      {labels.map((l) => {
+        const style = { top: `${(l.y / TILE_H) * 100}%` } as CSSProperties &
+          Record<"--at", string>;
+        if (l.at !== undefined) style["--at"] = `${l.at}ms`;
+        if (l.anchor === "right")
+          style.right = `${((TILE_W - l.x - l.w) / TILE_W) * 100}%`;
+        else if (l.anchor === "center") {
+          style.left = `${((l.x + l.w / 2) / TILE_W) * 100}%`;
+          style.transform = "translateX(-50%)";
+        } else style.left = `${(l.x / TILE_W) * 100}%`;
+        return (
+          <span
+            key={l.text}
+            className={cn(
+              "absolute text-micro whitespace-nowrap",
+              l.at !== undefined && "ar-staged",
+              className,
+              l.className,
+            )}
+            style={style}
+          >
+            {l.text}
+          </span>
+        );
+      })}
+    </div>
+  );
 }
 
 const chartLabels: Label[] = [
@@ -74,27 +96,104 @@ const chartLabels: Label[] = [
 
 const squareLabels: Label[] = [
   { text: "Source", x: 48, y: 40, w: 43, className: "text-white/80" },
-  { text: "x86-64 ELF bytes", x: 190, y: 40, w: 114, anchor: "right", className: "text-white/90" },
+  {
+    text: "x86-64 ELF bytes",
+    x: 190,
+    y: 40,
+    w: 114,
+    anchor: "right",
+    className: "text-white/90",
+  },
   { text: "Compiler", x: 150, y: 86, w: 57, className: "text-white/80" },
   { text: "Outside the", x: 138, y: 136, w: 78, className: "text-white/80" },
   { text: "trusted base", x: 138, y: 150, w: 85, className: "text-white/80" },
-  { text: "Lift", x: 300, y: 142, w: 29, anchor: "right", className: "text-white/80" },
+  {
+    text: "Lift",
+    x: 300,
+    y: 142,
+    w: 29,
+    anchor: "right",
+    className: "text-white/80",
+  },
   { text: "Matches", x: 154, y: 200, w: 50, className: "text-white/80" },
-  { text: "Behavioral spec", x: 48, y: 248, w: 107, className: "text-white/90" },
-  { text: "SSA IR", x: 261, y: 248, w: 43, anchor: "right", className: "text-white/90" },
+  {
+    text: "Behavioral spec",
+    x: 48,
+    y: 248,
+    w: 107,
+    className: "text-white/90",
+  },
+  {
+    text: "SSA IR",
+    x: 261,
+    y: 248,
+    w: 43,
+    anchor: "right",
+    className: "text-white/90",
+  },
 ];
 
 const dagLabels: Label[] = [
-  { text: "#a91f", x: 160, y: 50, w: 36, anchor: "center", at: DAG_AT.root + 150 },
-  { text: "#3c07", x: 84, y: 130, w: 36, anchor: "center", at: DAG_AT.tier2 + 150 },
-  { text: "#e5b2", x: 236, y: 130, w: 36, anchor: "center", at: DAG_AT.tier2 + 230 },
-  { text: "#77d0", x: 28, y: 210, w: 36, anchor: "center", at: DAG_AT.tier3 + 150 },
-  { text: "#0f4a", x: 160, y: 210, w: 36, anchor: "center", className: "text-white", at: DAG_AT.tier3 + 230 },
-  { text: "#c218", x: 292, y: 210, w: 36, anchor: "center", at: DAG_AT.tier3 + 310 },
+  {
+    text: "#a91f",
+    x: 160,
+    y: 50,
+    w: 36,
+    anchor: "center",
+    at: DAG_AT.root + 150,
+  },
+  {
+    text: "#3c07",
+    x: 84,
+    y: 130,
+    w: 36,
+    anchor: "center",
+    at: DAG_AT.tier2 + 150,
+  },
+  {
+    text: "#e5b2",
+    x: 236,
+    y: 130,
+    w: 36,
+    anchor: "center",
+    at: DAG_AT.tier2 + 230,
+  },
+  {
+    text: "#77d0",
+    x: 28,
+    y: 210,
+    w: 36,
+    anchor: "center",
+    at: DAG_AT.tier3 + 150,
+  },
+  {
+    text: "#0f4a",
+    x: 160,
+    y: 210,
+    w: 36,
+    anchor: "center",
+    className: "text-white",
+    at: DAG_AT.tier3 + 230,
+  },
+  {
+    text: "#c218",
+    x: 292,
+    y: 210,
+    w: 36,
+    anchor: "center",
+    at: DAG_AT.tier3 + 310,
+  },
   { text: "Lean 4", x: 16, y: 238, w: 43, at: DAG_AT.legend },
   { text: "HOL", x: 148, y: 238, w: 21, at: DAG_AT.legend + 80 },
   { text: "Verified once", x: 148, y: 252, w: 93, at: DAG_AT.legend + 80 },
-  { text: "Binary", x: 280, y: 238, w: 43, anchor: "right", at: DAG_AT.legend + 160 },
+  {
+    text: "Binary",
+    x: 280,
+    y: 238,
+    w: 43,
+    anchor: "right",
+    at: DAG_AT.legend + 160,
+  },
 ];
 
 type Barrier = {
@@ -109,12 +208,16 @@ type Barrier = {
   textGap: string;
 };
 
+/** Scroll drift per column (px at the viewport's bottom → 0 at its top). */
+const DRIFT = [180, 300, 420];
+
 const barriers: Barrier[] = [
   {
     n: "01",
     title: "No one has a complete spec",
     body: "Classic verification needs one complete specification before you can prove anything. Real software is thousands of libraries with moving requirements. We build compositional specs grounded in institution theory: partial specs that fit together across modules, like overlapping charts in an atlas.",
-    figureLabel: "Two overlapping charts, U1 and U2, linking module A to module C through the region where the specs agree",
+    figureLabel:
+      "Two overlapping charts, U1 and U2, linking module A to module C through the region where the specs agree",
     offset: "lg:mt-0",
     textGap: "gap-3.5",
     tile: (
@@ -135,7 +238,8 @@ const barriers: Barrier[] = [
     n: "02",
     title: "Compilers and binaries break source assumptions",
     body: "Proving a simplified model of C or Rust still means trusting the compiler, linker, and toolchain. We verify compiled x86-64 ELF and WebAssembly binaries directly, lifting machine code into SSA IR, so the theorem covers the exact bytes that run.",
-    figureLabel: "Commutative square: source compiles to x86-64 ELF bytes outside the trusted base; the bytes are lifted to SSA IR, which matches the behavioral spec",
+    figureLabel:
+      "Commutative square: source compiles to x86-64 ELF bytes outside the trusted base; the bytes are lifted to SSA IR, which matches the behavioral spec",
     offset: "lg:mt-24",
     textGap: "gap-3",
     tile: (
@@ -150,7 +254,8 @@ const barriers: Barrier[] = [
     n: "03",
     title: "Every verification project starts from zero",
     body: "A proof in Lean, Coq/Rocq, Isabelle, or HOL stays trapped in one repo and breaks when a dependency changes. We are building category.wiki, a content-addressed home for specs and proofs, so a library is verified once and composed everywhere.",
-    figureLabel: "Proof DAG of content-addressed nodes; Lean 4, HOL and binary proofs share one node that is verified once",
+    figureLabel:
+      "Proof DAG of content-addressed nodes; Lean 4, HOL and binary proofs share one node that is verified once",
     offset: "lg:mt-48",
     textGap: "gap-3",
     tile: (
@@ -167,48 +272,76 @@ export function WhyItMatters() {
   return (
     <Section id="why-it-matters" labelledBy="why-it-matters-title">
       <div className="content pt-(--section-pad) pb-14 lg:pb-[59px]">
-        <RunningHead className="text-ink" {...reveal("fade")}>Autoresearch / why it matters / 001</RunningHead>
+        <RunningHead className="text-ink" {...reveal("fade")}>
+          Autoresearch / why it matters / 001
+        </RunningHead>
 
         {/* ── Header row ─────────────────────────────────────── */}
         <div className="mt-[26px] flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
-          <h2 id="why-it-matters-title" className="text-headline-l max-w-[640px] text-ink" {...reveal("rise", 80)}>
+          <h2
+            id="why-it-matters-title"
+            className="text-headline-l max-w-[640px] text-ink"
+            {...reveal("rise", 80)}
+          >
             Why verification breaks at real software scale.
           </h2>
-          <p className="text-lead max-w-[384px] text-ink-muted lg:mt-3 lg:w-[384px] lg:shrink-0 frame:mr-[max(-17px,calc(30.6667%_-_385px))]" {...reveal("rise", 160)}>
-            AI now writes code and finds exploits faster than people can read or patch them. When plausible code is
-            cheap, proving what is true becomes the bottleneck. Yet formal verification has stayed stuck on small
-            academic kernels, held back by three barriers:
+          <p
+            className="text-lead max-w-[384px] text-ink-muted lg:mt-3 lg:w-[384px] lg:shrink-0 frame:mr-[max(-17px,calc(30.6667%_-_385px))]"
+            {...reveal("rise", 160)}
+          >
+            AI now writes code and finds exploits faster than people can read or
+            patch them. When plausible code is cheap, proving what is true
+            becomes the bottleneck. Yet formal verification has stayed stuck on
+            small academic kernels, held back by three barriers:
           </p>
         </div>
 
         {/* ── Barrier columns ────────────────────────────────── */}
         <ol className="mt-12 grid grid-cols-1 gap-y-14 md:grid-cols-2 md:gap-x-8 lg:mt-9 lg:grid-cols-[repeat(3,29.3334%)] lg:items-start lg:gap-x-[5.3333%]">
           {barriers.map((b, i) => (
-            <li key={b.n} className={cn("group/barrier flex max-w-[480px] flex-col md:max-w-none", b.offset)} {...reveal("rise", i * 120)}>
+            <li
+              key={b.n}
+              className={cn(
+                "group/barrier max-w-[480px] md:max-w-none",
+                b.offset,
+              )}
+              {...reveal("rise", i * 120)}
+            >
+              {/* Drifts up into place as it scrolls (ScrollDrift): 180 / 300 / 420px, keeping the stagger. */}
               <div
-                className="relative aspect-[352/304] w-full"
-                role="img"
-                aria-label={`Figure: ${b.figureLabel}`}
-                data-draw
-                style={{ "--rd": `${250 + i * 120}ms` } as CSSProperties}
+                className="flex flex-col will-change-transform"
+                data-drift={DRIFT[i]}
               >
-                <div aria-hidden className="contents">
-                  {b.tile}
+                <div
+                  className="relative aspect-[352/304] w-full"
+                  role="img"
+                  aria-label={`Figure: ${b.figureLabel}`}
+                  data-draw
+                  style={{ "--rd": `${250 + i * 120}ms` } as CSSProperties}
+                >
+                  <div aria-hidden className="contents">
+                    {b.tile}
+                  </div>
                 </div>
-              </div>
-              <div className={cn("mt-8 flex flex-col", b.textGap)}>
-                <h3 className="text-headline-s text-ink">
-                  <span className="sr-only">Barrier {b.n}: </span>
-                  {b.title}
-                </h3>
-                <p className="text-body text-ink-muted">{b.body}</p>
+                <div className={cn("mt-8 flex flex-col", b.textGap)}>
+                  <h3 className="text-headline-s text-ink">
+                    <span className="sr-only">Barrier {b.n}: </span>
+                    {b.title}
+                  </h3>
+                  <p className="text-body text-ink-muted">{b.body}</p>
+                </div>
               </div>
             </li>
           ))}
         </ol>
 
+        <ScrollDrift />
+
         {/* ── Index ──────────────────────────────────────────── */}
-        <ul className="mt-14 flex flex-col gap-[3px] text-micro text-ink lg:mt-1" {...reveal("fade")}>
+        <ul
+          className="mt-14 flex flex-col gap-[3px] text-micro text-ink lg:mt-1"
+          {...reveal("fade")}
+        >
           <li>[01 / SPEC]</li>
           <li>[02 / COMPILER]</li>
           <li>[03 / REUSE]</li>
