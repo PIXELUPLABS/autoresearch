@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/cn";
 
-/** Legend under the hero figure: checked · rejected · searching. */
+/** Legend under the hero figure: checked · rejected · searching, with live counts (kept in step by FigureLoop). */
 export function FigureLegend({ className, style }: { className?: string; style?: CSSProperties }) {
   return (
     <ul className={cn("flex", className)} style={style}>
@@ -9,7 +9,9 @@ export function FigureLegend({ className, style }: { className?: string; style?:
         <svg aria-hidden width="8" height="8" viewBox="0 0 8 8">
           <rect width="8" height="8" fill="white" />
         </svg>
-        <span className="text-micro text-white/85">Checked</span>
+        <span className="text-micro text-white/85">
+          Checked <span data-count="v" className="text-white/50 tabular-nums">3</span>
+        </span>
       </li>
       <li className="flex items-center gap-2">
         <svg aria-hidden width="8" height="8" viewBox="0 0 8 8" fill="none">
@@ -19,7 +21,9 @@ export function FigureLegend({ className, style }: { className?: string; style?:
             strokeOpacity="0.7"
           />
         </svg>
-        <span className="text-micro text-white/85">Rejected</span>
+        <span className="text-micro text-white/85">
+          Rejected <span data-count="x" className="text-white/50 tabular-nums">1</span>
+        </span>
       </li>
       <li className="flex items-center gap-2">
         <svg aria-hidden width="8.1" height="8.1" viewBox="0 0 8.09662 8.09662" fill="none">
@@ -30,7 +34,9 @@ export function FigureLegend({ className, style }: { className?: string; style?:
           />
           <path d="M0.548313 0.548314H7.54831V7.54831H0.548313V0.548314Z" stroke="white" />
         </svg>
-        <span className="text-micro text-white/85">Searching</span>
+        <span className="text-micro text-white/85">
+          Searching <span data-count="r" className="text-white/50 tabular-nums">1</span>
+        </span>
       </li>
     </ul>
   );

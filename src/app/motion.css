@@ -319,3 +319,35 @@ html[data-motion] [data-draw]:not([data-inview]) .ar-staged {
     animation: ar-underline-wipe 0.8s var(--ease-in-out);
   }
 }
+
+/* Hero figure interaction: candidates run a search, the theorem re-runs all */
+.ar-hero-figure [data-row],
+.ar-hero-figure [data-theorem] {
+  cursor: pointer;
+  outline: none;
+}
+.ar-hero-figure [data-ring] {
+  opacity: 0;
+}
+.ar-hero-figure [data-row]:hover [data-ring],
+.ar-hero-figure [data-row]:focus-visible [data-ring] {
+  opacity: 1;
+}
+.ar-hero-figure [data-fan][data-hot] {
+  stroke-opacity: 0.9;
+}
+.ar-hero-figure [data-theorem]:hover [data-part="lock"] path,
+.ar-hero-figure [data-theorem]:focus-visible [data-part="lock"] path {
+  stroke: #3e4989;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ar-hero-figure [data-ring] {
+    transition: opacity 0.3s var(--ease-fade);
+  }
+  .ar-hero-figure [data-fan] {
+    transition: stroke-opacity 0.35s var(--ease-fade);
+  }
+  .ar-hero-figure [data-part="lock"] path {
+    transition: stroke 0.3s var(--ease-fade);
+  }
+}

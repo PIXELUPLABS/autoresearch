@@ -126,7 +126,7 @@ Subtle and one-shot. Everything is off under `prefers-reduced-motion`, and all c
   - Team portraits zoom 3%.
   - In A7, the "three ways in" rows select the card's tab (shared through `pathway-context.tsx`).
   - The A2 proof DAG builds top-down, one row at a time (`DAG_AT` in `proof-dag-figure.tsx`).
-- **Hero figure loop** (`hero/figure-loop.tsx`): after the intro, one candidate changes state every 1.7s (waiting → searching → checked or rejected → waiting); a checked candidate's line draws to the theorem, white across the ink, then indigo across the paper. It pauses off-screen and in background tabs. Without JS or with reduced motion, Figma's state shows.
+- **Hero figure loop** (`hero/figure-loop.tsx`): after the intro, one candidate moves on every 1.9s (waiting → searching → checked or rejected → waiting). Starting a search sends a dot down its fan line. A checked candidate's line draws to the theorem in one motion, and the theorem's core pulses when it lands. The legend counts are live. Clicking a candidate (or Enter/Space) searches it again, and clicking the theorem re-runs everything; the loop then holds off for 5s. Hover shows a bracket ring and lights that candidate's line. The loop pauses off-screen and in background tabs. Without JS or with reduced motion the loop is off, and Figma's state shows (clicks still work).
 - **Small loops:** searching candidates breathe, the terminal cursor blinks, and the route line in A4 marches.
 
 ## Rules

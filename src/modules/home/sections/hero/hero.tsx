@@ -62,7 +62,7 @@ export function Hero() {
       </div>
 
       {/* ── Figure band · ≥1024px (from design) ───────────────── */}
-      <div className="ar-hero-figure frame hidden aspect-[1440/444] lg:block" aria-label="Figure: candidate proofs searched from the compiled binary converge on a theorem" role="img">
+      <div className="ar-hero-figure frame hidden aspect-[1440/444] lg:block" role="group" aria-label="Figure: candidate proofs searched from the compiled binary converge on a theorem. Select a candidate to search it again, or the theorem to re-run the search.">
         <Cloud
           src={cloudPanelCorner}
           width={256}
@@ -104,7 +104,7 @@ export function Hero() {
       </div>
 
       {/* ── Figure band · <1024px (derived, no design) ────────── */}
-      <div className="ar-hero-figure lg:hidden" role="img" aria-label="Figure: candidate proofs searched from the compiled binary converge on a theorem">
+      <div className="ar-hero-figure lg:hidden" role="group" aria-label="Figure: candidate proofs searched from the compiled binary converge on a theorem. Select a candidate to search it again, or the theorem to re-run the search.">
         {/* Cloud tucks half under the panel, hiding its baked-in paper corner */}
         <div className="relative">
           <Cloud
