@@ -60,18 +60,18 @@ const people: Person[] = [
 /* Scroll drift per card (px at the viewport's bottom → 0 at its top), as in A2. */
 const DRIFT = [60, 160, 260];
 
-/* Stagger (lg+): 64px per column at 1440, as a share of the 1184px grid. */
+/* Stagger (lg+): 64px per column at 1440, as a share of the 1200px grid (cards 352, gaps 72: the row ends on the content edge). */
 const stagger = [
   "",
-  "lg:mt-[calc(100cqw*64/1184)]",
-  "lg:mt-[calc(100cqw*128/1184)]",
+  "lg:mt-[calc(100cqw*64/1200)]",
+  "lg:mt-[calc(100cqw*128/1200)]",
 ];
-/* Ink block edges (lg+): half gutter = 32/352 of a card; outer edges bleed. */
+/* Ink block edges (lg+): half gutter = 36/352 of a card; outer edges bleed. */
 /* md (2-up): blocks meet mid-gutter (16px) so a card's ink never paints over its neighbour. */
 const inkEdges = [
-  "md:-right-4 lg:-left-[100vw] lg:-right-[9.091%]",
-  "md:-left-4 lg:-left-[9.091%] lg:-right-[9.091%]",
-  "lg:-left-[9.091%] lg:-right-[100vw]",
+  "md:-right-4 lg:-left-[100vw] lg:-right-[10.227%]",
+  "md:-left-4 lg:-left-[10.227%] lg:-right-[10.227%]",
+  "lg:-left-[10.227%] lg:-right-[100vw]",
 ];
 
 /* 5% white dot grid on the ink (Figma pattern: 1.54px squares every 13.86px). */
@@ -154,7 +154,7 @@ export function Team() {
             </Heading>
           </div>
           <p
-            className="text-lead max-w-[384px] text-ink-muted lg:mt-[52px] lg:-mr-[min(14px,0.972vw)] lg:w-[384px] lg:shrink-0"
+            className="text-lead max-w-[384px] text-ink-muted lg:mt-[52px] lg:w-[384px] lg:shrink-0"
             {...reveal("rise", 160)}
           >
             We combine formal verification research, category-theoretic compiler
@@ -164,8 +164,8 @@ export function Team() {
 
         {/* ── People ─────────────────────────────────────────── */}
         <div className="content mt-12 lg:mt-[52px]">
-          <div className="@container relative lg:w-[calc(100%*1184/1200)]">
-            <ul className="relative isolate grid items-start gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-[calc(100cqw*64/1184)]">
+          <div className="@container relative">
+            <ul className="relative isolate grid items-start gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-[calc(100cqw*72/1200)]">
               {people.map((person, i) => (
                 <PersonCard key={person.name} person={person} index={i} />
               ))}
@@ -173,7 +173,7 @@ export function Team() {
             {/* y 1172 = 828px below the first card's top at 1440 */}
             <TextLink
               href="#get-involved"
-              className="relative mt-10 inline-block text-ink before:absolute before:inset-x-0 before:-inset-y-[15px] before:content-[''] lg:absolute lg:top-[calc(100cqw*828/1184)] lg:left-0 lg:mt-0"
+              className="relative mt-10 inline-block text-ink before:absolute before:inset-x-0 before:-inset-y-[15px] before:content-[''] lg:absolute lg:top-[calc(100cqw*828/1200)] lg:left-0 lg:mt-0"
             >
               Meet the team &amp; read our mission
             </TextLink>

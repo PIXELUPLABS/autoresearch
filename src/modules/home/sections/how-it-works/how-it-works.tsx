@@ -143,14 +143,14 @@ export function HowItWorks() {
   return (
     <Section id="how-it-works" labelledBy="how-it-works-title">
       {/* Header · in flow below 1024px, over the band from 1024px */}
-      <div className="content relative z-10 flex flex-col gap-6 pt-(--section-pad) pb-12 md:gap-8 lg:absolute lg:inset-x-0 lg:top-0 lg:flex-row lg:items-start lg:justify-between lg:gap-12 lg:px-[min(120px,8.333vw)] lg:pt-[72px] lg:pb-0">
+      <div className="content relative z-10 flex flex-col gap-6 pt-(--section-pad) pb-12 md:gap-8 lg:absolute lg:inset-x-0 lg:top-0 lg:flex-row lg:items-start lg:justify-between lg:gap-12 lg:pt-[72px] lg:pb-0">
         <div className="flex min-w-0 flex-col gap-6 md:gap-8 lg:gap-[26px]">
           <RunningHead className="text-ink" {...reveal("fade")}>Autoresearch / how it works / 002</RunningHead>
           <Heading id="how-it-works-title" size="l" className="text-ink lg:max-w-[640px]" {...reveal("rise", 80)}>
             Untrusted AI search.
           </Heading>
         </div>
-        <p className="text-lead max-w-[520px] text-ink-muted lg:mt-[52px] lg:-mr-[min(14px,0.972vw)] lg:w-[min(384px,26.667vw)] lg:max-w-none lg:shrink-0" {...reveal("rise", 160)}>
+        <p className="text-lead max-w-[520px] text-ink-muted lg:mt-[52px] lg:w-[min(384px,26.667vw)] lg:max-w-none lg:shrink-0" {...reveal("rise", 160)}>
           We separate finding a proof (hard, creative, parallelizable) from checking a proof (fast, deterministic,
           mathematically airtight).
         </p>

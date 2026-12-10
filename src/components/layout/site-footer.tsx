@@ -52,7 +52,8 @@ export function SiteFooter() {
         className="pointer-events-none absolute inset-y-0 right-0 hidden h-full w-(--frame-inset) object-cover object-left select-none md:block"
       />
 
-      <div className="frame relative pr-6 pl-[calc(var(--frame-inset)+24px)] md:pr-[calc(var(--frame-inset)+24px)]">
+      {/* Right edge on the content edge, like every section (left: 24px inside the ink panel) */}
+      <div className="frame relative pr-6 pl-[calc(var(--frame-inset)+24px)] md:pr-(--content-inset)">
         <div className="flex flex-col gap-10 pt-10 pb-12 md:flex-row md:items-start md:justify-between md:gap-12 lg:min-h-[276px] lg:pb-0">
           <div className="flex min-w-0 flex-col items-start">
             <p {...reveal("wipe")} className="inline-flex bg-lime leading-none px-[0.43em] py-[0.215em] text-[32px] md:text-[34px] lg:text-[53.129px]">

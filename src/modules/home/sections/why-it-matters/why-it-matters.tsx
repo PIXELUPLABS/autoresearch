@@ -285,7 +285,7 @@ export function WhyItMatters() {
             Why verification breaks at real software scale.
           </h2>
           <p
-            className="text-lead max-w-[384px] text-ink-muted lg:mt-3 lg:w-[384px] lg:shrink-0 frame:mr-[max(-17px,calc(30.6667%_-_385px))]"
+            className="text-lead max-w-[384px] text-ink-muted lg:mt-3 lg:w-[384px] lg:shrink-0"
             {...reveal("rise", 160)}
           >
             AI now writes code and finds exploits faster than people can read or
@@ -296,7 +296,7 @@ export function WhyItMatters() {
         </div>
 
         {/* ── Barrier columns ────────────────────────────────── */}
-        <ol className="mt-12 grid grid-cols-1 gap-y-14 md:grid-cols-2 md:gap-x-8 lg:mt-9 lg:grid-cols-[repeat(3,29.3334%)] lg:items-start lg:gap-x-[5.3333%]">
+        <ol className="mt-12 grid grid-cols-1 gap-y-14 md:grid-cols-2 md:gap-x-8 lg:mt-9 lg:grid-cols-[repeat(3,29.3333%)] lg:items-start lg:gap-x-[6%]">
           {barriers.map((b, i) => (
             <li
               key={b.n}

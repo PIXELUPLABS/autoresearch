@@ -167,7 +167,7 @@ export function Proof() {
     <Section id="proof" labelledBy="proof-title">
       <div className="content pt-(--section-pad) pb-14 md:pb-16 lg:pb-[111px]">
         {/* ── Header ─────────────────────────────────────────── */}
-        <div className="flex flex-col gap-6 lg:-mr-3.5 lg:flex-row lg:items-start lg:gap-[70px]">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between lg:gap-[70px]">
           <div className="flex min-w-0 flex-col gap-[26px] lg:max-w-[760px] lg:flex-1">
             <RunningHead className="text-ink" {...reveal("fade")}>Autoresearch / proof &amp; artifacts / 003</RunningHead>
             <Heading id="proof-title" size="l" className="text-ink" {...reveal("rise", 80)}>
@@ -180,8 +180,8 @@ export function Proof() {
         </div>
 
         {/* ── Plate + shipped artifacts ──────────────────────── */}
-        {/* At lg+ the row runs past the content edge to the frame line (Figma: 1224 wide). */}
-        <div className="relative mt-24 grid grid-cols-[minmax(0,1fr)] gap-10 lg:mt-[92px] lg:-mr-[calc(var(--content-inset)-var(--frame-inset))] lg:grid-cols-[720fr_391fr] lg:gap-16 xl:gap-[113px]">
+        {/* Ends on the content edge, like every section (Figma ran it 24px further, to the frame line). */}
+        <div className="relative mt-24 grid grid-cols-[minmax(0,1fr)] gap-10 lg:mt-[92px] lg:grid-cols-[720fr_367fr] lg:gap-16 xl:gap-[113px]">
           <Cloud
             src={cloudPlateCorner}
             width={256}
@@ -219,14 +219,14 @@ export function Proof() {
             Active research · not yet shipped
           </p>
 
-          <ul className="grid gap-10 md:grid-cols-2 md:gap-x-12 lg:w-[calc(100%-26px)] lg:grid-cols-3 lg:gap-x-[71px]">
+          <ul className="grid gap-10 md:grid-cols-2 md:gap-x-12 lg:grid-cols-3 lg:gap-x-[7%]">
             {research.map((item, i) => (
               <li key={item.title} className="relative flex flex-col" {...reveal("rise", 150 + i * 120)}>
                 <Bracket className="shrink-0" />
                 {i < research.length - 1 ? (
-                  <DashedRule className="top-[14.5px] right-[-71px] left-[30px] hidden lg:block" />
+                  <DashedRule className="top-[14.5px] right-[-24.4186%] left-[30px] hidden lg:block" />
                 ) : (
-                  <DashedRule className="top-[14.5px] right-[calc(-26px-var(--content-inset))] left-[30px] hidden lg:block" />
+                  <DashedRule className="top-[14.5px] right-[calc(0px-var(--content-inset))] left-[30px] hidden lg:block" />
                 )}
                 <h3 className="text-label mt-[29px] text-ink">{item.title}</h3>
                 <p className="text-small mt-2 text-ink-muted">{item.body}</p>

@@ -73,6 +73,7 @@ public/textures/       paper ground textures (CSS backgrounds)
 
 - Type: headline XL 72/56/40, L 56/44/34, M 40/34/28, S 26/24/22 (xl / md / phone). Lead 18 → 16 on phones. Body, small, mono unchanged.
 - Gutters and frame hairlines shrink with `--content-inset` / `--frame-inset`.
+- Every section's content ends on the same right edge, the content edge (`--content-inset`; x 1320 at 1440). Leads, card rows (A2 and A5: 352px cards, 72px gaps) and the A4 lists end there, as does the footer menu. Figma ran some 14–24px past it; we don't.
 - From 1024 up, the desktop composition is kept. Absolutely-placed figure bands are laid out in % of their 1440-wide Figma band so they scale with the frame.
 - Below 1024: two-column header rows (H2 + lead) stack; 3-up card rows go 2-up on md where each card stays ≥300px, else stack; staggered (offset) cards lose their offsets.
 - Ink panels that touch the frame edge bleed to the viewport edge above 1440 (`left: min(0px, calc((100% - 100vw) / 2))`).
