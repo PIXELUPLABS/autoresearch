@@ -1,11 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useRef, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  type CSSProperties,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
 import { ShuffleText } from "@/components/ui/shuffle-text";
 import { cn } from "@/lib/cn";
 import { usePathway } from "./pathway-context";
-import { Arrow, CollaboratorsFigure, JobSeekersFigure, ResearchersFigure } from "./pathway-figures";
+import {
+  Arrow,
+  CollaboratorsFigure,
+  JobSeekersFigure,
+  ResearchersFigure,
+} from "./pathway-figures";
 
 /*
  * Figma "Pathway card" · 520 wide. One tabbed card whose three states are
@@ -45,7 +57,10 @@ const PATHWAYS: Pathway[] = [
     meta: ["Direct line", "To the founders"],
     title: "02 / Collaborate",
     tag: { label: "Research", variant: "outline" },
-    lines: ["Bring us a hard verification target", "AI labs · academic groups · critical infra"],
+    lines: [
+      "Bring us a hard verification target",
+      "AI labs · academic groups · critical infra",
+    ],
     figure: <CollaboratorsFigure className="block size-full" />,
     body: "We work with frontier AI labs, academic formal methods groups, and teams running correctness-critical infrastructure. Tell the founders what you are building or trying to prove.",
   },
@@ -56,7 +71,10 @@ const PATHWAYS: Pathway[] = [
     meta: ["Members of", "Technical staff"],
     title: "03 / Join the lab",
     tag: { label: "Hiring", variant: "solid" },
-    lines: ["Formal methods · binary verification", "Theorem provers · Rust + Lean 4"],
+    lines: [
+      "Formal methods · binary verification",
+      "Theorem provers · Rust + Lean 4",
+    ],
     figure: <JobSeekersFigure className="block size-full" />,
     body: "We are hiring formal methods researchers, binary verification engineers, theorem-prover architects, and distributed storage/compute systems engineers in Rust and Lean 4.",
   },
@@ -66,11 +84,27 @@ const PATHWAYS: Pathway[] = [
 const ctaClass =
   "group/cta flex w-full items-center justify-center gap-3 bg-ink px-5 py-[13px] text-center font-mono text-[15px] leading-[18px] font-medium tracking-[0.02em] text-white uppercase max-md:text-[13px]";
 
-type PathwayCardProps = { className?: string; "data-reveal"?: string; style?: CSSProperties };
+type PathwayCardProps = {
+  className?: string;
+  "data-reveal"?: string;
+  style?: CSSProperties;
+};
 
 export function PathwayCard({ className, ...rest }: PathwayCardProps) {
   const { active, setActive } = usePathway();
   const tabsRef = useRef<Array<HTMLButtonElement | null>>([]);
+  const panelsRef = useRef<Array<HTMLDivElement | null>>([]);
+  const shown = useRef(active);
+
+  // A newly shown panel replays its entrance and redraws its figure.
+  useEffect(() => {
+    if (shown.current === active) return;
+    shown.current = active;
+    panelsRef.current[active]?.getAnimations({ subtree: true }).forEach((a) => {
+      a.cancel();
+      a.play();
+    });
+  }, [active]);
   const baseId = useId();
 
   const select = (i: number) => {
@@ -121,7 +155,9 @@ export function PathwayCard({ className, ...rest }: PathwayCardProps) {
               className={cn(
                 "flex shrink-0 items-center border-r border-white/15 px-[18px] py-2.5 font-mono text-[12px] leading-[14px] font-medium tracking-[0.02em] whitespace-nowrap uppercase transition-colors duration-250 ease-(--ease-fade) max-md:min-h-11",
                 "focus-visible:-outline-offset-2 focus-visible:outline-lime",
-                selected ? "bg-white/10 text-white" : "text-white/70 hover:bg-white/5 hover:text-white",
+                selected
+                  ? "bg-white/10 text-white"
+                  : "text-white/70 hover:bg-white/5 hover:text-white",
               )}
             >
               {p.tab}
@@ -131,78 +167,111 @@ export function PathwayCard({ className, ...rest }: PathwayCardProps) {
       </div>
 
       {/* ── Panels ───────────────────────────────────────────── */}
-      {PATHWAYS.map((p, i) => (
-        <div
-          key={p.key}
-          role="tabpanel"
-          id={`${baseId}-panel-${p.key}`}
-          aria-labelledby={`${baseId}-tab-${p.key}`}
-          hidden={i !== active}
-          tabIndex={0}
-          className="ar-panel focus-visible:-outline-offset-2"
-        >
-          {/* Header */}
-          <div className="flex items-start justify-between gap-4 border-b border-ink p-5 max-sm:flex-col max-sm:gap-2 font-mono text-[14px] leading-[17px] font-medium text-ink uppercase">
-            <h3 className="tracking-[0.02em]">{p.heading}</h3>
-            <p className="flex flex-col gap-1 tracking-[0.04em] sm:items-end sm:text-right">
-              <span>{p.meta[0]}</span>
-              <span>{p.meta[1]}</span>
-            </p>
-          </div>
-
-          {/* Item */}
-          <div className="flex items-start gap-4 border-b border-ink p-5 md:gap-5">
-            <div className="size-[88px] shrink-0 overflow-clip bg-node-cream md:size-[110px]" data-draw style={{ "--dur": "1s" } as CSSProperties}>
-              {p.figure}
-            </div>
-            <div className="flex min-w-0 flex-1 flex-col gap-3.5 pt-1 md:pt-2.5">
-              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-                <p className="font-mono text-[16px] leading-[19px] font-medium tracking-[0.02em] text-ink uppercase">
-                  {p.title}
-                </p>
-                <span
-                  className={cn(
-                    "inline-flex items-center gap-1.5 px-2 py-[5px] font-mono text-[11px] leading-3 font-medium tracking-[0.02em] uppercase lg:text-[10px]",
-                    p.tag.variant === "solid" ? "bg-ink text-white" : "border border-ink text-ink",
-                  )}
-                >
-                  <span
-                    aria-hidden
-                    className={cn("size-1.5 shrink-0", p.tag.variant === "solid" ? "bg-white" : "bg-periwinkle")}
-                  />
-                  {p.tag.label}
-                </span>
-              </div>
-              <p className="flex flex-col gap-1 font-mono text-[12px] leading-[14px] font-medium tracking-[0.02em] text-ink uppercase">
-                <span>{p.lines[0]}</span>
-                <span>{p.lines[1]}</span>
+      {/* All three share one grid cell, so the card is always as tall as the
+          tallest (Researchers) and doesn't jump between tabs; the inactive ones
+          are invisible and inert. Shorter panels keep their CTA at the foot. */}
+      <div className="grid">
+        {PATHWAYS.map((p, i) => (
+          <div
+            key={p.key}
+            ref={(el) => {
+              panelsRef.current[i] = el;
+            }}
+            role="tabpanel"
+            id={`${baseId}-panel-${p.key}`}
+            aria-labelledby={`${baseId}-tab-${p.key}`}
+            aria-hidden={i !== active}
+            inert={i !== active}
+            tabIndex={i === active ? 0 : -1}
+            className={cn(
+              "flex flex-col [grid-area:1/1] focus-visible:-outline-offset-2",
+              i === active ? "ar-panel" : "invisible",
+            )}
+          >
+            {/* Header */}
+            <div className="flex items-start justify-between gap-4 border-b border-ink p-5 max-sm:flex-col max-sm:gap-2 font-mono text-[14px] leading-[17px] font-medium text-ink uppercase">
+              <h3 className="tracking-[0.02em]">{p.heading}</h3>
+              <p className="flex flex-col gap-1 tracking-[0.04em] sm:items-end sm:text-right">
+                <span>{p.meta[0]}</span>
+                <span>{p.meta[1]}</span>
               </p>
             </div>
-          </div>
 
-          {p.key === "researchers" ? (
-            <ResearchersForm body={p.body} />
-          ) : (
-            <>
-              <div className="p-5">
-                <p className="text-small text-ink">{p.body}</p>
+            {/* Item */}
+            <div className="flex items-start gap-4 border-b border-ink p-5 md:gap-5">
+              <div
+                className="size-[88px] shrink-0 overflow-clip bg-node-cream md:size-[110px]"
+                data-draw
+                style={{ "--dur": "1s" } as CSSProperties}
+              >
+                {p.figure}
               </div>
-              {p.key === "collaborators" ? (
-                <a data-shuffle href="mailto:founders@autoresearch.inc" className={ctaClass}>
-                  <ShuffleText>Email founders@autoresearch.inc</ShuffleText>
-                  <Arrow size={18} className="shrink-0 transition-transform duration-500 ease-(--ease-spring) group-hover/cta:translate-x-[3px]" />
-                </a>
-              ) : (
-                /* TODO: careers URL not supplied yet. */
-                <Link data-shuffle href="#" className={ctaClass}>
-                  <ShuffleText>See open technical roles</ShuffleText>
-                  <Arrow size={18} className="shrink-0 transition-transform duration-500 ease-(--ease-spring) group-hover/cta:translate-x-[3px]" />
-                </Link>
-              )}
-            </>
-          )}
-        </div>
-      ))}
+              <div className="flex min-w-0 flex-1 flex-col gap-3.5 pt-1 md:pt-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                  <p className="font-mono text-[16px] leading-[19px] font-medium tracking-[0.02em] text-ink uppercase">
+                    {p.title}
+                  </p>
+                  <span
+                    className={cn(
+                      "inline-flex items-center gap-1.5 px-2 py-[5px] font-mono text-[11px] leading-3 font-medium tracking-[0.02em] uppercase lg:text-[10px]",
+                      p.tag.variant === "solid"
+                        ? "bg-ink text-white"
+                        : "border border-ink text-ink",
+                    )}
+                  >
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "size-1.5 shrink-0",
+                        p.tag.variant === "solid"
+                          ? "bg-white"
+                          : "bg-periwinkle",
+                      )}
+                    />
+                    {p.tag.label}
+                  </span>
+                </div>
+                <p className="flex flex-col gap-1 font-mono text-[12px] leading-[14px] font-medium tracking-[0.02em] text-ink uppercase">
+                  <span>{p.lines[0]}</span>
+                  <span>{p.lines[1]}</span>
+                </p>
+              </div>
+            </div>
+
+            {p.key === "researchers" ? (
+              <ResearchersForm body={p.body} />
+            ) : (
+              <>
+                <div className="flex-1 p-5">
+                  <p className="text-small text-ink">{p.body}</p>
+                </div>
+                {p.key === "collaborators" ? (
+                  <a
+                    data-shuffle
+                    href="mailto:founders@autoresearch.inc"
+                    className={ctaClass}
+                  >
+                    <ShuffleText>Email founders@autoresearch.inc</ShuffleText>
+                    <Arrow
+                      size={18}
+                      className="shrink-0 transition-transform duration-500 ease-(--ease-spring) group-hover/cta:translate-x-[3px]"
+                    />
+                  </a>
+                ) : (
+                  /* TODO: careers URL not supplied yet. */
+                  <Link data-shuffle href="#" className={ctaClass}>
+                    <ShuffleText>See open technical roles</ShuffleText>
+                    <Arrow
+                      size={18}
+                      className="shrink-0 transition-transform duration-500 ease-(--ease-spring) group-hover/cta:translate-x-[3px]"
+                    />
+                  </Link>
+                )}
+              </>
+            )}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
@@ -216,8 +285,9 @@ function ResearchersForm({ body }: { body: string }) {
         // TODO: connect the research-notes mailing list endpoint.
         e.preventDefault();
       }}
+      className="flex flex-1 flex-col"
     >
-      <div className="flex flex-col gap-4 p-5">
+      <div className="flex flex-1 flex-col gap-4 p-5">
         <p className="text-small text-ink">{body}</p>
         <label htmlFor={inputId} className="sr-only">
           Email address
@@ -237,7 +307,10 @@ function ResearchersForm({ body }: { body: string }) {
       </div>
       <button data-shuffle type="submit" className={ctaClass}>
         <ShuffleText>Get new research notes by email</ShuffleText>
-        <Arrow size={18} className="shrink-0 transition-transform duration-500 ease-(--ease-spring) group-hover/cta:translate-x-[3px]" />
+        <Arrow
+          size={18}
+          className="shrink-0 transition-transform duration-500 ease-(--ease-spring) group-hover/cta:translate-x-[3px]"
+        />
       </button>
     </form>
   );

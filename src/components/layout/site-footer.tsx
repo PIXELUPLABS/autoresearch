@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ShuffleText } from "@/components/ui/shuffle-text";
 import { reveal } from "@/lib/motion";
 import { PaperGround } from "@/components/ui/paper-ground";
 import cloudEdge from "./site-footer/cloud-edge.png";
@@ -72,10 +73,11 @@ export function SiteFooter() {
                   {col.map((item) => (
                     <li key={item.label}>
                       <Link
+                        data-shuffle
                         href={item.href}
-                        className="block font-mono text-[12px] leading-[14px] tracking-[0.06em] text-ink uppercase transition-opacity duration-250 ease-(--ease-fade) hover:opacity-60 max-md:py-[15px]"
+                        className="block font-mono text-[12px] leading-[14px] tracking-[0.06em] text-ink uppercase max-md:py-[15px]"
                       >
-                        {item.label}
+                        <ShuffleText>{item.label}</ShuffleText>
                       </Link>
                     </li>
                   ))}
