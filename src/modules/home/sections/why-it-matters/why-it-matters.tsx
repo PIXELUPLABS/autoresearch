@@ -209,7 +209,7 @@ type Barrier = {
 };
 
 /** Scroll drift per column (px at the viewport's bottom → 0 at its top). */
-const DRIFT = [180, 300, 420];
+const DRIFT = [60, 160, 260];
 
 const barriers: Barrier[] = [
   {
@@ -307,7 +307,7 @@ export function WhyItMatters() {
               )}
               {...reveal("rise", i * 120)}
             >
-              {/* Drifts up into place as it scrolls (ScrollDrift): 180 / 300 / 420px, keeping the stagger. */}
+              {/* Drifts up into place as it scrolls (ScrollDrift): 60 / 160 / 260px, keeping the stagger. */}
               <div
                 className="flex flex-col will-change-transform"
                 data-drift={DRIFT[i]}
