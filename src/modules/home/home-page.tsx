@@ -1,4 +1,5 @@
 import { MotionObserver } from "@/components/motion/motion-observer";
+import { ScrollDrift } from "@/components/motion/scroll-drift";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { GetInvolved } from "./sections/get-involved";
 import { Hero } from "./sections/hero";
@@ -24,6 +25,8 @@ export function HomePage() {
       <SiteFooter />
       {/* Last in the page tree: its effect runs once the page has hydrated */}
       <MotionObserver />
+      {/* Drives every [data-drift] (A2 barrier cards, A5 team cards) */}
+      <ScrollDrift />
     </>
   );
 }

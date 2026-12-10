@@ -57,8 +57,15 @@ const people: Person[] = [
   },
 ];
 
+/* Scroll drift per card (px at the viewport's bottom → 0 at its top), as in A2. */
+const DRIFT = [60, 160, 260];
+
 /* Stagger (lg+): 64px per column at 1440, as a share of the 1184px grid. */
-const stagger = ["", "lg:mt-[calc(100cqw*64/1184)]", "lg:mt-[calc(100cqw*128/1184)]"];
+const stagger = [
+  "",
+  "lg:mt-[calc(100cqw*64/1184)]",
+  "lg:mt-[calc(100cqw*128/1184)]",
+];
 /* Ink block edges (lg+): half gutter = 32/352 of a card; outer edges bleed. */
 /* md (2-up): blocks meet mid-gutter (16px) so a card's ink never paints over its neighbour. */
 const inkEdges = [
@@ -73,7 +80,14 @@ const inkTexture =
 
 function PersonCard({ person, index }: { person: Person; index: number }) {
   return (
-    <li className={cn("group/person @container relative", stagger[index])}>
+    // Drifts up into place as it scrolls (ScrollDrift), ink block and all, so the text never leaves the ink.
+    <li
+      className={cn(
+        "group/person @container relative will-change-transform",
+        stagger[index],
+      )}
+      data-drift={DRIFT[index]}
+    >
       {/* Ink block: from 240/416 down the portrait to the card bottom */}
       <div
         aria-hidden
@@ -84,20 +98,26 @@ function PersonCard({ person, index }: { person: Person; index: number }) {
         )}
         style={{ top: "calc(100cqw * 240 / 352)" }}
       />
-      <div className="flex flex-col gap-6 pb-12 lg:min-h-[calc(100cqw*740/352)]" {...reveal("rise", index * 120)}>
+      <div
+        className="flex flex-col gap-6 pb-12 lg:min-h-[calc(100cqw*740/352)]"
+        {...reveal("rise", index * 120)}
+      >
         <div className="overflow-clip">
-        <Image
-          src={person.portrait}
-          alt={`Portrait placeholder for ${person.name}`}
-          sizes="(min-width: 1440px) 352px, (min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
-          className="block h-auto w-full transition-transform duration-[900ms] ease-(--ease-out) group-hover/person:scale-[1.03]"
-        />
+          <Image
+            src={person.portrait}
+            alt={`Portrait placeholder for ${person.name}`}
+            sizes="(min-width: 1440px) 352px, (min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
+            className="block h-auto w-full transition-transform duration-[900ms] ease-(--ease-out) group-hover/person:scale-[1.03]"
+          />
         </div>
         <div className="flex flex-col items-start">
           <h3 className="text-headline-s text-white/95">{person.name}</h3>
           <p className="mt-2 text-micro text-white/80">{person.role}</p>
           <p className="mt-[18px] text-small text-mist">{person.bio}</p>
-          <TextLink href={person.href} className="relative mt-5 text-white before:absolute before:inset-x-0 before:-inset-y-[15px] before:content-['']">
+          <TextLink
+            href={person.href}
+            className="relative mt-5 text-white before:absolute before:inset-x-0 before:-inset-y-[15px] before:content-['']"
+          >
             LinkedIn<span className="sr-only"> · {person.name}</span>
           </TextLink>
         </div>
@@ -121,14 +141,24 @@ export function Team() {
         {/* ── Header ─────────────────────────────────────────── */}
         <div className="content flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
           <div className="flex flex-col gap-[26px]">
-            <RunningHead className="text-ink" {...reveal("fade")}>Autoresearch / team / 004</RunningHead>
-            <Heading id="team-title" size="l" className="max-w-[760px] text-ink lg:text-wrap" {...reveal("rise", 80)}>
+            <RunningHead className="text-ink" {...reveal("fade")}>
+              Autoresearch / team / 004
+            </RunningHead>
+            <Heading
+              id="team-title"
+              size="l"
+              className="max-w-[760px] text-ink lg:text-wrap"
+              {...reveal("rise", 80)}
+            >
               Built by formal methods researchers and systems engineers.
             </Heading>
           </div>
-          <p className="text-lead max-w-[384px] text-ink-muted lg:mt-[52px] lg:-mr-[min(14px,0.972vw)] lg:w-[384px] lg:shrink-0" {...reveal("rise", 160)}>
-            We combine formal verification research, category-theoretic compiler foundations, and distributed
-            systems engineering into one lab.
+          <p
+            className="text-lead max-w-[384px] text-ink-muted lg:mt-[52px] lg:-mr-[min(14px,0.972vw)] lg:w-[384px] lg:shrink-0"
+            {...reveal("rise", 160)}
+          >
+            We combine formal verification research, category-theoretic compiler
+            foundations, and distributed systems engineering into one lab.
           </p>
         </div>
 

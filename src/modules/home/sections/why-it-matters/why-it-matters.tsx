@@ -8,7 +8,6 @@ import tileCloud from "./assets/tile-cloud.png";
 import { ChartsFigure } from "./charts-figure";
 import { DAG_AT, ProofDagFigure } from "./proof-dag-figure";
 import { SquareFigure } from "./square-figure";
-import { ScrollDrift } from "@/components/motion/scroll-drift";
 
 /*
  * Figma "A2 · Why it matters" (3245:387, v2) · 1440 × 1120.
@@ -334,8 +333,6 @@ export function WhyItMatters() {
             </li>
           ))}
         </ol>
-
-        <ScrollDrift />
 
         {/* ── Index ──────────────────────────────────────────── */}
         <ul
