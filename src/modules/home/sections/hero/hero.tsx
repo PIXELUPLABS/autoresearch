@@ -8,6 +8,7 @@ import { delay } from "@/lib/motion";
 import cloudPanelCorner from "./assets/cloud-panel-corner.png";
 import { CandidatesFigure } from "./candidates-figure";
 import { FigureLoop } from "./figure-loop";
+import { ProofPoints } from "./proof-points";
 import { FigureLegend } from "./figure-legend";
 
 /*
@@ -52,9 +53,7 @@ export function Hero() {
               every input?
             </span>
           </h1>
-          <p className="ar-intro text-micro text-ink" style={delay(300)}>
-            Open-source Lean 4 proofs · sha256sum binary proved · Real spec bugs found
-          </p>
+          <ProofPoints className="ar-intro" style={delay(300)} />
         </div>
 
         <div className="flex max-w-[384px] flex-col gap-7 lg:mt-1 lg:w-[29.3333%] lg:max-w-none lg:shrink-0">
