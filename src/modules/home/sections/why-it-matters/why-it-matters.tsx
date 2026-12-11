@@ -225,7 +225,7 @@ const barriers: Barrier[] = [
           src={tileCloud}
           width={TILE_W}
           height={TILE_H}
-          className="absolute inset-0 h-full w-full"
+          className="absolute inset-0 h-full w-full opacity-75"
           style={{ clipPath: STEPPED_MASK }}
         />
         <ChartsFigure className="absolute inset-0 block h-full w-full" />
@@ -294,8 +294,7 @@ export function WhyItMatters() {
           >
             AI now writes code and finds exploits faster than people can read or
             patch them. When plausible code is cheap, proving what is true
-            becomes the bottleneck. Yet formal verification has stayed stuck on
-            small academic kernels, held back by three barriers:
+            becomes the bottleneck.
           </p>
         </div>
 

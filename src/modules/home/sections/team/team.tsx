@@ -51,7 +51,7 @@ const people: Person[] = [
   {
     name: "Jad Ghalayini, PhD",
     role: "CSO, Co-founder",
-    bio: "Cambridge PhD in formal methods and programming-language foundations (ICFP 2023: categorical SSA semantics, refinement types). Leads our mathematical architecture across Silmaril, category.wiki, and Covalence.",
+    bio: "Cambridge PhD in formal methods and programming-language foundations (ICFP 2023: categorical SSA semantics, refinement types).",
     portrait: portraitJad,
     href: "#",
   },
@@ -139,18 +139,24 @@ export function Team() {
         />
 
         {/* ── Header ─────────────────────────────────────────── */}
-        <div className="content flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
+        {/* Header keeps Figma's 220px from 1024 (the heading is two lines now, not three), so the cards and the cloud stay where Figma has them */}
+        <div className="content flex flex-col gap-6 lg:min-h-[220px] lg:flex-row lg:items-start lg:justify-between lg:gap-12">
           <div className="flex flex-col gap-[26px]">
             <RunningHead className="text-ink" {...reveal("fade")}>
               Autoresearch / team / 004
             </RunningHead>
+            {/* Two lines from 1024px ("Built by formal methods researchers / and systems
+                engineers."): the first line is 796px at 56 and 800px is free beside the
+                lead, so the size scales with the viewport below 1440. */}
             <Heading
               id="team-title"
               size="l"
-              className="max-w-[760px] text-ink lg:text-wrap"
+              className="max-w-[760px] text-ink lg:max-w-none lg:text-wrap lg:text-[min(56px,3.89vw)] lg:leading-[1.0715]"
               {...reveal("rise", 80)}
             >
-              Built by formal methods researchers and systems engineers.
+              Built by formal methods researchers{" "}
+              <br className="hidden lg:inline" />
+              and systems engineers.
             </Heading>
           </div>
           <p

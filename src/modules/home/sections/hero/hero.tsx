@@ -30,9 +30,19 @@ export function Hero() {
     <Section id="hero" labelledBy="hero-title" className="pt-14">
       {/* ── Headline + lead ───────────────────────────────────── */}
       <div className="content flex flex-col gap-10 pt-14 pb-14 md:pt-20 lg:flex-row lg:items-start lg:justify-between lg:gap-12 lg:pb-[87px] xl:pt-[100px]">
-        <div className="flex max-w-[620px] flex-col gap-8">
-          <h1 id="hero-title" className="ar-intro text-headline-xl max-w-[505px] text-ink" style={delay(100)}>
-            Can AI prove software works on{" "}
+        <div className="flex max-w-[620px] flex-col gap-8 md:max-w-none">
+          {/* Two lines from 768px, broken as "Can AI prove software / works on every input?" and
+              sized to fit beside the lead: 88px at 1440 (each line is ~770px at 88; 800px
+              is free), scaling with the viewport below that. Phones wrap naturally at
+              Headline XL. */}
+          <h1
+            id="hero-title"
+            className="ar-intro text-headline-xl max-w-[505px] text-ink md:max-w-none md:text-[min(72px,9.4vw)] lg:text-[min(88px,6.11vw)] lg:leading-[1.06]"
+            style={delay(100)}
+          >
+            Can AI prove software{" "}
+            <br className="hidden md:inline" />
+            works on{" "}
             <span className="relative inline-block italic">
               <span
                 aria-hidden
