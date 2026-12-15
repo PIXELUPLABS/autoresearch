@@ -184,10 +184,11 @@ function Legend({ className, style, revealProps }: { className?: string; style?:
   );
 }
 
-function Limits({ className, style }: { className?: string; style?: CSSProperties }) {
+function Limits({ className, style, drift }: { className?: string; style?: CSSProperties; drift?: number }) {
   return (
     <aside
       aria-label={limitsTitle}
+      data-drift={drift}
       className={cn("flex flex-col gap-2 bg-lavender px-7 py-6 text-ink", className)}
       style={style}
     >
@@ -292,7 +293,8 @@ export function HowItWorks() {
         <StepBlock step={s4} tone="ink" idPrefix="d" className={cn("absolute top-[1219px]", stepCol)} style={stepRight} reveal={reveal()} />
 
         <div className="absolute top-[1525px]" style={{ left: colStart(1), width: span(3) }} {...reveal("rise")}>
-          <Limits />
+          {/* [parallax] The card floats across the panel edge, so it rises a little faster than the page */}
+          <Limits drift={32} />
         </div>
       </div>
 
