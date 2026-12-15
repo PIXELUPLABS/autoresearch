@@ -61,7 +61,7 @@ export function Trust() {
           <div aria-hidden className="absolute top-16 bottom-32 left-full hidden w-[calc((100cqw-2*var(--content-inset))*0.176667)] bg-ink lg:block" />
 
           <div className="relative flex flex-col pt-14 pb-14 pl-(--content-inset) pr-(--content-inset) md:pb-16 lg:pr-0 lg:pb-[157px]">
-            <RunningHead className="text-white/80" {...reveal("fade")}>Autoresearch / trust &amp; open science / 005</RunningHead>
+            <RunningHead className="text-white/55" {...reveal("fade")}>Autoresearch / trust &amp; open science / 005</RunningHead>
             {/* Headline L (56), as in the other sections; from 1280 its box keeps the old 152px so the pillars still line up with the terminal's top */}
             <Heading id="trust-title" size="l" className="mt-[30px] max-w-[640px] text-white/95 xl:min-h-[152px]" {...reveal("rise", 80)}>
               Verify our claims without trusting us.

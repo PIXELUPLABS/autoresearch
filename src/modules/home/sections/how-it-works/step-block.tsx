@@ -22,7 +22,7 @@ export function StepBlock({ step, tone, idPrefix, className, style, reveal }: St
       data-reveal={reveal?.["data-reveal"]}
       style={{ ...reveal?.style, ...style }}
       aria-labelledby={`how-it-works-${idPrefix}-step-${step.n}`}>
-      <p className={cn("text-micro", onInk ? "text-white/80" : "text-ink")}>Step {step.n}</p>
+      <p className={cn("text-micro", onInk ? "text-white/55" : "text-ink-subtle")}>Step {step.n}</p>
       <h3 id={`how-it-works-${idPrefix}-step-${step.n}`} className={cn("text-headline-s text-balance", onInk ? "text-white/95" : "text-ink")}>
         {step.title}
       </h3>
@@ -35,7 +35,7 @@ export function StepBlock({ step, tone, idPrefix, className, style, reveal }: St
             key={row.key}
             className={cn("flex items-start gap-3 border-t py-2.5", onInk ? "border-white/20" : "border-ink/16")}
           >
-            <dt className={cn("w-16 shrink-0 pt-[5px] text-micro", onInk ? "text-white/80" : "text-ink")}>{row.key}</dt>
+            <dt className={cn("w-16 shrink-0 pt-[5px] text-micro", onInk ? "text-white/55" : "text-ink-subtle")}>{row.key}</dt>
             <dd className={cn("min-w-0 flex-1 text-small", onInk ? "text-mist" : "text-ink-muted")}>{row.text}</dd>
           </div>
         ))}

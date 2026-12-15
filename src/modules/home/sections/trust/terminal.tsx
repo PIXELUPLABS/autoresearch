@@ -29,7 +29,7 @@ export function Terminal({ className }: { className?: string }) {
         className="pointer-events-none object-cover select-none"
       />
       <div className="relative flex flex-1 flex-col gap-3.5 p-5 sm:p-6">
-        <figcaption className="text-micro text-white/80">Run it yourself</figcaption>
+        <figcaption className="text-micro text-white/55">Run it yourself</figcaption>
         <pre className="text-code whitespace-pre-wrap text-white [overflow-wrap:anywhere]">
           <code>
             {commands.map((line, i) => (
@@ -51,7 +51,7 @@ export function Terminal({ className }: { className?: string }) {
           <span aria-hidden className="mt-[3.5px] size-1.5 shrink-0 bg-white" />
           make check compiles every Lean library module
         </p>
-        <p className="text-micro text-white/80">Commands from the repository README</p>
+        <p className="text-micro text-white/55">Commands from the repository README</p>
       </div>
     </figure>
   );

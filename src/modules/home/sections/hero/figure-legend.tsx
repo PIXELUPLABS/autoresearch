@@ -9,7 +9,7 @@ export function FigureLegend({ className, style }: { className?: string; style?:
         <svg aria-hidden width="8" height="8" viewBox="0 0 8 8">
           <rect width="8" height="8" fill="white" />
         </svg>
-        <span className="text-micro text-white/85">
+        <span className="text-micro text-white/55">
           Checked <span data-count="v" className="text-white/50 tabular-nums">3</span>
         </span>
       </li>
@@ -21,7 +21,7 @@ export function FigureLegend({ className, style }: { className?: string; style?:
             strokeOpacity="0.7"
           />
         </svg>
-        <span className="text-micro text-white/85">
+        <span className="text-micro text-white/55">
           Rejected <span data-count="x" className="text-white/50 tabular-nums">1</span>
         </span>
       </li>
@@ -34,7 +34,7 @@ export function FigureLegend({ className, style }: { className?: string; style?:
           />
           <path d="M0.548313 0.548314H7.54831V7.54831H0.548313V0.548314Z" stroke="white" />
         </svg>
-        <span className="text-micro text-white/85">
+        <span className="text-micro text-white/55">
           Searching <span data-count="r" className="text-white/50 tabular-nums">1</span>
         </span>
       </li>

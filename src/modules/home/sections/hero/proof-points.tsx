@@ -44,7 +44,7 @@ const POINTS = [
 
 export function ProofPoints({ className, style }: { className?: string; style?: CSSProperties }) {
   return (
-    <ul className={cn("flex flex-wrap gap-x-6 gap-y-2.5 text-micro text-ink", className)} style={style}>
+    <ul className={cn("flex flex-wrap gap-x-6 gap-y-2.5 text-micro text-ink-muted", className)} style={style}>
       {POINTS.map((p) => (
         <li key={p.label} className="flex items-center gap-2">
           {p.icon}

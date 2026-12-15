@@ -71,7 +71,7 @@ const ghostCode =
 
 function Status({ children, tone }: { children: React.ReactNode; tone: "ink" | "white" }) {
   return (
-    <p className={cn("flex items-center gap-2 text-micro", tone === "white" ? "text-white/90" : "text-ink")}>
+    <p className={cn("flex items-center gap-2 text-micro", tone === "white" ? "text-white/55" : "text-ink-subtle")}>
       <span aria-hidden className={cn("size-2 shrink-0", tone === "white" ? "bg-white" : "bg-ink")} />
       {children}
     </p>
@@ -124,7 +124,7 @@ function Plate() {
         </div>
 
         <div className="flex min-w-0 flex-col gap-3.5 border border-white/20 bg-white/5 p-4 sm:p-[22px] md:flex-1">
-          <p className="text-micro text-white/80">Statement · plain-language form</p>
+          <p className="text-micro text-white/55">Statement · plain-language form</p>
           <pre className="text-code overflow-x-auto text-white/92">
             <code>
               {code.split("\n").map((line, i) => (
@@ -148,7 +148,7 @@ function Plate() {
             <span aria-hidden className="size-1.5 shrink-0 bg-white" />
             Checked by the Lean 4 kernel
           </p>
-          <p className="text-micro text-white/80">Lean 4 source: silmaril-lean</p>
+          <p className="text-micro text-white/55">Lean 4 source: silmaril-lean</p>
         </div>
       </article>
       {/* Route · vertical rule from the plate's foot down to the first bracket
@@ -169,7 +169,7 @@ export function Proof() {
         {/* ── Header ─────────────────────────────────────────── */}
         <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between lg:gap-[70px]">
           <div className="flex min-w-0 flex-col gap-[26px] lg:max-w-[760px] lg:flex-1">
-            <RunningHead className="text-ink" {...reveal("fade")}>Autoresearch / proof &amp; artifacts / 003</RunningHead>
+            <RunningHead className="text-ink-subtle" {...reveal("fade")}>Autoresearch / proof &amp; artifacts / 003</RunningHead>
             <Heading id="proof-title" size="l" className="text-ink" {...reveal("rise", 80)}>
               Inspect what is proved today.
             </Heading>
@@ -216,7 +216,7 @@ export function Proof() {
 
         {/* ── Route · shipped to active research ─────────────── */}
         <div className="relative mt-12 lg:mt-0 lg:pt-[101px]">
-          <p className="text-micro mb-6 w-fit text-ink lg:absolute lg:top-[72px] lg:left-0 lg:mb-0" {...reveal("type", 300)}>
+          <p className="text-micro mb-6 w-fit text-ink-subtle lg:absolute lg:top-[72px] lg:left-0 lg:mb-0" {...reveal("type", 300)}>
             Active research · not yet shipped
           </p>
 
