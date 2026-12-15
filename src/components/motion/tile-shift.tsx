@@ -54,7 +54,8 @@ export function TileShift() {
       route.forEach((el) => el.setAttribute("d", `M${ax} ${ay}L${mx} ${my}L${cx} ${cy}`));
       leader.forEach((el) => el.setAttribute("d", `M${x1} ${y0}L${ATLAS.leaderEnd[0]} ${ATLAS.leaderEnd[1]}`));
       // HTML labels: figure units → px
-      const k = box.getBoundingClientRect().width / 352;
+      // offsetWidth: the labels move in the page's own px (the rect is in screen px, 2× under the ultrawide zoom)
+      const k = box.offsetWidth / 352;
       host.style.setProperty("--u1x", `${(d1[0] * k).toFixed(2)}px`);
       host.style.setProperty("--u1y", `${(d1[1] * k).toFixed(2)}px`);
       host.style.setProperty("--u2x", `${(d2[0] * k).toFixed(2)}px`);
