@@ -8,8 +8,8 @@ import { cn } from "@/lib/cn";
  * [portrait] Team photo shown as a print: the photo is redrawn on a canvas in
  * eight tones (indigo → periwinkle → lavender) with a 4×4 ordered dither, one
  * dither cell per 2 CSS px.
- * [hover] Hovering the card dissolves the print into the photo: every dither cell
- * drops out at its own random moment (cell noise mixed with coarser block noise,
+ * [hover] Hovering the card dissolves the print into the photo: 2–4px particles of
+ * the print drop out each at its own random moment (cell noise mixed with coarser block noise,
  * so it goes in loose clumps of particles, not even static), each flashing lime
  * just before it goes. Leaving reprints the cells in the same random order.
  * Focusing the LinkedIn link does the same. (A circular front from the pointer
@@ -106,14 +106,18 @@ function drawPrint(canvas: HTMLCanvasElement, img: HTMLImageElement): ImageData 
   return frame;
 }
 
-/* [hover] Dissolve: how long a cell shows lime before it drops out (share of the run), the
-   block size of the coarse noise and its weight, and how long a full dissolve / reprint takes. */
-const FLASH = 0.05;
-const CLUMP = 6;
+/* [hover] Dissolve: particles are 2×2 dither cells (4px) and about half of them break into single
+   cells (2px), so they come in 2–4px (only single cells read as fine noise, 8px as too coarse);
+   how long a particle shows lime before it drops out (share of the run), the block size of the
+   coarse noise in particles and its weight, and how long a dissolve / reprint takes. */
+const PART = 2;
+const SPLIT = 0.5;
+const FLASH = 0.12; // longer at 150–200ms runs, so the lime still registers
+const CLUMP = 8;
 const CLUMP_MIX = 0.45;
 const LIME: [number, number, number] = [224, 227, 159];
-const DEVELOP_MS = 450;
-const REPRINT_MS = 350;
+const DEVELOP_MS = 200;
+const REPRINT_MS = 150;
 
 
 /** Develops on hover / focus-within of the nearest `group/person` (the team card). */
@@ -145,13 +149,24 @@ export function DitherPortrait({ src, alt, sizes, className }: Props) {
     let target = 0;
     let last = 0;
     let order: Float32Array | null = null;
+    // Each cell takes its particle's moment; each particle mixes its own noise with its clump's
     const makeOrder = (w: number, h: number) => {
-      const bw = Math.ceil(w / CLUMP);
-      const blocks = Float32Array.from({ length: bw * Math.ceil(h / CLUMP) }, Math.random);
+      const pw = Math.ceil(w / PART);
+      const ph = Math.ceil(h / PART);
+      const bw = Math.ceil(pw / CLUMP);
+      const blocks = Float32Array.from({ length: bw * Math.ceil(ph / CLUMP) }, Math.random);
+      const parts = new Float32Array(pw * ph);
+      for (let y = 0; y < ph; y++)
+        for (let x = 0; x < pw; x++)
+          parts[y * pw + x] = (1 - CLUMP_MIX) * Math.random() + CLUMP_MIX * blocks[((y / CLUMP) | 0) * bw + ((x / CLUMP) | 0)];
+      const split = Uint8Array.from({ length: pw * ph }, () => (Math.random() < SPLIT ? 1 : 0));
       const o = new Float32Array(w * h);
       for (let y = 0; y < h; y++)
-        for (let x = 0; x < w; x++)
-          o[y * w + x] = (1 - CLUMP_MIX) * Math.random() + CLUMP_MIX * blocks[((y / CLUMP) | 0) * bw + ((x / CLUMP) | 0)];
+        for (let x = 0; x < w; x++) {
+          const k = ((y / PART) | 0) * pw + ((x / PART) | 0);
+          // A split particle's cells each go on their own, near the particle's moment
+          o[y * w + x] = split[k] ? Math.min(1, Math.max(0, parts[k] + (Math.random() - 0.5) * 0.3)) : parts[k];
+        }
       return o;
     };
 
