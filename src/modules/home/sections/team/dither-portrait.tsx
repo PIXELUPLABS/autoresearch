@@ -10,7 +10,7 @@ import { cn } from "@/lib/cn";
  * dither cell per 2 CSS px.
  * [hover] Hovering the card dissolves the print into the photo: 2–4px particles of
  * the print drop out each at its own random moment (cell noise mixed with coarser block noise,
- * so it goes in loose clumps of particles, not even static), each flashing indigo
+ * so it goes in loose clumps of particles, not even static), each flashing white
  * just before it goes, while the print still standing fades out with them.
  * Leaving reprints the cells in the same random order, fading back up.
  * Focusing the LinkedIn link does the same. (A circular front from the pointer
@@ -117,8 +117,8 @@ const FLASH = 0.1;
 const RESIDUE = Math.round(0.22 * 255);
 const CLUMP = 8;
 const CLUMP_MIX = 0.45;
-/* Flash colour: brand indigo #3E4989, so the transition stays in the blues (lime was tried) */
-const FLASH_INK: [number, number, number] = [62, 73, 137];
+/* Flash colour: white (lime and brand indigo were tried; lime broke the blues, indigo sank into the print) */
+const FLASH_INK: [number, number, number] = [255, 255, 255];
 const DEVELOP_MS = 380;
 const REPRINT_MS = 300;
 
@@ -186,7 +186,7 @@ export function DitherPortrait({ src, alt, sizes, className }: Props) {
       const q = p * (1 + FLASH);
       const moving = p > 0 && p < 1;
       // [fade] The print still standing fades with the dissolve, so the photo comes up through it
-      // as particles drop: a cross-fade and a dissolve at once. Indigo flecks fade half as much.
+      // as particles drop: a cross-fade and a dissolve at once. White flecks fade half as much.
       // [residue] Particles don't vanish: they drop to a faint 22% screen of the print, and the
       // standing print fades down to the same, so the hovered photo keeps a subtle dither over it
       // (as the first version did).
