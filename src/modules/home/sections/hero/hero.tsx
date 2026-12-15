@@ -33,13 +33,12 @@ export function Hero() {
       {/* ── Headline + lead ───────────────────────────────────── */}
       <div className="content flex flex-col gap-10 pt-14 pb-14 md:pt-20 lg:flex-row lg:items-start lg:justify-between lg:gap-12 lg:pb-[5.4375rem] xl:pt-[6.25rem]">
         <div className="flex max-w-[38.75rem] flex-col gap-8 md:max-w-none">
-          {/* Two lines from 768px, broken as "Can AI prove software / works on every input?" and
-              sized to fit beside the lead: 88px at 1440 (each line is ~770px at 88; 800px
-              is free), scaling with the viewport below that. Phones wrap naturally at
-              Headline XL. */}
+          {/* Two lines from 768px, broken as "Can AI prove software / works on every input?".
+              [type] Plain Headline XL (40 / 56 from 768 / 72 from 1280), no vw: it was
+              min(72px,9.4vw) → min(88px,6.11vw), 88px at 1440, above the type scale. */}
           <h1
             id="hero-title"
-            className="ar-intro text-headline-xl max-w-[31.5625rem] text-ink md:max-w-none md:text-[min(72px,9.4vw)] lg:text-[min(88px,6.11vw)] lg:leading-[1.06]"
+            className="ar-intro text-headline-xl max-w-[31.5625rem] text-ink md:max-w-none"
             style={delay(100)}
           >
             Can AI prove software{" "}
