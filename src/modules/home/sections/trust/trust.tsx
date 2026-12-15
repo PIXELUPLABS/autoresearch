@@ -112,7 +112,8 @@ export function Trust() {
             offset={[40, 200]}
             className="absolute top-6 right-0 w-[200px] md:top-8 md:w-[280px] lg:hidden"
           />
-          <div className="lg:absolute lg:top-[400px] lg:right-(--content-inset) lg:w-[calc((100cqw-2*var(--content-inset))*0.47)]">
+          {/* [parallax] The terminal floats over the panel's step, so it rises a little faster than the page */}
+          <div data-drift={36} className="lg:absolute lg:top-[400px] lg:right-(--content-inset) lg:w-[calc((100cqw-2*var(--content-inset))*0.47)]">
             <Terminal className="relative w-full max-w-[27.5rem] md:min-h-[312px] lg:max-w-none" />
           </div>
         </div>

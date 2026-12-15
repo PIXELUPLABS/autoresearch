@@ -26,7 +26,7 @@ export function HomePage() {
       <SiteFooter />
       {/* Last in the page tree: its effect runs once the page has hydrated */}
       <MotionObserver />
-      {/* Drives every [data-drift] (barrier and team cards only: elsewhere content lines up across blocks) and [data-drift-x] (edge cloud plates) */}
+      {/* Drives every [data-drift] (barrier and team cards, and the floating lavender cards: elsewhere content lines up across blocks) and [data-drift-x] (edge cloud plates) */}
       <ScrollDrift />
       <TileShift />
     </>
