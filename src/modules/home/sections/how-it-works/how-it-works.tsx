@@ -48,6 +48,21 @@ const microInk = "text-micro text-ink whitespace-nowrap";
 /** Spine glyphs reveal at the height the scroll-drawn line has reached (see .ar-spine-scroll). */
 const SPINE_LINE = 30;
 
+/**
+ * [motion] Props for a spine callout that waits for the scroll-drawn line: it reveals when it
+ * reaches the line's height (SPINE_LINE), `ms` after. `steps` sets the typed wipe's character count.
+ */
+function atLine(kind: "type" | "fade" | "pop", ms: number, style?: CSSProperties, steps?: number) {
+  const r = reveal(kind, ms, SPINE_LINE);
+  return {
+    "data-reveal": r["data-reveal"],
+    "data-reveal-line": r["data-reveal-line"],
+    style: { ...style, ...r.style, ...(steps && { "--steps": steps }) } as CSSProperties,
+  };
+}
+
+type RevealProps = ReturnType<typeof atLine>;
+
 function Glyph({ name, ax, top, left }: { name: SpinePieceName; ax: number; top: number; left: number }) {
   return <SpineGlyph name={name} className="absolute" {...reveal("pop", 0, SPINE_LINE)} style={{ left: at(ax, left), top }} />;
 }
@@ -75,9 +90,9 @@ function SpineNode({
   );
 }
 
-function ElfBox({ className, style }: { className?: string; style?: CSSProperties }) {
+function ElfBox({ className, style, revealProps }: { className?: string; style?: CSSProperties; revealProps?: RevealProps }) {
   return (
-    <div className={cn("flex flex-col items-center gap-[7px]", className)} style={style}>
+    <div className={cn("flex flex-col items-center gap-[7px]", className)} {...revealProps} style={{ ...style, ...revealProps?.style }}>
       <p className="text-micro whitespace-nowrap text-ink">x86-64 ELF · header bytes</p>
       <ElfBytes className="flex h-[76px] w-[200px] flex-col gap-1 border border-ink bg-node-cream pt-2.5 pl-[9px]" />
     </div>
@@ -85,9 +100,9 @@ function ElfBox({ className, style }: { className?: string; style?: CSSPropertie
 }
 
 /** Entry → Loop → Exit control-flow sketch with its three labels (1:1 Figma size, 137 × 153). */
-function EntryLoopExit({ className, style }: { className?: string; style?: CSSProperties }) {
+function EntryLoopExit({ className, style, revealProps }: { className?: string; style?: CSSProperties; revealProps?: RevealProps }) {
   return (
-    <div className={cn("relative h-[153px] w-[140px]", className)} style={style}>
+    <div className={cn("relative h-[153px] w-[140px]", className)} {...revealProps} style={{ ...style, ...revealProps?.style }}>
       {/* glyph box starts at Figma (975.5, 401.5); labels relative to it */}
       <SpineGlyph name="entryLoopExit" className="absolute top-[15.5px] left-0" />
       <span className={cn(microInk, "absolute top-0 left-[0.5px]")}>Entry</span>
@@ -103,9 +118,9 @@ const legend = [
   { kind: "rejected", label: "Rejected" },
 ] as const;
 
-function Legend({ className, style }: { className?: string; style?: CSSProperties }) {
+function Legend({ className, style, revealProps }: { className?: string; style?: CSSProperties; revealProps?: RevealProps }) {
   return (
-    <ul className={cn("flex flex-col gap-[7px]", className)} style={style}>
+    <ul className={cn("flex flex-col gap-[7px]", className)} {...revealProps} style={{ ...style, ...revealProps?.style }}>
       {legend.map((item) => (
         <li key={item.kind} className="flex items-center gap-3">
           <LegendIcon kind={item.kind} />
@@ -169,31 +184,32 @@ export function HowItWorks() {
         {/* Proof spine (3114:4132) */}
         <div role="img" aria-label={diagramLabel} className="pointer-events-none absolute inset-0">
           <SpineLines className="ar-spine-scroll absolute inset-x-0 top-0 h-[1808px] w-full" />
-          <ElfBox className="absolute top-[216px] -translate-x-1/2" style={{ left: x(720) }} />
+          <ElfBox className="absolute top-[216px] -translate-x-1/2" style={{ left: x(720) }} revealProps={atLine("fade", 0)} />
           <SpineNode name="node01" n="01" className="absolute top-[399.5px]" style={{ left: at(720, 704.5) }} {...reveal("pop", 0, SPINE_LINE)} numberClassName="text-ink" />
-          <span className={cn(microInk, "absolute top-[399px] -translate-x-1/2")} style={{ left: x(856.5) }}>
+          {/* [motion] Callouts wait for the line: the label types as the Lift line arrives, then the model pops */}
+          <span className={cn(microInk, "absolute top-[399px] -translate-x-1/2")} {...atLine("type", 120, { left: x(856.5) }, 4)}>
             Lift
           </span>
-          <EntryLoopExit className="absolute top-[386px]" style={{ left: at(976, 975.5) }} />
+          <EntryLoopExit className="absolute top-[386px]" style={{ left: at(976, 975.5) }} revealProps={atLine("pop", 260)} />
           <span
             className={cn(microInk, "absolute top-[552px] xl:top-[410px] xl:[--o:154px]")}
-            style={{ left: `calc(${x(976)} + var(--o, 0px))` }}
+            {...atLine("type", 520, { left: `calc(${x(976)} + var(--o, 0px))` }, 21)}
           >
             Lifted model · SSA IR
           </span>
           <SpineNode name="node02" n="02" className="absolute top-[684px]" style={{ left: at(720, 704) }} {...reveal("pop", 0, SPINE_LINE)} numberClassName="text-ink" />
-          <Legend className="absolute top-[780px]" style={{ left: colStart(1) }} />
+          <Legend className="absolute top-[780px]" style={{ left: colStart(1) }} revealProps={atLine("fade", 0)} />
           {/* [grid] Sits on the paper step above the panel, on the step's edge (column 2) */}
-          <span className="absolute top-[922px] text-micro whitespace-nowrap text-ink" style={{ left: colStart(2) }}>
+          <span className="absolute top-[922px] text-micro whitespace-nowrap text-ink" {...atLine("type", 120, { left: colStart(2) }, 14)}>
             Trust boundary
           </span>
           <Glyph name="rejectLeft" ax={636.8} left={631.8} top={985.05} />
           <Glyph name="rejectRight" ax={803.2} left={798.2} top={985.05} />
           <SpineNode name="node03" n="03" className="absolute top-[1072px]" style={{ left: at(720, 692) }} {...reveal("pop", 0, SPINE_LINE)} numberClassName="text-ink" />
-          <span className="absolute top-[1080px] text-micro whitespace-nowrap text-white/95" style={{ right: "var(--content-inset)" }}>
+          <span className="absolute top-[1080px] text-micro whitespace-nowrap text-white/95" {...atLine("type", 260, { right: "var(--content-inset)" }, 23)}>
             Machine-checked theorem
           </span>
-          <span className="absolute top-[1110px] text-micro whitespace-nowrap text-white/80" style={{ right: "var(--content-inset)" }}>
+          <span className="absolute top-[1110px] text-micro whitespace-nowrap text-white/80" {...atLine("type", 480, { right: "var(--content-inset)" }, 25)}>
             Re-run locally in seconds
           </span>
           <SpineNode name="node04" n="04" className="absolute top-[1289px]" style={{ left: at(720, 704) }} {...reveal("pop", 0, SPINE_LINE)} numberClassName="text-white" />
