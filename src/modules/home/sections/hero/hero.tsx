@@ -111,8 +111,9 @@ export function Hero() {
           <p className="text-micro text-ink-subtle">Every input · Lean 4 kernel</p>
         </div>
 
-        {/* [grid] Right edge on the content edge (column 6), like the section leads */}
-        <WordmarkTag className="ar-intro-wipe absolute [--dur:0.8s]" style={{ right: "var(--content-inset)", top: y(364), ...delay(2600) }} />
+        {/* [tag] Bottom-left corner on the ink panel's bottom-right corner (column 4's right edge, band bottom).
+            Was: right edge on the content edge, top y(364). */}
+        <WordmarkTag className="ar-intro-wipe absolute [--dur:0.8s]" style={{ left: colEnd(4), bottom: 0, ...delay(2600) }} />
       </div>
 
       {/* ── Figure band · <1024px (derived, no design) ────────── */}
