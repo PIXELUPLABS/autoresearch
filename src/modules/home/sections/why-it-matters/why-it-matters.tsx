@@ -1,10 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Section } from "@/components/layout/section";
-import { Cloud } from "@/components/ui/cloud";
+import { CloudField } from "@/components/ui/cloud";
 import { RunningHead } from "@/components/ui/running-head";
 import { cn } from "@/lib/cn";
 import { reveal } from "@/lib/motion";
-import tileCloud from "./assets/tile-cloud.png";
 import { ChartsFigure } from "./charts-figure";
 import { DAG_AT, ProofDagFigure } from "./proof-dag-figure";
 import { SquareFigure } from "./square-figure";
@@ -224,11 +223,13 @@ const barriers: Barrier[] = [
     textGap: "gap-3.5",
     tile: (
       <>
-        <Cloud
-          src={tileCloud}
+        <CloudField
           width={TILE_W}
           height={TILE_H}
-          className="absolute inset-0 h-full w-full opacity-75"
+          rows={1}
+          fill
+          offset={[200, 150]}
+          className="absolute inset-0 opacity-75"
           style={{ clipPath: STEPPED_MASK }}
         />
         <ChartsFigure className="absolute inset-0 block h-full w-full" />

@@ -1,13 +1,12 @@
 import type { StaticImageData } from "next/image";
 import { Section } from "@/components/layout/section";
-import { Cloud } from "@/components/ui/cloud";
+import { CloudField } from "@/components/ui/cloud";
 import { Heading } from "@/components/ui/heading";
 import { RunningHead } from "@/components/ui/running-head";
 import { TextLink } from "@/components/ui/text-link";
 import { cn } from "@/lib/cn";
 import { reveal } from "@/lib/motion";
 import { siteConfig } from "@/config/site";
-import cloudEdge from "./assets/cloud-edge.png";
 import portraitJad from "./assets/photo-jad.jpg";
 import portraitKaran from "./assets/photo-karan.jpg";
 import portraitThomas from "./assets/photo-thomas.jpg";
@@ -137,14 +136,14 @@ export function Team() {
     <Section id="team" labelledBy="team-title">
       <div className="frame pt-(--section-pad) pb-14 lg:pb-[3.25rem]">
         {/* Cloud · edge (3114:4002): 256 × 192 at x 1184, y 248 */}
-        <Cloud
-          src={cloudEdge}
-          width={256}
-          height={192}
-          data-drift-x={20}
+        <CloudField
+          width={295}
+          height={221}
+          rows={[{ drift: 20 }, { drift: 10 }, { drift: 16 }]}
+          offset={[400, 300]}
           // [drift] Below 1440 the heading wraps to three lines and the lead ends lower (288px at
           // 1280), so the plate starts at 312 there; from 1440 it keeps Figma's 248.
-          className="plate-bleed absolute top-[312px] right-0 min-[1440px]:top-[248px] hidden h-auto w-[17.778%] [--bh:221.3px] [--bw:295.1px] lg:block"
+          className="plate-bleed absolute top-[312px] right-0 min-[1440px]:top-[248px] hidden w-[17.778%] [--bh:221.3px] [--bw:295.1px] lg:block"
         />
 
         {/* ── Header ─────────────────────────────────────────── */}

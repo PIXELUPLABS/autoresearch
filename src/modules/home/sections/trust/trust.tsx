@@ -1,17 +1,16 @@
 import { Section } from "@/components/layout/section";
-import { SteppedCloud } from "@/components/ui/cloud";
+import { CloudField } from "@/components/ui/cloud";
 import { Heading } from "@/components/ui/heading";
 import { RunningHead } from "@/components/ui/running-head";
 import { TextLink } from "@/components/ui/text-link";
 import { siteConfig } from "@/config/site";
 import { reveal } from "@/lib/motion";
-import cloudEdgeBottom from "./assets/cloud-edge-bottom.png";
-import cloudEdgeTop from "./assets/cloud-edge-top.png";
 
-// [drift] The stepped plate as its two pieces: the band and the block under it
-const cloudPieces = (drift: boolean) => [
-  { src: cloudEdgeTop, x: 0, y: 0, w: 336, h: 128, drift: drift ? 20 : undefined },
-  { src: cloudEdgeBottom, x: 128, y: 128, w: 208, h: 64, drift: drift ? 12 : undefined },
+// [cloud] Stepped plate in three rows: the last starts 128px in, beside the panel's step
+const cloudRows = (drift: boolean) => [
+  { drift: drift ? 20 : undefined },
+  { drift: drift ? 10 : undefined },
+  { from: 128, drift: drift ? 16 : undefined },
 ];
 import { Terminal } from "./terminal";
 
@@ -49,10 +48,11 @@ export function Trust() {
     <Section id="trust" labelledBy="trust-title">
       <div className="frame @container pb-14 md:pb-16 lg:pt-24 lg:pb-[3px]">
         {/* ── Cloud · edge (336 × 192 at x 1104, y 160) ───────── */}
-        <SteppedCloud
+        <CloudField
           width={336}
           height={192}
-          pieces={cloudPieces(true)}
+          rows={cloudRows(true)}
+          offset={[40, 200]}
           className="plate-bleed absolute right-0 hidden w-[23.333cqw] mix-blend-darken [--bh:221.3px] [--bw:387.3px] [--gutter:max(0px,calc((100vw-100cqw)/2))] lg:top-[160px] lg:block"
         />
 
@@ -105,10 +105,11 @@ export function Trust() {
 
         {/* ── Terminal (Figma 440 × 312 at x 880, y 400) · [grid] pillars on columns 1–3, terminal on 4–6 ── */}
         <div className="relative px-(--content-inset) pt-14 md:pt-16 lg:static lg:p-0">
-          <SteppedCloud
+          <CloudField
             width={336}
             height={192}
-            pieces={cloudPieces(false)}
+            rows={cloudRows(false)}
+            offset={[40, 200]}
             className="absolute top-6 right-0 w-[200px] md:top-8 md:w-[280px] lg:hidden"
           />
           <div className="lg:absolute lg:top-[400px] lg:right-(--content-inset) lg:w-[calc((100cqw-2*var(--content-inset))*0.47)]">

@@ -1,12 +1,11 @@
 import { Section } from "@/components/layout/section";
 import { ButtonLink } from "@/components/ui/button";
-import { Cloud } from "@/components/ui/cloud";
+import { CloudField } from "@/components/ui/cloud";
 import { TextLink } from "@/components/ui/text-link";
 import { WordmarkTag } from "@/components/ui/wordmark-tag";
 import { siteConfig } from "@/config/site";
 import { colEnd, colStart } from "@/lib/grid";
 import { delay } from "@/lib/motion";
-import cloudPanelCorner from "./assets/cloud-panel-corner.png";
 import { CandidatesFigure } from "./candidates-figure";
 import { FigureLoop } from "./figure-loop";
 import { ProofPoints } from "./proof-points";
@@ -72,12 +71,13 @@ export function Hero() {
 
       {/* ── Figure band · ≥1024px (from design) ───────────────── */}
       <div className="ar-hero-figure frame hidden aspect-[1440/444] lg:block" role="group" aria-label="Figure: candidate proofs searched from the compiled binary converge on a theorem. Select a candidate to search it again, or the theorem to re-run the search.">
-        <Cloud
-          src={cloudPanelCorner}
+        {/* [cloud] Two rows; the lower one starts 64px in, where the plate steps under the panel */}
+        <CloudField
           width={256}
           height={128}
-          priority
-          className="ar-intro-fade absolute h-auto"
+          rows={[{}, { from: 64 }]}
+          offset={[0, 0]}
+          className="ar-intro-fade absolute"
           style={{ left: x(776), top: y(-44), width: x(256), ...delay(900) }}
         />
         {/* Ink panel bleeds to the viewport's left edge above 1440px · [grid] ends on column 4's right edge.
@@ -120,11 +120,11 @@ export function Hero() {
       <div className="ar-hero-figure lg:hidden" role="group" aria-label="Figure: candidate proofs searched from the compiled binary converge on a theorem. Select a candidate to search it again, or the theorem to re-run the search.">
         {/* Cloud tucks half under the panel, hiding its baked-in paper corner */}
         <div className="relative">
-          <Cloud
-            src={cloudPanelCorner}
+          <CloudField
             width={256}
             height={128}
-            className="absolute right-0 bottom-0 h-auto w-[176px] translate-y-1/2 md:w-[256px]"
+            offset={[0, 0]}
+            className="absolute right-0 bottom-0 w-[176px] translate-y-1/2 md:w-[256px]"
           />
         </div>
         <div className="relative bg-ink px-(--content-inset) pt-14 pb-6 md:pt-20">
