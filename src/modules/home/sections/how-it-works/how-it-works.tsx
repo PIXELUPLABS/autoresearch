@@ -130,16 +130,24 @@ function SpineNode({
     <span className={cn("pointer-events-auto grid place-items-center", className)} {...draw} style={{ ...draw.style, ...style }} data-hover-host="node">
       <SpineGlyph name={name} className="col-start-1 row-start-1" />
       {/* [draw] the number fades in once the square is drawn (`.ar-staged`) */}
-      <span className={cn("ar-staged col-start-1 row-start-1 text-micro [--at:450ms]", numberClassName)}>{n}</span>
+      <span data-node-n className={cn("ar-staged col-start-1 row-start-1 text-micro [--at:450ms]", numberClassName)}>{n}</span>
     </span>
   );
 }
 
 function ElfBox({ className, style, revealProps }: { className?: string; style?: CSSProperties; revealProps?: RevealProps }) {
   return (
-    <div className={cn("flex flex-col items-center gap-[7px]", className)} {...revealProps} style={{ ...style, ...revealProps?.style }}>
-      <p className="text-micro whitespace-nowrap text-ink-subtle">x86-64 ELF · header bytes</p>
-      <ElfBytes className="flex h-[76px] w-[200px] flex-col gap-1 border border-ink bg-node-cream pt-2.5 pl-[9px]" />
+    // [hover] pointer-events-auto: on desktop it sits in the spine layer, which ignores the pointer,
+    // so the bytes never re-rolled there. Under the pointer the box also takes the indigo accent.
+    <div
+      className={cn("group/elf pointer-events-auto flex flex-col items-center gap-[7px]", className)}
+      {...revealProps}
+      style={{ ...style, ...revealProps?.style }}
+    >
+      <p className="text-micro whitespace-nowrap text-ink-subtle transition-colors duration-300 group-hover/elf:text-[#3E4989]">
+        x86-64 ELF · header bytes
+      </p>
+      <ElfBytes className="flex h-[76px] w-[200px] cursor-default flex-col gap-1 border border-ink bg-node-cream pt-2.5 pl-[9px] transition-colors duration-300 group-hover/elf:border-[#3E4989]" />
     </div>
   );
 }
