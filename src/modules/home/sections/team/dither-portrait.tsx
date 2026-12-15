@@ -7,8 +7,14 @@ import { cn } from "@/lib/cn";
 /*
  * [portrait] Team photo shown as a print: the photo is redrawn on a canvas in
  * eight tones (indigo → periwinkle → lavender) with a 4×4 ordered dither, one
- * dither cell per 2 CSS px. Hovering the card (or focusing its LinkedIn link)
- * fades the real photo in and the print down to a faint screen over it.
+ * dither cell per 2 CSS px.
+ * [hover] Hovering the card dissolves the print into the photo: every dither cell
+ * drops out at its own random moment (cell noise mixed with coarser block noise,
+ * so it goes in loose clumps of particles, not even static), each flashing lime
+ * just before it goes. Leaving reprints the cells in the same random order.
+ * Focusing the LinkedIn link does the same. (A circular front from the pointer
+ * was tried first and read as a wipe.)
+ * Reduced motion: the photo swaps in at once.
  */
 
 const CELL = 2; // CSS px per dither cell (3 and 2.5 were tried; 2 chosen)
@@ -53,13 +59,13 @@ function percentile(hist: Uint32Array, count: number) {
   return 255;
 }
 
-function drawPrint(canvas: HTMLCanvasElement, img: HTMLImageElement) {
+function drawPrint(canvas: HTMLCanvasElement, img: HTMLImageElement): ImageData | null {
   const w = Math.max(1, Math.round(canvas.clientWidth / CELL));
   const h = Math.max(1, Math.round(canvas.clientHeight / CELL));
   canvas.width = w;
   canvas.height = h;
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
-  if (!ctx) return false;
+  if (!ctx) return null;
 
   // object-fit: cover, centred (matches the <Image> underneath)
   const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
@@ -97,10 +103,20 @@ function drawPrint(canvas: HTMLCanvasElement, img: HTMLImageElement) {
     }
   }
   ctx.putImageData(frame, 0, 0);
-  return true;
+  return frame;
 }
 
-/** Reveals on hover / focus-within of the nearest `group/person` (the team card). */
+/* [hover] Dissolve: how long a cell shows lime before it drops out (share of the run), the
+   block size of the coarse noise and its weight, and how long a full dissolve / reprint takes. */
+const FLASH = 0.05;
+const CLUMP = 6;
+const CLUMP_MIX = 0.45;
+const LIME: [number, number, number] = [224, 227, 159];
+const DEVELOP_MS = 1300;
+const REPRINT_MS = 1000;
+
+
+/** Develops on hover / focus-within of the nearest `group/person` (the team card). */
 type Props = {
   src: StaticImageData;
   alt: string;
@@ -114,14 +130,94 @@ export function DitherPortrait({ src, alt, sizes, className }: Props) {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    const host = canvas.closest<HTMLElement>('[class*="group/person"]');
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     const img = new window.Image();
     img.decoding = "async";
     let raf = 0;
+    let anim = 0;
     let drawnWidth = 0;
+    let print: ImageData | null = null;
+    let out: ImageData | null = null;
+
+    // Dissolve state: p 0 (print) → 1 (photo); each cell's moment, in 0–1, drawn once per size
+    let p = 0;
+    let target = 0;
+    let last = 0;
+    let order: Float32Array | null = null;
+    const makeOrder = (w: number, h: number) => {
+      const bw = Math.ceil(w / CLUMP);
+      const blocks = Float32Array.from({ length: bw * Math.ceil(h / CLUMP) }, Math.random);
+      const o = new Float32Array(w * h);
+      for (let y = 0; y < h; y++)
+        for (let x = 0; x < w; x++)
+          o[y * w + x] = (1 - CLUMP_MIX) * Math.random() + CLUMP_MIX * blocks[((y / CLUMP) | 0) * bw + ((x / CLUMP) | 0)];
+      return o;
+    };
+
+    const render = () => {
+      const ctx = canvas.getContext("2d");
+      if (!ctx || !print) return;
+      const { width: w, height: h } = print;
+      if (p <= 0) return ctx.putImageData(print, 0, 0);
+      if (!out || out.width !== w || out.height !== h) out = new ImageData(w, h);
+      if (!order || order.length !== w * h) order = makeOrder(w, h);
+      const src = print.data;
+      const dst = out.data;
+      // Linear: the mixed noise already bunches most cells in the middle, a few first and last
+      const q = p * (1 + FLASH);
+      const moving = p > 0 && p < 1;
+      for (let c = 0; c < w * h; c++) {
+        const i = c * 4;
+        const at = order[c];
+        if (at < q - FLASH) {
+          dst[i + 3] = 0; // gone: the photo shows through
+        } else if (moving && at < q) {
+          dst[i] = LIME[0]; // about to go
+          dst[i + 1] = LIME[1];
+          dst[i + 2] = LIME[2];
+          dst[i + 3] = 255;
+        } else {
+          dst[i] = src[i];
+          dst[i + 1] = src[i + 1];
+          dst[i + 2] = src[i + 2];
+          dst[i + 3] = 255;
+        }
+      }
+      ctx.putImageData(out, 0, 0);
+    };
+
+    const tick = (now: number) => {
+      const dt = now - last;
+      last = now;
+      const step = dt / (target > p ? DEVELOP_MS : REPRINT_MS);
+      p = target > p ? Math.min(target, p + step) : Math.max(target, p - step);
+      render();
+      anim = p === target ? 0 : requestAnimationFrame(tick);
+    };
+    const go = (to: number) => {
+      if (!print) return;
+      target = to;
+      if (reduce.matches) {
+        p = to;
+        render();
+        return;
+      }
+      if (!anim) {
+        last = performance.now();
+        anim = requestAnimationFrame(tick);
+      }
+    };
+
     const draw = () => {
       if (!img.complete || !img.naturalWidth || canvas.clientWidth === drawnWidth) return;
       drawnWidth = canvas.clientWidth;
-      if (drawPrint(canvas, img)) canvas.dataset.ready = "";
+      print = drawPrint(canvas, img);
+      out = null;
+      if (print) {
+        if (canvas.parentElement) canvas.parentElement.dataset.ready = "";
+        render();
+      }
     };
     img.onload = draw;
     img.src = src.src; // same-origin static asset, so the canvas stays readable
@@ -130,26 +226,41 @@ export function DitherPortrait({ src, alt, sizes, className }: Props) {
       raf = requestAnimationFrame(draw);
     });
     resize.observe(canvas);
+
+    const onEnter = () => go(1);
+    const onLeave = () => {
+      if (host?.contains(document.activeElement)) return;
+      go(0);
+    };
+    const onFocusIn = () => go(1);
+    const onFocusOut = (e: FocusEvent) => {
+      if (!host?.contains(e.relatedTarget as Node) && !host?.matches(":hover")) go(0);
+    };
+    host?.addEventListener("pointerenter", onEnter);
+    host?.addEventListener("pointerleave", onLeave);
+    host?.addEventListener("focusin", onFocusIn);
+    host?.addEventListener("focusout", onFocusOut);
     return () => {
       resize.disconnect();
       cancelAnimationFrame(raf);
+      cancelAnimationFrame(anim);
       img.onload = null;
+      host?.removeEventListener("pointerenter", onEnter);
+      host?.removeEventListener("pointerleave", onLeave);
+      host?.removeEventListener("focusin", onFocusIn);
+      host?.removeEventListener("focusout", onFocusOut);
     };
   }, [src.src]);
 
   return (
     <div className={cn("relative aspect-[352/416] overflow-clip bg-ink", className)}>
-      <Image
-        src={src}
-        alt={alt}
-        sizes={sizes}
-        fill
-        className="object-cover opacity-0 saturate-[0.85] transition-opacity duration-600 ease-(--ease-out) group-focus-within/person:opacity-100 group-hover/person:opacity-100"
-      />
+      {/* The photo sits under the print; the canvas clears cell by cell to show it. It turns on only
+          once the print has faded in over it, so it never flashes before the print is drawn. */}
+      <Image src={src} alt={alt} sizes={sizes} fill className="object-cover opacity-0 saturate-[0.85] transition-opacity delay-600 duration-0 in-data-ready:opacity-100" />
       <canvas
         ref={canvasRef}
         aria-hidden
-        className="absolute inset-0 size-full opacity-0 transition-opacity duration-600 ease-(--ease-out) [image-rendering:pixelated] data-ready:opacity-100 group-focus-within/person:data-ready:opacity-[0.22] group-hover/person:data-ready:opacity-[0.22]"
+        className="absolute inset-0 size-full opacity-0 transition-opacity duration-600 ease-(--ease-out) [image-rendering:pixelated] in-data-ready:opacity-100"
       />
     </div>
   );
