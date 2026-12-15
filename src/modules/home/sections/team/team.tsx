@@ -1,4 +1,4 @@
-import Image, { type StaticImageData } from "next/image";
+import type { StaticImageData } from "next/image";
 import { Section } from "@/components/layout/section";
 import { Cloud } from "@/components/ui/cloud";
 import { Heading } from "@/components/ui/heading";
@@ -8,9 +8,10 @@ import { cn } from "@/lib/cn";
 import { reveal } from "@/lib/motion";
 import { siteConfig } from "@/config/site";
 import cloudEdge from "./assets/cloud-edge.png";
-import portraitJad from "./assets/portrait-jad.png";
-import portraitKaran from "./assets/portrait-karan.png";
-import portraitThomas from "./assets/portrait-thomas.png";
+import portraitJad from "./assets/photo-jad.jpg";
+import portraitKaran from "./assets/photo-karan.jpg";
+import portraitThomas from "./assets/photo-thomas.jpg";
+import { DitherPortrait } from "./dither-portrait";
 
 /*
  * Figma "A5 · Team" (v2 3245:683, was 3114:3998) · 1440 × 1264.
@@ -103,14 +104,12 @@ function PersonCard({ person, index }: { person: Person; index: number }) {
         className="flex flex-col gap-6 pb-12 lg:min-h-[calc(100cqw*740/352)]"
         {...reveal("rise", index * 120)}
       >
-        <div className="overflow-clip">
-          <Image
-            src={person.portrait}
-            alt={`Portrait placeholder for ${person.name}`}
-            sizes="(min-width: 1440px) 352px, (min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
-            className="block h-auto w-full transition-transform duration-[900ms] ease-(--ease-out) group-hover/person:scale-[1.03]"
-          />
-        </div>
+        {/* [portrait] Dithered print of the photo; hovering the card reveals the photo (was a placeholder image that scaled on hover) */}
+        <DitherPortrait
+          src={person.portrait}
+          alt={`Portrait of ${person.name}`}
+          sizes="(min-width: 1440px) 352px, (min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
+        />
         <div className="flex flex-col items-start">
           <h3 className="text-headline-s text-white/95">{person.name}</h3>
           <p className="mt-2 text-micro text-white/55">{person.role}</p>
