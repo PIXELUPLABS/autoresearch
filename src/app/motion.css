@@ -257,7 +257,9 @@ html[data-motion] [data-draw][data-inview] .ar-dag path {
   animation-delay: calc(var(--rd, 0ms) + var(--at, 0ms));
 }
 html[data-motion] [data-draw][data-inview] .ar-dag path[pathLength] {
-  animation-duration: 0.65s;
+  /* [motion] = DAG_EDGE_MS: a line ends as its child node appears (was 0.65s, so nodes beat the lines) */
+  animation-duration: 0.44s;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
 }
 html[data-motion] [data-draw] .ar-staged {
   transition: opacity 0.5s var(--ease-fade) calc(var(--rd, 0ms) + var(--at, 0ms));

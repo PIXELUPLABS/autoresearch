@@ -9,20 +9,32 @@ type Props = { className?: string; viewBox?: string; preserveAspectRatio?: strin
 export const DAG_AT = {
   root: 0,
   edges1: 260,
-  tier2: 700,
+  tier2: 700, // edges1 + DAG_EDGE_MS: the lines reach the tier-2 nodes
   edges2: 980,
-  tier3: 1420,
+  tier3: 1420, // edges2 + DAG_EDGE_MS
   legend: 1700,
 } as const;
+
+/** Edge draw time (ms): each child node pops as its incoming lines arrive. Mirrors `.ar-dag` in motion.css. */
+export const DAG_EDGE_MS = 440;
+
+const EDGES_1 = ["M176 66L100 124", "M176 66L252 124"];
+const EDGES_2 = ["M100 146L44 204", "M100 146L176 204", "M252 146L176 204", "M252 146L308 204"];
 
 const at = (ms: number) => ({ "--at": `${ms}ms` }) as CSSProperties;
 
 export function ProofDagFigure({ className, viewBox, preserveAspectRatio }: Props) {
   return (
     <svg viewBox={viewBox ?? "0 0 352 304"} fill="none" aria-hidden className={`ar-dag ${className ?? ""}`} preserveAspectRatio={preserveAspectRatio}>
+      {/* [motion] One path per edge with pathLength, so each line draws from parent to child
+          (without pathLength the CSS treated them as shapes and they popped in whole). */}
       <g stroke="#1A1B20" strokeOpacity="0.85">
-        <path d="M176 66L100 124M176 66L252 124" style={at(DAG_AT.edges1)} />
-        <path d="M100 146L44 204M100 146L176 204M252 146L176 204M252 146L308 204" style={at(DAG_AT.edges2)} />
+        {EDGES_1.map((d) => (
+          <path key={d} d={d} pathLength={1} style={at(DAG_AT.edges1)} />
+        ))}
+        {EDGES_2.map((d) => (
+          <path key={d} d={d} pathLength={1} style={at(DAG_AT.edges2)} />
+        ))}
       </g>
       <path d="M203.5 44.5H148.5V65.5H203.5V44.5Z" fill="#F5E9DF" stroke="#1A1B20" style={at(DAG_AT.root)} />
       <path d="M127.5 124.5H72.5V145.5H127.5V124.5Z" fill="#F5E9DF" stroke="#1A1B20" style={at(DAG_AT.tier2)} />
