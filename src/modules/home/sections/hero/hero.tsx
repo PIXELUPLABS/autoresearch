@@ -1,7 +1,6 @@
 import { Section } from "@/components/layout/section";
 import { ButtonLink } from "@/components/ui/button";
 import { CloudField } from "@/components/ui/cloud";
-import { TextLink } from "@/components/ui/text-link";
 import { WordmarkTag } from "@/components/ui/wordmark-tag";
 import { siteConfig } from "@/config/site";
 import { colEnd, colStart } from "@/lib/grid";
@@ -55,7 +54,7 @@ export function Hero() {
           <ProofPoints className="ar-intro" style={delay(300)} />
         </div>
 
-        {/* [align] Bottom-aligned like every section head (row items-end): the link's foot sits on the proof points' line. Was: hung from the top. */}
+        {/* [align] Bottom-aligned like every section head (row items-end): the button's foot sits on the proof points' line. Was: hung from the top. */}
         <div className="flex max-w-[24rem] flex-col gap-7 lg:w-[29.3333%] lg:max-w-none lg:shrink-0">
           <p className="ar-intro text-lead text-ink-muted" style={delay(220)}>
             We use AI agent swarms and an independent proof checker to prove that real compiled binaries meet
@@ -65,7 +64,8 @@ export function Hero() {
             <ButtonLink href={siteConfig.links.silmaril} className="max-sm:w-full max-sm:justify-between">
               Inspect the Lean 4 proofs on GitHub
             </ButtonLink>
-            <TextLink href="#how-it-works">Read how our verification stack works</TextLink>
+            {/* [cta] Secondary link hidden: one call to action in the hero. To bring it back:
+                <TextLink href="#how-it-works">Read how our verification stack works</TextLink> */}
           </div>
         </div>
       </div>
