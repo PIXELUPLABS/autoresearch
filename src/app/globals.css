@@ -40,7 +40,7 @@
 :root {
   --frame-max: 1660px;
   --frame-inset: 1rem; /* frame line distance from frame edge */
-  --content-inset: 1.5rem; /* content padding from frame edge */
+  --content-inset: 2rem; /* content padding from frame edge · [mobile] was 1.5rem: text sat 8px off the frame line, now 16px as on tablet */
   --section-pad: 3.5rem; /* vertical section padding (Figma: 72px top) */
 }
 @media (min-width: 768px) {

@@ -56,7 +56,7 @@ public/textures/       paper ground textures (CSS backgrounds)
   `text-lead` 18/1.4 · `text-body` 14/1.4 · `text-body-strong` 15/500/1.2 · `text-small` 14/1.4 (Geist),
   `text-label` 12 · `text-micro` 11 (Paper Mono, uppercase) · `text-code` 13.
 - Fonts: `font-display` (Season Mix), `font-wordmark` (Season Sans), `font-sans` (Geist), `font-mono` (Paper Mono).
-- Layout vars: `--frame-max` 1440, `--frame-inset` (frame hairlines: 96 / 64 / 32 / 16), `--content-inset` (content padding: 120 / 88 / 48 / 24), `--section-pad` (72 / 72 / 64 / 56).
+- Layout vars: `--frame-max` 1440, `--frame-inset` (frame hairlines: 96 / 64 / 32 / 16), `--content-inset` (content padding: 120 / 88 / 48 / 32; phones were 24 until the text sat too close to the frame line), `--section-pad` (72 / 72 / 64 / 56).
 - Utilities: `.frame` (1440 max, centred, relative), `.content` (frame + content padding).
 
 ## Breakpoints
