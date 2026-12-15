@@ -1,12 +1,11 @@
 import type { CSSProperties } from "react";
 import { Section } from "@/components/layout/section";
-import { Cloud } from "@/components/ui/cloud";
+import { CloudField } from "@/components/ui/cloud";
 import { Heading } from "@/components/ui/heading";
 import { RunningHead } from "@/components/ui/running-head";
 import { cn } from "@/lib/cn";
 import { colEnd, colStart, span } from "@/lib/grid";
 import { reveal } from "@/lib/motion";
-import cloudPanelEdge from "./assets/cloud-panel-edge.png";
 import { SpineLines } from "./proof-spine-data";
 import { LegendIcon, SpineGlyph, type SpinePieceName } from "./spine-glyph";
 import { StepBlock } from "./step-block";
@@ -276,7 +275,7 @@ export function HowItWorks() {
           <Glyph name="bracketRight" ax={776} left={767} top={1479} />
         </div>
 
-        <Cloud src={cloudPanelEdge} width={192} height={192} data-drift-x={20} className="plate-bleed absolute top-[1628px] right-0 h-auto w-[128px] [--bh:192px] [--bw:192px] min-[1440px]:top-[1564px] min-[1440px]:w-[192px]" />
+        <CloudField width={192} height={192} rows={[{ drift: 20 }, { drift: 10 }, { drift: 16 }]} offset={[300, 80]} className="plate-bleed absolute top-[1628px] right-0 w-[128px] [--bh:192px] [--bw:192px] min-[1440px]:top-[1564px] min-[1440px]:w-[192px]" />
         {/* [drift] 1280–1439 keeps the 1024 placement: at 1564 the plate sat on step 04's last row */}
 
         {/* Steps */}
@@ -285,7 +284,7 @@ export function HowItWorks() {
             kept for the three-card rows, Why it matters and Team) */}
         <StepBlock step={s2} tone="paper" idPrefix="d" className={cn("absolute top-[591px]", stepCol)} style={stepRight} reveal={reveal()} />
         <div className="absolute top-[977px] w-[380px]" style={{ left: colStart(1) }}>
-          <Heading as="p" size="l" className="text-white/95 !text-wrap" {...reveal()}>
+          <Heading as="p" size="l" className="text-white/95" {...reveal()}>
             Trusted tiny kernel.
           </Heading>
         </div>
@@ -332,11 +331,11 @@ export function HowItWorks() {
             </ol>
             <Limits className="mt-4" />
           </div>
-          <Cloud
-            src={cloudPanelEdge}
+          <CloudField
             width={192}
             height={192}
-            className="absolute right-0 -bottom-20 h-auto w-[128px] md:-bottom-36 md:w-[192px]"
+            offset={[300, 80]}
+            className="absolute right-0 -bottom-20 w-[128px] md:-bottom-36 md:w-[192px]"
           />
         </div>
         <div aria-hidden className="h-28 md:h-48" />

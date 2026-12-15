@@ -1,10 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { ShuffleText } from "@/components/ui/shuffle-text";
 import { reveal } from "@/lib/motion";
 import { PaperGround } from "@/components/ui/paper-ground";
-import cloudEdge from "./site-footer/cloud-edge.png";
+import { CloudField } from "@/components/ui/cloud";
 
 /*
  * Figma "A8 · Footer" (v2 3245:871) · 1440 × 340.
@@ -47,13 +46,16 @@ export function SiteFooter() {
         className="absolute inset-y-0 right-0 left-[calc(var(--frame-inset)+var(--gutter))] bg-ink md:right-[calc(var(--frame-inset)+var(--gutter))]"
       />
 
-      {/* Cloud strip · right viewport edge (stepped notch shows the paper) */}
-      <Image
-        src={cloudEdge}
-        alt=""
-        aria-hidden
-        sizes="96px"
-        className="pointer-events-none absolute inset-y-0 right-0 hidden h-full w-[calc(var(--frame-inset)+var(--gutter))] object-cover object-left select-none md:block"
+      {/* Cloud strip · right viewport edge, in rows (the last two stop short: the stepped notch shows
+          the paper). [cloud] Same texture scale as every other plate; it used to stretch with the
+          gutter (2.35× at 1920). */}
+      <CloudField
+        width={96}
+        height={340}
+        fill
+        rows={[{ drift: 12 }, { drift: 6 }, { drift: 10 }, { drift: 4 }, { to: 64, drift: 8 }, { to: 64, drift: 4 }]}
+        offset={[620, 0]}
+        className="absolute inset-y-0 right-0 hidden w-[calc(var(--frame-inset)+var(--gutter))] [--bleed:var(--gutter)] md:block"
       />
 
       {/* Right edge on the content edge, like every section (left: 24px inside the ink panel) */}

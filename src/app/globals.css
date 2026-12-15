@@ -238,6 +238,22 @@
     background: var(--color-paper);
     overflow-x: clip;
   }
+  /* [type] No one-word last lines: body copy wraps "pretty", headings and short labels balance
+     (Heading already balances). A `text-wrap` utility on an element still overrides these. */
+  p,
+  li,
+  dd,
+  dt,
+  figcaption,
+  blockquote {
+    text-wrap: pretty;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
   :focus-visible {
     outline: 2px solid var(--color-periwinkle);
     outline-offset: 2px;

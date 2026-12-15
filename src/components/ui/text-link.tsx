@@ -10,7 +10,7 @@ import { cn } from "@/lib/cn";
  */
 export function TextLink({ className, children, ...props }: ComponentProps<typeof Link>) {
   return (
-    <Link {...props} className={cn("text-label", className)}>
+    <Link {...props} className={cn("text-label text-balance", className)}>
       {wrapText(children)}
     </Link>
   );

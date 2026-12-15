@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Section } from "@/components/layout/section";
-import { Cloud } from "@/components/ui/cloud";
+import { CloudField } from "@/components/ui/cloud";
 import { Heading } from "@/components/ui/heading";
 import { Mark } from "@/components/ui/mark";
 import { RunningHead } from "@/components/ui/running-head";
@@ -11,8 +11,6 @@ import { TextLink } from "@/components/ui/text-link";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { reveal } from "@/lib/motion";
-import cloudEdgeTop from "./assets/cloud-edge-top.png";
-import cloudPlateFull from "./assets/cloud-plate-full.png";
 import codeHalftone from "./assets/code-halftone.png";
 
 /*
@@ -199,23 +197,23 @@ export function Proof() {
         {/* Ends on the content edge, like every section (Figma ran it 24px further, to the frame line).
             [grid] Plate on columns 1–4, shipped list on 5–6 (where the lead starts). */}
         <div className="relative mt-24 grid grid-cols-[minmax(0,1fr)] gap-10 lg:mt-[5.75rem] lg:grid-cols-[64.6667%_29.3333%] lg:gap-x-[6%]">
-          {/* [cloud] Sits behind the plate card, so it is a full plate (the step's cutout filled with
-              its own texture): a stepped plate left an odd notch beside the card */}
-          <Cloud
-            src={cloudPlateFull}
+          {/* [cloud] Sits behind the plate card, so it is a full plate (a stepped one left an odd notch beside the card) */}
+          <CloudField
             width={256}
             height={192}
-            data-drift-x={-20}
-            className="absolute mix-blend-darken -top-[55px] -left-4 h-auto w-[160px] md:-left-(--content-inset) md:w-[200px] lg:-left-16 lg:w-[256px]"
+            rows={[{ drift: -20 }, { drift: -10 }, { drift: -16 }]}
+            offset={[620, 40]}
+            className="absolute mix-blend-darken -top-[55px] -left-4 w-[160px] md:-left-(--content-inset) md:w-[200px] lg:-left-16 lg:w-[256px]"
           />
-          <Cloud
-            src={cloudEdgeTop}
+          <CloudField
             width={256}
             height={64}
-            data-drift-x={20}
+            fill
+            rows={[{ drift: 20 }]}
+            offset={[100, 400]}
             // [drift] Now a strip in the right margin, from the content edge to the frame edge, so it
             // never sits behind the shipped list's text (the 256px plate ran 170px into it).
-            className="plate-bleed absolute mix-blend-darken right-[calc(-1*var(--content-inset))] -top-[55px] hidden h-16 w-(--content-inset) object-cover object-left [--bh:64px] [--bw:var(--content-inset)] xl:block"
+            className="plate-bleed absolute mix-blend-darken right-[calc(-1*var(--content-inset))] -top-[55px] hidden h-16 w-(--content-inset) [--bh:64px] [--bw:var(--content-inset)] xl:block"
           />
 
           <Plate />

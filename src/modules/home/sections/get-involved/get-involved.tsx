@@ -1,11 +1,10 @@
 import { Section } from "@/components/layout/section";
-import { Cloud } from "@/components/ui/cloud";
+import { CloudField } from "@/components/ui/cloud";
 import { Heading } from "@/components/ui/heading";
 import { RunningHead } from "@/components/ui/running-head";
 import { TextLink } from "@/components/ui/text-link";
 import { reveal } from "@/lib/motion";
 import { siteConfig } from "@/config/site";
-import cloudCardFull from "./assets/cloud-card-full.png";
 import { PathwayCard } from "./pathway-card";
 import { PathwayProvider } from "./pathway-context";
 import { PathwayIndex } from "./pathway-index";
@@ -49,13 +48,13 @@ export function GetInvolved() {
 
         {/* ── Pathway card + cloud plate · [grid] columns 4–6 ── */}
         <div className="relative w-full lg:min-h-[477px] lg:w-[47%] lg:shrink-0">
-          {/* [cloud] Sits behind the pathway card, so it is a full plate (cutout filled with its own texture) */}
-          <Cloud
-            src={cloudCardFull}
+          {/* [cloud] Sits behind the pathway card, so it is a full plate */}
+          <CloudField
             width={312}
             height={256}
-            data-drift-x={20}
-            className="plate-bleed absolute -top-10 right-[calc(-1*var(--content-inset))] h-auto w-[200px] [--bh:256px] [--bw:312px] md:-top-16 md:w-[312px] lg:top-0"
+            rows={[{ drift: 20 }, { drift: 10 }, { drift: 16 }, { drift: 8 }]}
+            offset={[380, 360]}
+            className="plate-bleed absolute -top-10 right-[calc(-1*var(--content-inset))] w-[200px] [--bh:256px] [--bw:312px] md:-top-16 md:w-[312px] lg:top-0"
           />
           <div className="relative z-10">
             <PathwayCard {...reveal("rise", 120)} />
