@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Section } from "@/components/layout/section";
@@ -78,25 +79,36 @@ function Status({ children, tone }: { children: React.ReactNode; tone: "ink" | "
   );
 }
 
-/** 30 × 30 corner bracket marking a research card on the route (stroke centred on the box edge). */
+/** 30 × 30 corner bracket marking a research card on the route (stroke centred on the box edge).
+ * [draw] It draws in with its card, and re-traces when the card is hovered ([data-redraw]). */
 function Bracket({ className }: { className?: string }) {
   return (
-    <svg aria-hidden width="30" height="30" viewBox="0 0 30 30" fill="none" overflow="visible" className={className}>
+    <svg
+      aria-hidden
+      width="30"
+      height="30"
+      viewBox="0 0 30 30"
+      fill="none"
+      overflow="visible"
+      className={className}
+      data-draw
+      style={{ "--rd": "250ms", "--dur": "700ms" } as CSSProperties}
+    >
       <path d="M0 8V0H8M22 0H30V8M30 22V30H22M8 30H0V22" stroke="#1A1B20" />
     </svg>
   );
 }
 
-function DashedRule({ className }: { className?: string }) {
+function DashedRule({ className, vertical }: { className?: string; vertical?: boolean }) {
   return (
     <span
       aria-hidden
-      className={cn("ar-march pointer-events-none absolute h-px", className)}
+      className={cn("pointer-events-none absolute", vertical ? "ar-march-y w-px" : "ar-march h-px", className)}
       style={{
-        backgroundImage: "linear-gradient(to right, rgb(26 27 32 / 0.7) 3px, transparent 3px)",
-        backgroundSize: "7px 1px",
-        backgroundPosition: "5.5px 0",
-        backgroundRepeat: "repeat-x",
+        backgroundImage: `linear-gradient(to ${vertical ? "bottom" : "right"}, rgb(26 27 32 / 0.7) 3px, transparent 3px)`,
+        backgroundSize: vertical ? "1px 7px" : "7px 1px",
+        backgroundPosition: vertical ? "0 5.5px" : "5.5px 0",
+        backgroundRepeat: vertical ? "repeat-y" : "repeat-x",
       }}
     />
   );
@@ -167,14 +179,15 @@ export function Proof() {
     <Section id="proof" labelledBy="proof-title">
       <div className="content pt-(--section-pad) pb-14 md:pb-16 lg:pb-[6.9375rem]">
         {/* ── Header ─────────────────────────────────────────── */}
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between lg:gap-[4.375rem]">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-[4.375rem]">
           <div className="flex min-w-0 flex-col gap-[1.625rem] lg:max-w-[47.5rem] lg:flex-1">
             <RunningHead className="text-ink-subtle" {...reveal("fade")}>Autoresearch / proof &amp; artifacts / 003</RunningHead>
             <Heading id="proof-title" size="l" className="text-ink" {...reveal("rise", 80)}>
               Inspect what is proved today.
             </Heading>
           </div>
-          <p className="text-lead max-w-[24rem] text-ink-muted lg:mt-[3.25rem] lg:w-[29.3333%] lg:max-w-none lg:shrink-0" {...reveal("rise", 160)}>
+          {/* [align] The lead sits on the heading's last baseline (row items-end; lead mb = the gap between their descents: 4px at Headline L 56, 2.5px at 44). Was: hung from the top at a fixed offset, so it floated mid-heading. */}
+          <p className="text-lead max-w-[24rem] text-ink-muted lg:mb-[0.15625rem] xl:mb-1 lg:w-[29.3333%] lg:max-w-none lg:shrink-0" {...reveal("rise", 160)}>
             Everything below is either in an open-source repo you can run today, or clearly labeled as active research.
           </p>
         </div>
@@ -187,18 +200,21 @@ export function Proof() {
             src={cloudPlateCorner}
             width={256}
             height={192}
+            data-drift={-40}
             className="absolute mix-blend-darken -top-[55px] -left-4 h-auto w-[160px] md:-left-(--content-inset) md:w-[200px] lg:-left-16 lg:w-[256px]"
           />
           <Cloud
             src={cloudEdge}
             width={256}
             height={192}
+            data-drift={-70}
             className="absolute mix-blend-darken right-[calc(-1*var(--frame-inset))] -top-[55px] hidden h-auto w-[256px] lg:block"
           />
 
           <Plate />
 
-          <ul className="relative flex flex-col">
+          {/* [drift] The shipped list trails up beside the plate as the page scrolls */}
+          <ul className="relative flex flex-col" data-drift={100}>
             {shipped.map((item, i) => (
               <li key={item.title} className="flex flex-col items-start gap-3 border-t border-ink/16 pt-5 pb-7" {...reveal("rise", 120 + i * 120)}>
                 <Status tone="ink">{item.status}</Status>
@@ -216,22 +232,34 @@ export function Proof() {
 
         {/* ── Route · shipped to active research ─────────────── */}
         <div className="relative mt-12 lg:mt-0 lg:pt-[6.3125rem]">
-          <p className="text-micro mb-6 w-fit text-ink-subtle lg:absolute lg:top-[72px] lg:left-0 lg:mb-0" {...reveal("type", 300)}>
+          {/* [route] From 1024 the label sits beside the route line (it used to sit on it) */}
+          <p className="text-micro mb-6 w-fit text-ink-subtle lg:absolute lg:top-[72px] lg:left-[2.25rem] lg:mb-0" {...reveal("type", 300)}>
             Active research · not yet shipped
           </p>
 
-          {/* [grid] Three two-column cards, 6% gutters — the A2 / A5 card row */}
-          <ul className="grid gap-10 md:grid-cols-2 md:gap-x-[6%] lg:grid-cols-3">
+          {/* [grid] Three two-column cards, 6% gutters — the A2 / A5 card row.
+              [route] Below 1024 the cards stack on a rail: brackets in a 30px column, joined by
+              a dashed line down to the next one, with the text beside them (the brackets
+              used to float unconnected above each title). */}
+          <ul className="flex flex-col lg:grid lg:grid-cols-3 lg:gap-x-[6%]">
             {research.map((item, i) => (
-              <li key={item.title} className="relative flex flex-col" {...reveal("rise", 150 + i * 120)}>
+              <li
+                key={item.title}
+                data-redraw
+                className="relative grid grid-cols-[1.875rem_minmax(0,1fr)] gap-x-5 pb-10 last:pb-0 md:gap-x-8 lg:flex lg:flex-col lg:pb-0"
+                {...reveal("rise", 150 + i * 120)}
+              >
                 <Bracket className="shrink-0" />
+                {i < research.length - 1 && <DashedRule vertical className="top-[2.25rem] bottom-1.5 left-[14.5px] lg:hidden" />}
                 {i < research.length - 1 ? (
                   <DashedRule className="top-[14.5px] right-[-20.4545%] left-[30px] hidden lg:block" />
                 ) : (
                   <DashedRule className="top-[14.5px] right-[calc(0px-var(--content-inset))] left-[30px] hidden lg:block" />
                 )}
-                <h3 className="text-label mt-[1.8125rem] text-ink">{item.title}</h3>
-                <p className="text-small mt-2 text-ink-muted">{item.body}</p>
+                <div className="max-w-[36rem] pt-[0.4375rem] lg:max-w-none lg:pt-[1.8125rem]">
+                  <h3 className="text-label text-ink">{item.title}</h3>
+                  <p className="text-small mt-2 text-ink-muted">{item.body}</p>
+                </div>
               </li>
             ))}
           </ul>

@@ -120,7 +120,11 @@ function PersonCard({ person, index }: { person: Person; index: number }) {
             rel="noreferrer"
             className="relative mt-5 text-white before:absolute before:inset-x-0 before:-inset-y-[15px] before:content-['']"
           >
-            LinkedIn<span className="sr-only"> · {person.name} (opens in a new tab)</span>
+            LinkedIn
+            <span className="sr-only">
+              {" "}
+              · {person.name} (opens in a new tab)
+            </span>
           </TextLink>
         </div>
       </div>
@@ -137,35 +141,39 @@ export function Team() {
           src={cloudEdge}
           width={256}
           height={192}
-          className="absolute top-[248px] left-[82.222%] hidden h-auto w-[17.778%] lg:block"
+          data-drift={-60}
+          className="plate-bleed absolute top-[248px] right-0 hidden h-auto w-[17.778%] [--bh:221.3px] [--bw:295.1px] lg:block"
         />
 
         {/* ── Header ─────────────────────────────────────────── */}
         {/* Header keeps Figma's 220px from 1024 (the heading is two lines now, not three), so the cards and the cloud stay where Figma has them */}
-        <div className="content flex flex-col gap-6 lg:min-h-[220px] lg:flex-row lg:items-start lg:justify-between lg:gap-12">
-          <div className="flex flex-col gap-[1.625rem]">
-            <RunningHead className="text-ink-subtle" {...reveal("fade")}>
-              Autoresearch / team / 004
-            </RunningHead>
-            {/* [type] Plain Headline L with balanced wrapping. Was a forced break after
+        <div className="lg:min-h-[220px]">
+          <div className="content flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+            <div className="flex flex-col gap-[1.625rem]">
+              <RunningHead className="text-ink-subtle" {...reveal("fade")}>
+                Autoresearch / team / 004
+              </RunningHead>
+              {/* [type] Plain Headline L with balanced wrapping. Was a forced break after
                 "researchers" sized with min(56px,3.89vw): when the first line didn't quite
                 fit (e.g. 1440 minus a scrollbar), "researchers" was left on a line alone. */}
-            <Heading
-              id="team-title"
-              size="l"
-              className="max-w-[47.5rem] text-ink lg:max-w-none"
-              {...reveal("rise", 80)}
+              <Heading
+                id="team-title"
+                size="l"
+                className="max-w-[47.5rem] text-ink lg:max-w-none"
+                {...reveal("rise", 80)}
+              >
+                Built by formal methods researchers and systems engineers.
+              </Heading>
+            </div>
+            <p
+              className="text-lead max-w-[24rem] text-ink-muted lg:mb-[0.15625rem] xl:mb-1 lg:w-[29.3333%] lg:max-w-none lg:shrink-0"
+              {...reveal("rise", 160)}
             >
-              Built by formal methods researchers and systems engineers.
-            </Heading>
+              We combine formal verification research, category-theoretic
+              compiler foundations, and distributed systems engineering into one
+              lab.
+            </p>
           </div>
-          <p
-            className="text-lead max-w-[24rem] text-ink-muted lg:mt-[3.25rem] lg:w-[29.3333%] lg:max-w-none lg:shrink-0"
-            {...reveal("rise", 160)}
-          >
-            We combine formal verification research, category-theoretic compiler
-            foundations, and distributed systems engineering into one lab.
-          </p>
         </div>
 
         {/* ── People ─────────────────────────────────────────── */}

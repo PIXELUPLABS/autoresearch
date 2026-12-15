@@ -17,10 +17,11 @@ type SectionProps = {
 /**
  * Page section shell: paper ground, the two frame hairlines, and a stacking
  * context. Children position themselves inside `.content` / `.frame`.
+ * [bleed] Also a size container, so `--gutter` (globals.css) can measure the paper outside the frame.
  */
 export function Section({ id, labelledBy, className, frameLineClassName, noFrameLines, children }: SectionProps) {
   return (
-    <section id={id} aria-labelledby={labelledBy} className={cn("relative isolate overflow-clip", className)}>
+    <section id={id} aria-labelledby={labelledBy} className={cn("@container relative isolate overflow-clip", className)}>
       <PaperGround />
       {!noFrameLines && <FrameLines lineClassName={frameLineClassName} />}
       {children}

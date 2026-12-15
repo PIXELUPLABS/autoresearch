@@ -93,6 +93,7 @@ function SpineBranch({ x1, x2, y, stroke, opacity, ms = 0, dur }: { x1: number; 
       fill="none"
       className="absolute h-px overflow-visible"
       {...draw}
+      data-redraw=""
       style={{ ...draw.style, left: x(x1), width: `calc(${x(x2)} - ${x(x1)})`, top: y - 0.5 }}
     >
       <path d={`M0 0.5H${x2 - x1}`} stroke={stroke} strokeOpacity={opacity} pathLength={1} />
@@ -102,7 +103,7 @@ function SpineBranch({ x1, x2, y, stroke, opacity, ms = 0, dur }: { x1: number; 
 
 function Glyph({ name, ax, top, left }: { name: SpinePieceName; ax: number; top: number; left: number }) {
   const draw = drawAt();
-  return <SpineGlyph name={name} className="absolute" {...draw} style={{ ...draw.style, left: at(ax, left), top }} />;
+  return <SpineGlyph name={name} className="pointer-events-auto absolute" {...draw} data-redraw="" style={{ ...draw.style, left: at(ax, left), top }} />;
 }
 
 /** A node square on the spine with its number centred in it. */
@@ -122,7 +123,7 @@ function SpineNode({
   draw: DrawProps;
 }) {
   return (
-    <span className={cn("grid place-items-center", className)} {...draw} style={{ ...draw.style, ...style }}>
+    <span className={cn("pointer-events-auto grid place-items-center", className)} {...draw} style={{ ...draw.style, ...style }} data-redraw>
       <SpineGlyph name={name} className="col-start-1 row-start-1" />
       {/* [draw] the number fades in once the square is drawn (`.ar-staged`) */}
       <span className={cn("ar-staged col-start-1 row-start-1 text-micro [--at:450ms]", numberClassName)}>{n}</span>
@@ -142,7 +143,7 @@ function ElfBox({ className, style, revealProps }: { className?: string; style?:
 /** Entry → Loop → Exit control-flow sketch with its three labels (1:1 Figma size, 137 × 153). */
 function EntryLoopExit({ className, style, drawProps }: { className?: string; style?: CSSProperties; drawProps: DrawProps }) {
   return (
-    <div className={cn("relative h-[153px] w-[140px]", className)} {...drawProps} style={{ ...drawProps.style, ...style }}>
+    <div className={cn("pointer-events-auto relative h-[153px] w-[140px]", className)} {...drawProps} style={{ ...drawProps.style, ...style }} data-redraw>
       {/* glyph box starts at Figma (975.5, 401.5); labels relative to it.
           [draw] Each label fades in as its box is drawn (timings in spine-glyph DRAW_ORDER). */}
       <SpineGlyph name="entryLoopExit" className="absolute top-[15.5px] left-0" />
@@ -199,14 +200,15 @@ export function HowItWorks() {
   return (
     <Section id="how-it-works" labelledBy="how-it-works-title">
       {/* Header · in flow below 1024px, over the band from 1024px */}
-      <div className="content relative z-10 flex flex-col gap-6 pt-(--section-pad) pb-12 md:gap-8 lg:absolute lg:inset-x-0 lg:top-0 lg:flex-row lg:items-start lg:justify-between lg:gap-12 lg:pt-[72px] lg:pb-0">
+      <div className="content relative z-10 flex flex-col gap-6 pt-(--section-pad) pb-12 md:gap-8 lg:absolute lg:inset-x-0 lg:top-0 lg:flex-row lg:items-end lg:justify-between lg:gap-12 lg:pt-[72px] lg:pb-0">
         <div className="flex min-w-0 flex-col gap-6 md:gap-8 lg:gap-[26px]">
           <RunningHead className="text-ink-subtle" {...reveal("fade")}>Autoresearch / how it works / 002</RunningHead>
           <Heading id="how-it-works-title" size="l" className="text-ink lg:max-w-[640px]" {...reveal("rise", 80)}>
             Untrusted AI search.
           </Heading>
         </div>
-        <p className="text-lead max-w-[520px] text-ink-muted lg:mt-[52px] lg:w-[29.3333%] lg:max-w-none lg:shrink-0" {...reveal("rise", 160)}>
+        {/* [align] The lead sits on the heading's last baseline (row items-end; lead mb = the gap between their descents: 4px at Headline L 56, 2.5px at 44). Was: hung from the top at a fixed offset, so it floated mid-heading. */}
+        <p className="text-lead max-w-[520px] text-ink-muted lg:mb-[0.15625rem] xl:mb-1 lg:w-[29.3333%] lg:max-w-none lg:shrink-0" {...reveal("rise", 160)}>
           We separate finding a proof (hard, creative, parallelizable) from checking a proof (fast, deterministic,
           mathematically airtight).
         </p>
@@ -262,18 +264,23 @@ export function HowItWorks() {
           <Glyph name="bracketRight" ax={776} left={767} top={1479} />
         </div>
 
-        <Cloud src={cloudPanelEdge} width={192} height={192} className="absolute top-[1628px] right-0 h-auto w-[128px] xl:top-[1564px] xl:w-[192px]" />
+        <Cloud src={cloudPanelEdge} width={192} height={192} data-drift={-50} className="plate-bleed absolute top-[1628px] right-0 h-auto w-[128px] [--bh:192px] [--bw:192px] xl:top-[1564px] xl:w-[192px]" />
 
         {/* Steps */}
         <StepBlock step={s1} tone="paper" idPrefix="d" className={cn("absolute top-[331px]", stepCol)} style={stepLeft} reveal={reveal()} />
-        <StepBlock step={s2} tone="paper" idPrefix="d" className={cn("absolute top-[591px]", stepCol)} style={stepRight} reveal={reveal()} />
+        {/* [drift] The right-hand steps drift up a little faster than the spine */}
+        <div data-drift={80} className={cn("absolute top-[591px]", stepCol)} style={stepRight}>
+          <StepBlock step={s2} tone="paper" idPrefix="d" reveal={reveal()} />
+        </div>
         <div className="absolute top-[977px] w-[380px]" style={{ left: colStart(1) }}>
           <Heading as="p" size="l" className="text-white/95 !text-wrap" {...reveal()}>
             Trusted tiny kernel.
           </Heading>
         </div>
         <StepBlock step={s3} tone="ink" idPrefix="d" className={cn("absolute top-[1147px]", stepCol)} style={stepLeft} reveal={reveal()} />
-        <StepBlock step={s4} tone="ink" idPrefix="d" className={cn("absolute top-[1219px]", stepCol)} style={stepRight} reveal={reveal()} />
+        <div data-drift={80} className={cn("absolute top-[1219px]", stepCol)} style={stepRight}>
+          <StepBlock step={s4} tone="ink" idPrefix="d" reveal={reveal()} />
+        </div>
 
         <div className="absolute top-[1525px]" style={{ left: colStart(1), width: span(3) }} {...reveal("rise")}>
           <Limits />

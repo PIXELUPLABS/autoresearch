@@ -83,7 +83,7 @@ const PATHWAYS: Pathway[] = [
 
 /** Full-width ink CTA at the foot of the card (Figma "Button · …"). */
 const ctaClass =
-  "group/cta flex w-full items-center justify-center gap-3 bg-ink px-5 py-[0.8125rem] text-center font-mono text-[0.9375rem] leading-[1.125rem] font-medium tracking-[0.02em] text-white uppercase max-md:text-[0.8125rem]";
+  "group/cta flex w-full items-center justify-center gap-3 bg-ink px-5 py-[0.8125rem] text-center md:py-[1.0625rem] font-mono text-[0.9375rem] leading-[1.125rem] font-medium tracking-[0.02em] text-white uppercase max-md:text-[0.8125rem]";
 
 type PathwayCardProps = {
   className?: string;
@@ -154,7 +154,9 @@ export function PathwayCard({ className, ...rest }: PathwayCardProps) {
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(i)}
               className={cn(
-                "flex shrink-0 items-center border-r border-white/15 px-[1.125rem] py-2.5 font-mono text-[0.75rem] leading-[0.875rem] font-medium tracking-[0.02em] whitespace-nowrap uppercase transition-colors duration-250 ease-(--ease-fade) max-md:min-h-11",
+                // [mobile] Below 640 the three tabs share the width (the third one was cut off mid-word,
+                // and nothing said the strip scrolled); it still scrolls on very narrow screens.
+                "flex shrink-0 items-center border-r border-white/15 px-[1.125rem] py-2.5 font-mono text-[0.75rem] leading-[0.875rem] font-medium tracking-[0.02em] whitespace-nowrap uppercase transition-colors duration-250 ease-(--ease-fade) max-md:min-h-11 max-sm:flex-1 max-sm:justify-center max-sm:px-2 max-sm:text-[0.6875rem] max-sm:last:border-r-0",
                 "focus-visible:-outline-offset-2 focus-visible:outline-lime",
                 selected
                   ? "bg-white/10 text-white"
@@ -189,8 +191,10 @@ export function PathwayCard({ className, ...rest }: PathwayCardProps) {
               i === active ? "ar-panel" : "invisible",
             )}
           >
+            {/* [space] Header, item and body get 24 / 32px insets (were 20 all round) so the card
+                breathes; the body text gets its own gap above the field. */}
             {/* Header */}
-            <div className="flex items-start justify-between gap-4 border-b border-ink p-5 max-sm:flex-col max-sm:gap-2 font-mono text-[0.875rem] leading-[1.0625rem] font-medium text-ink uppercase">
+            <div className="flex items-start justify-between gap-4 border-b border-ink px-5 py-5 md:px-8 md:py-6 max-sm:flex-col max-sm:gap-2 font-mono text-[0.875rem] leading-[1.0625rem] font-medium text-ink uppercase">
               <h3 className="tracking-[0.02em]">{p.heading}</h3>
               <p className="flex flex-col gap-1 tracking-[0.04em] text-ink-subtle sm:items-end sm:text-right">
                 <span>{p.meta[0]}</span>
@@ -199,7 +203,8 @@ export function PathwayCard({ className, ...rest }: PathwayCardProps) {
             </div>
 
             {/* Item */}
-            <div className="flex items-start gap-4 border-b border-ink p-5 md:gap-5">
+            {/* [hover] the thumbnail re-traces under the pointer */}
+            <div className="flex items-start gap-4 border-b border-ink p-5 md:gap-7 md:p-8" data-redraw>
               <div
                 className="size-[88px] shrink-0 overflow-clip bg-node-cream md:size-[110px]"
                 data-draw
@@ -207,7 +212,7 @@ export function PathwayCard({ className, ...rest }: PathwayCardProps) {
               >
                 {p.figure}
               </div>
-              <div className="flex min-w-0 flex-1 flex-col gap-3.5 pt-1 md:pt-2.5">
+              <div className="flex min-w-0 flex-1 flex-col gap-4 pt-1 md:pt-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                   <p className="font-mono text-[1rem] leading-[1.1875rem] font-medium tracking-[0.02em] text-ink uppercase">
                     {p.title}
@@ -243,8 +248,8 @@ export function PathwayCard({ className, ...rest }: PathwayCardProps) {
               <ResearchersForm body={p.body} />
             ) : (
               <>
-                <div className="flex-1 p-5">
-                  <p className="text-small text-ink-muted">{p.body}</p>
+                <div className="flex-1 p-5 md:px-8 md:pt-7 md:pb-10">
+                  <p className="text-small max-w-[30rem] text-ink-muted">{p.body}</p>
                 </div>
                 {p.key === "collaborators" ? (
                   <a
@@ -287,8 +292,8 @@ function ResearchersForm({ body }: { body: string }) {
       }}
       className="flex flex-1 flex-col"
     >
-      <div className="flex flex-1 flex-col gap-4 p-5">
-        <p className="text-small text-ink-muted">{body}</p>
+      <div className="flex flex-1 flex-col gap-4 p-5 md:px-8 md:pt-7 md:pb-8">
+        <p className="text-small mb-2 max-w-[30rem] text-ink-muted">{body}</p>
         <label htmlFor={inputId} className="sr-only">
           Email address
         </label>
