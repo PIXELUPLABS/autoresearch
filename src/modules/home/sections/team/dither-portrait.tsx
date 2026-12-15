@@ -11,7 +11,8 @@ import { cn } from "@/lib/cn";
  * [hover] Hovering the card dissolves the print into the photo: 2–4px particles of
  * the print drop out each at its own random moment (cell noise mixed with coarser block noise,
  * so it goes in loose clumps of particles, not even static), each flashing lime
- * just before it goes. Leaving reprints the cells in the same random order.
+ * just before it goes, while the print still standing fades out with them.
+ * Leaving reprints the cells in the same random order, fading back up.
  * Focusing the LinkedIn link does the same. (A circular front from the pointer
  * was tried first and read as a wipe.)
  * Reduced motion: the photo swaps in at once.
@@ -112,12 +113,12 @@ function drawPrint(canvas: HTMLCanvasElement, img: HTMLImageElement): ImageData 
    coarse noise in particles and its weight, and how long a dissolve / reprint takes. */
 const PART = 2;
 const SPLIT = 0.5;
-const FLASH = 0.12; // longer at 150–200ms runs, so the lime still registers
+const FLASH = 0.1;
 const CLUMP = 8;
 const CLUMP_MIX = 0.45;
 const LIME: [number, number, number] = [224, 227, 159];
-const DEVELOP_MS = 200;
-const REPRINT_MS = 150;
+const DEVELOP_MS = 380;
+const REPRINT_MS = 300;
 
 
 /** Develops on hover / focus-within of the nearest `group/person` (the team card). */
@@ -182,6 +183,11 @@ export function DitherPortrait({ src, alt, sizes, className }: Props) {
       // Linear: the mixed noise already bunches most cells in the middle, a few first and last
       const q = p * (1 + FLASH);
       const moving = p > 0 && p < 1;
+      // [fade] The print still standing fades with the dissolve (to 15% just before the last
+      // particles go), so the photo comes up through it as particles drop: a cross-fade and a
+      // dissolve at once, softer than particles alone. Lime flecks fade half as much.
+      const fade = Math.round(255 * (1 - 0.85 * p));
+      const limeFade = Math.round(255 * (1 - 0.45 * p));
       for (let c = 0; c < w * h; c++) {
         const i = c * 4;
         const at = order[c];
@@ -191,12 +197,12 @@ export function DitherPortrait({ src, alt, sizes, className }: Props) {
           dst[i] = LIME[0]; // about to go
           dst[i + 1] = LIME[1];
           dst[i + 2] = LIME[2];
-          dst[i + 3] = 255;
+          dst[i + 3] = limeFade;
         } else {
           dst[i] = src[i];
           dst[i + 1] = src[i + 1];
           dst[i + 2] = src[i + 2];
-          dst[i + 3] = 255;
+          dst[i + 3] = fade;
         }
       }
       ctx.putImageData(out, 0, 0);
