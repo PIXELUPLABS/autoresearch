@@ -203,15 +203,17 @@ export function Proof() {
             src={cloudPlateCorner}
             width={256}
             height={192}
-            data-drift={-40}
+            data-drift-x={-60}
             className="absolute mix-blend-darken -top-[55px] -left-4 h-auto w-[160px] md:-left-(--content-inset) md:w-[200px] lg:-left-16 lg:w-[256px]"
           />
           <Cloud
             src={cloudEdge}
             width={256}
             height={192}
-            data-drift={-70}
-            className="absolute mix-blend-darken right-[calc(-1*var(--frame-inset))] -top-[55px] hidden h-auto w-[256px] lg:block"
+            data-drift-x={70}
+            // [drift] Now a strip in the right margin, from the content edge to the frame edge, so it
+            // never sits behind the shipped list's text (the 256px plate ran 170px into it).
+            className="plate-bleed absolute mix-blend-darken right-[calc(-1*var(--content-inset))] -top-[55px] hidden h-[192px] w-(--content-inset) object-cover object-left [--bh:192px] [--bw:var(--content-inset)] xl:block"
           />
 
           <Plate />

@@ -46,7 +46,7 @@ export function Trust() {
           src={cloudEdge}
           width={336}
           height={192}
-          data-drift={-50}
+          data-drift-x={70}
           className="plate-bleed absolute right-0 hidden h-auto w-[23.333cqw] mix-blend-darken [--bh:221.3px] [--bw:387.3px] [--gutter:max(0px,calc((100vw-100cqw)/2))] lg:top-[160px] lg:block"
         />
 
