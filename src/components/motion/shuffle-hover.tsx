@@ -12,12 +12,12 @@ import { useEffect } from "react";
 const GLYPHS = "abcdefghijklmnopqrstuvwxyz!@#$%^&*-_+=;:,";
 /** Flicker colour: periwinkle. */
 const COLOR = "#7d89bf";
-/** Delay between one letter's start and the next. */
-const STAGGER = 40;
-/** Each flicker: fades in over FADE ms, then holds; FLICKERS of them per letter. */
-const FADE = 30;
-const CYCLE = 60;
-const FLICKERS = 4;
+/** Delay between one letter's start and the next. [motion] sped up: was 40. */
+const STAGGER = 18;
+/** Each flicker: fades in over FADE ms, then holds; FLICKERS of them per letter. [motion] sped up: was 30 / 60 / 4. */
+const FADE = 15;
+const CYCLE = 35;
+const FLICKERS = 3;
 
 const running = new WeakMap<HTMLElement, number>();
 const pick = <T,>(list: ArrayLike<T>) => list[(Math.random() * list.length) | 0];
