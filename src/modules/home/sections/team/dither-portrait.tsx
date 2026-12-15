@@ -7,15 +7,8 @@ import { cn } from "@/lib/cn";
 /*
  * [portrait] Team photo shown as a print: the photo is redrawn on a canvas in
  * eight tones (indigo → periwinkle → lavender) with a 4×4 ordered dither, one
- * dither cell per 2 CSS px.
- * [hover] Hovering the card dissolves the print into the photo: 2–4px particles of
- * the print drop out each at its own random moment (cell noise mixed with coarser block noise,
- * so it goes in loose clumps of particles, not even static), each flashing white
- * just before it goes, while the print still standing fades out with them.
- * Leaving reprints the cells in the same random order, fading back up.
- * Focusing the LinkedIn link does the same. (A circular front from the pointer
- * was tried first and read as a wipe.)
- * Reduced motion: the photo swaps in at once.
+ * dither cell per 2 CSS px. Hovering the card (or focusing its LinkedIn link)
+ * fades the real photo in and the print down to a faint screen over it.
  */
 
 const CELL = 2; // CSS px per dither cell (3 and 2.5 were tried; 2 chosen)
@@ -60,13 +53,13 @@ function percentile(hist: Uint32Array, count: number) {
   return 255;
 }
 
-function drawPrint(canvas: HTMLCanvasElement, img: HTMLImageElement): ImageData | null {
+function drawPrint(canvas: HTMLCanvasElement, img: HTMLImageElement) {
   const w = Math.max(1, Math.round(canvas.clientWidth / CELL));
   const h = Math.max(1, Math.round(canvas.clientHeight / CELL));
   canvas.width = w;
   canvas.height = h;
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
-  if (!ctx) return null;
+  if (!ctx) return false;
 
   // object-fit: cover, centred (matches the <Image> underneath)
   const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
@@ -104,26 +97,10 @@ function drawPrint(canvas: HTMLCanvasElement, img: HTMLImageElement): ImageData 
     }
   }
   ctx.putImageData(frame, 0, 0);
-  return frame;
+  return true;
 }
 
-/* [hover] Dissolve: particles are 2×2 dither cells (4px) and about half of them break into single
-   cells (2px), so they come in 2–4px (only single cells read as fine noise, 8px as too coarse);
-   how long a particle shows the flash colour before it drops out (share of the run), the block size of the
-   coarse noise in particles and its weight, and how long a dissolve / reprint takes. */
-const PART = 2;
-const SPLIT = 0.5;
-const FLASH = 0.1;
-const RESIDUE = Math.round(0.22 * 255);
-const CLUMP = 8;
-const CLUMP_MIX = 0.45;
-/* Flash colour: white (lime and brand indigo were tried; lime broke the blues, indigo sank into the print) */
-const FLASH_INK: [number, number, number] = [255, 255, 255];
-const DEVELOP_MS = 250;
-const REPRINT_MS = 200;
-
-
-/** Develops on hover / focus-within of the nearest `group/person` (the team card). */
+/** Reveals on hover / focus-within of the nearest `group/person` (the team card). */
 type Props = {
   src: StaticImageData;
   alt: string;
@@ -137,115 +114,14 @@ export function DitherPortrait({ src, alt, sizes, className }: Props) {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const host = canvas.closest<HTMLElement>('[class*="group/person"]');
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     const img = new window.Image();
     img.decoding = "async";
     let raf = 0;
-    let anim = 0;
     let drawnWidth = 0;
-    let print: ImageData | null = null;
-    let out: ImageData | null = null;
-
-    // Dissolve state: p 0 (print) → 1 (photo); each cell's moment, in 0–1, drawn once per size
-    let p = 0;
-    let target = 0;
-    let last = 0;
-    let order: Float32Array | null = null;
-    // Each cell takes its particle's moment; each particle mixes its own noise with its clump's
-    const makeOrder = (w: number, h: number) => {
-      const pw = Math.ceil(w / PART);
-      const ph = Math.ceil(h / PART);
-      const bw = Math.ceil(pw / CLUMP);
-      const blocks = Float32Array.from({ length: bw * Math.ceil(ph / CLUMP) }, Math.random);
-      const parts = new Float32Array(pw * ph);
-      for (let y = 0; y < ph; y++)
-        for (let x = 0; x < pw; x++)
-          parts[y * pw + x] = (1 - CLUMP_MIX) * Math.random() + CLUMP_MIX * blocks[((y / CLUMP) | 0) * bw + ((x / CLUMP) | 0)];
-      const split = Uint8Array.from({ length: pw * ph }, () => (Math.random() < SPLIT ? 1 : 0));
-      const o = new Float32Array(w * h);
-      for (let y = 0; y < h; y++)
-        for (let x = 0; x < w; x++) {
-          const k = ((y / PART) | 0) * pw + ((x / PART) | 0);
-          // A split particle's cells each go on their own, near the particle's moment
-          o[y * w + x] = split[k] ? Math.min(1, Math.max(0, parts[k] + (Math.random() - 0.5) * 0.3)) : parts[k];
-        }
-      return o;
-    };
-
-    const render = () => {
-      const ctx = canvas.getContext("2d");
-      if (!ctx || !print) return;
-      const { width: w, height: h } = print;
-      if (p <= 0) return ctx.putImageData(print, 0, 0);
-      if (!out || out.width !== w || out.height !== h) out = new ImageData(w, h);
-      if (!order || order.length !== w * h) order = makeOrder(w, h);
-      const src = print.data;
-      const dst = out.data;
-      // Linear: the mixed noise already bunches most cells in the middle, a few first and last
-      const q = p * (1 + FLASH);
-      const moving = p > 0 && p < 1;
-      // [fade] The print still standing fades with the dissolve, so the photo comes up through it
-      // as particles drop: a cross-fade and a dissolve at once. White flecks fade half as much.
-      // [residue] Particles don't vanish: they drop to a faint 22% screen of the print, and the
-      // standing print fades down to the same, so the hovered photo keeps a subtle dither over it
-      // (as the first version did).
-      const fade = Math.max(RESIDUE, Math.round(255 * (1 - 0.85 * p)));
-      const flashFade = Math.round(255 * (1 - 0.45 * p));
-      for (let c = 0; c < w * h; c++) {
-        const i = c * 4;
-        const at = order[c];
-        if (at < q - FLASH) {
-          dst[i] = src[i]; // gone: only a faint screen of the print stays over the photo
-          dst[i + 1] = src[i + 1];
-          dst[i + 2] = src[i + 2];
-          dst[i + 3] = RESIDUE;
-        } else if (moving && at < q) {
-          dst[i] = FLASH_INK[0]; // about to go
-          dst[i + 1] = FLASH_INK[1];
-          dst[i + 2] = FLASH_INK[2];
-          dst[i + 3] = flashFade;
-        } else {
-          dst[i] = src[i];
-          dst[i + 1] = src[i + 1];
-          dst[i + 2] = src[i + 2];
-          dst[i + 3] = fade;
-        }
-      }
-      ctx.putImageData(out, 0, 0);
-    };
-
-    const tick = (now: number) => {
-      const dt = now - last;
-      last = now;
-      const step = dt / (target > p ? DEVELOP_MS : REPRINT_MS);
-      p = target > p ? Math.min(target, p + step) : Math.max(target, p - step);
-      render();
-      anim = p === target ? 0 : requestAnimationFrame(tick);
-    };
-    const go = (to: number) => {
-      if (!print) return;
-      target = to;
-      if (reduce.matches) {
-        p = to;
-        render();
-        return;
-      }
-      if (!anim) {
-        last = performance.now();
-        anim = requestAnimationFrame(tick);
-      }
-    };
-
     const draw = () => {
       if (!img.complete || !img.naturalWidth || canvas.clientWidth === drawnWidth) return;
       drawnWidth = canvas.clientWidth;
-      print = drawPrint(canvas, img);
-      out = null;
-      if (print) {
-        if (canvas.parentElement) canvas.parentElement.dataset.ready = "";
-        render();
-      }
+      if (drawPrint(canvas, img)) canvas.dataset.ready = "";
     };
     img.onload = draw;
     img.src = src.src; // same-origin static asset, so the canvas stays readable
@@ -254,41 +130,26 @@ export function DitherPortrait({ src, alt, sizes, className }: Props) {
       raf = requestAnimationFrame(draw);
     });
     resize.observe(canvas);
-
-    const onEnter = () => go(1);
-    const onLeave = () => {
-      if (host?.contains(document.activeElement)) return;
-      go(0);
-    };
-    const onFocusIn = () => go(1);
-    const onFocusOut = (e: FocusEvent) => {
-      if (!host?.contains(e.relatedTarget as Node) && !host?.matches(":hover")) go(0);
-    };
-    host?.addEventListener("pointerenter", onEnter);
-    host?.addEventListener("pointerleave", onLeave);
-    host?.addEventListener("focusin", onFocusIn);
-    host?.addEventListener("focusout", onFocusOut);
     return () => {
       resize.disconnect();
       cancelAnimationFrame(raf);
-      cancelAnimationFrame(anim);
       img.onload = null;
-      host?.removeEventListener("pointerenter", onEnter);
-      host?.removeEventListener("pointerleave", onLeave);
-      host?.removeEventListener("focusin", onFocusIn);
-      host?.removeEventListener("focusout", onFocusOut);
     };
   }, [src.src]);
 
   return (
     <div className={cn("relative aspect-[352/416] overflow-clip bg-ink", className)}>
-      {/* The photo sits under the print; the canvas clears cell by cell to show it. It turns on only
-          once the print has faded in over it, so it never flashes before the print is drawn. */}
-      <Image src={src} alt={alt} sizes={sizes} fill className="object-cover opacity-0 saturate-[0.85] transition-opacity delay-600 duration-0 in-data-ready:opacity-100" />
+      <Image
+        src={src}
+        alt={alt}
+        sizes={sizes}
+        fill
+        className="object-cover opacity-0 saturate-[0.85] transition-opacity duration-600 ease-(--ease-out) group-focus-within/person:opacity-100 group-hover/person:opacity-100"
+      />
       <canvas
         ref={canvasRef}
         aria-hidden
-        className="absolute inset-0 size-full opacity-0 transition-opacity duration-600 ease-(--ease-out) [image-rendering:pixelated] in-data-ready:opacity-100"
+        className="absolute inset-0 size-full opacity-0 transition-opacity duration-600 ease-(--ease-out) [image-rendering:pixelated] data-ready:opacity-100 group-focus-within/person:data-ready:opacity-[0.22] group-hover/person:data-ready:opacity-[0.22]"
       />
     </div>
   );
