@@ -145,18 +145,16 @@ export function Team() {
             <RunningHead className="text-ink-subtle" {...reveal("fade")}>
               Autoresearch / team / 004
             </RunningHead>
-            {/* Two lines from 1024px ("Built by formal methods researchers / and systems
-                engineers."): the first line is 796px at 56 and 800px is free beside the
-                lead, so the size scales with the viewport below 1440. */}
+            {/* [type] Plain Headline L with balanced wrapping. Was a forced break after
+                "researchers" sized with min(56px,3.89vw): when the first line didn't quite
+                fit (e.g. 1440 minus a scrollbar), "researchers" was left on a line alone. */}
             <Heading
               id="team-title"
               size="l"
-              className="max-w-[47.5rem] text-ink lg:max-w-none lg:text-wrap lg:text-[min(56px,3.89vw)] lg:leading-[1.0715]"
+              className="max-w-[47.5rem] text-ink lg:max-w-none"
               {...reveal("rise", 80)}
             >
-              Built by formal methods researchers{" "}
-              <br className="hidden lg:inline" />
-              and systems engineers.
+              Built by formal methods researchers and systems engineers.
             </Heading>
           </div>
           <p
