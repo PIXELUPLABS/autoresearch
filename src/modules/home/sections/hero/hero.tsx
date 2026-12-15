@@ -44,7 +44,7 @@ export function Hero() {
             Can AI prove software{" "}
             <br className="hidden md:inline" />
             works on{" "}
-            <span className="relative inline-block italic">
+            <span className="relative inline-block">
               <span
                 aria-hidden
                 className="ar-intro-wipe absolute -top-px -right-2.5 -bottom-2 -left-1 -z-10 bg-lime [--dur:0.9s]"
