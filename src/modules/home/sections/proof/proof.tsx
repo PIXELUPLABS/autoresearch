@@ -27,6 +27,7 @@ import codeHalftone from "./assets/code-halftone.png";
 
 const shipped = [
   {
+    tag: "Shipped · real bugs found",
     title: "Spec bugs in Metamath & WebAssembly",
     body: "A logical inconsistency in Metamath's HOL.mm, errata in all three WebAssembly spec versions, and bugs in the wasmi runtime.",
     link: { label: "Read the writeups", href: siteConfig.links.blog },
@@ -34,6 +35,7 @@ const shipped = [
     bodyClassName: undefined,
   },
   {
+    tag: "Shipped · open source",
     title: "piloop: autoresearch orchestration",
     body: "Our MIT-licensed harness for research loops on any repo: agents try ideas, score every commit, and keep what wins.",
     link: { label: "piloop on GitHub", href: siteConfig.links.piloop },
@@ -218,7 +220,11 @@ export function Proof() {
 
           <ul className="relative flex flex-col">
             {shipped.map((item, i) => (
-              <li key={item.title} className="flex flex-col items-start gap-3 border-t border-ink/16 pt-5 pb-7 first:border-t-0" {...reveal("rise", 120 + i * 120)}>
+              // [align] Divider on top of every item, the first on the plate's top edge; the tag sits 36px
+              // below it, level with the plate's own Shipped tag (the plate's padding)
+              <li key={item.title} className="flex flex-col items-start gap-3 border-t border-ink/16 pt-5 pb-7 lg:pt-9" {...reveal("rise", 120 + i * 120)}>
+                {/* Plain micro label, as the How it works steps ("Step 04") */}
+                <p className="text-micro text-ink-subtle">{item.tag}</p>
                 <Heading as="h3" size="s" className={cn("text-ink", item.titleClassName)}>
                   {item.title}
                 </Heading>
