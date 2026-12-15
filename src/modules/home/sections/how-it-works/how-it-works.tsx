@@ -9,7 +9,8 @@ import cloudPanelEdge from "./assets/cloud-panel-edge.png";
 import { SpineLines } from "./proof-spine-data";
 import { LegendIcon, SpineGlyph, type SpinePieceName } from "./spine-glyph";
 import { StepBlock } from "./step-block";
-import { elfBytes, limitsText, limitsTitle, steps } from "./steps";
+import { ElfBytes } from "./elf-bytes";
+import { limitsText, limitsTitle, steps } from "./steps";
 
 /*
  * Figma "A3 · How it works" (v2 3245:476, was 3114:4121) · 1440 × 1774.
@@ -77,13 +78,7 @@ function ElfBox({ className, style }: { className?: string; style?: CSSPropertie
   return (
     <div className={cn("flex flex-col items-center gap-[7px]", className)} style={style}>
       <p className="text-micro whitespace-nowrap text-ink">x86-64 ELF · header bytes</p>
-      <div className="flex h-[76px] w-[200px] flex-col gap-1 border border-ink bg-node-cream pt-2.5 pl-[9px]">
-        {elfBytes.map((row, i) => (
-          <p key={row} className="text-label w-fit whitespace-nowrap text-ink [--steps:23]" {...reveal("type", 200 + i * 260)}>
-            {row}
-          </p>
-        ))}
-      </div>
+      <ElfBytes className="flex h-[76px] w-[200px] flex-col gap-1 border border-ink bg-node-cream pt-2.5 pl-[9px]" />
     </div>
   );
 }
