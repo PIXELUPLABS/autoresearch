@@ -1,11 +1,18 @@
 import { Section } from "@/components/layout/section";
-import { Cloud } from "@/components/ui/cloud";
+import { SteppedCloud } from "@/components/ui/cloud";
 import { Heading } from "@/components/ui/heading";
 import { RunningHead } from "@/components/ui/running-head";
 import { TextLink } from "@/components/ui/text-link";
 import { siteConfig } from "@/config/site";
 import { reveal } from "@/lib/motion";
-import cloudEdge from "./assets/cloud-edge.png";
+import cloudEdgeBottom from "./assets/cloud-edge-bottom.png";
+import cloudEdgeTop from "./assets/cloud-edge-top.png";
+
+// [drift] The stepped plate as its two pieces: the band and the block under it
+const cloudPieces = (drift: boolean) => [
+  { src: cloudEdgeTop, x: 0, y: 0, w: 336, h: 128, drift: drift ? 20 : undefined },
+  { src: cloudEdgeBottom, x: 128, y: 128, w: 208, h: 64, drift: drift ? 12 : undefined },
+];
 import { Terminal } from "./terminal";
 
 /*
@@ -42,12 +49,11 @@ export function Trust() {
     <Section id="trust" labelledBy="trust-title">
       <div className="frame @container pb-14 md:pb-16 lg:pt-24 lg:pb-[3px]">
         {/* ── Cloud · edge (336 × 192 at x 1104, y 160) ───────── */}
-        <Cloud
-          src={cloudEdge}
+        <SteppedCloud
           width={336}
           height={192}
-          data-drift-x={70}
-          className="plate-bleed absolute right-0 hidden h-auto w-[23.333cqw] mix-blend-darken [--bh:221.3px] [--bw:387.3px] [--gutter:max(0px,calc((100vw-100cqw)/2))] lg:top-[160px] lg:block"
+          pieces={cloudPieces(true)}
+          className="plate-bleed absolute right-0 hidden w-[23.333cqw] mix-blend-darken [--bh:221.3px] [--bw:387.3px] [--gutter:max(0px,calc((100vw-100cqw)/2))] lg:top-[160px] lg:block"
         />
 
         {/* ── Ink panel · stepped ─────────────────────────────── */}
@@ -99,14 +105,13 @@ export function Trust() {
 
         {/* ── Terminal (Figma 440 × 312 at x 880, y 400) · [grid] pillars on columns 1–3, terminal on 4–6 ── */}
         <div className="relative px-(--content-inset) pt-14 md:pt-16 lg:static lg:p-0">
-          <Cloud
-            src={cloudEdge}
+          <SteppedCloud
             width={336}
             height={192}
-            className="absolute top-6 right-0 h-auto w-[200px] md:top-8 md:w-[280px] lg:hidden"
+            pieces={cloudPieces(false)}
+            className="absolute top-6 right-0 w-[200px] md:top-8 md:w-[280px] lg:hidden"
           />
-          {/* [drift] The terminal rides a little ahead of the ink panel as the page scrolls */}
-          <div data-drift={110} className="lg:absolute lg:top-[400px] lg:right-(--content-inset) lg:w-[calc((100cqw-2*var(--content-inset))*0.47)]">
+          <div className="lg:absolute lg:top-[400px] lg:right-(--content-inset) lg:w-[calc((100cqw-2*var(--content-inset))*0.47)]">
             <Terminal className="relative w-full max-w-[27.5rem] md:min-h-[312px] lg:max-w-none" />
           </div>
         </div>

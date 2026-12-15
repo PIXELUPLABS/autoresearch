@@ -9,12 +9,11 @@ import { useEffect } from "react";
  * its top travels to the top of the viewport. Different amounts per column
  * make the columns travel at different speeds and close up as they rise.
  *
- * [drift] Also used beyond the card grids: blocks that should feel like they
- * sit on their own layer (the proof list, the terminal, the pathway card, the
- * right-hand steps) drift up a little faster than the page, and the cloud
- * plates at the frame edges drift sideways instead (`data-drift-x`): they sit
- * that many px further out and slide in to their place, so they never move
- * over the text beside them (vertical drift put the team cloud over the lead).
+ * [drift] Vertical drift is only for the three-card rows (Why it matters, Team).
+ * It was tried on other blocks and pulled them off the lines they share with
+ * their neighbours. The cloud plates at the frame edges drift sideways instead
+ * (`data-drift-x`): they sit that many px further out and slide in to their
+ * place, so they never move over the text beside them.
  *
  * From 1024px up only (where the cards are staggered), and only when the
  * motion boot script set `data-motion` (off under reduced motion). Mounted

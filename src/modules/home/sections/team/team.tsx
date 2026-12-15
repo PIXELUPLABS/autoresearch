@@ -141,7 +141,7 @@ export function Team() {
           src={cloudEdge}
           width={256}
           height={192}
-          data-drift-x={70}
+          data-drift-x={20}
           // [drift] Below 1440 the heading wraps to three lines and the lead ends lower (288px at
           // 1280), so the plate starts at 312 there; from 1440 it keeps Figma's 248.
           className="plate-bleed absolute top-[312px] right-0 min-[1440px]:top-[248px] hidden h-auto w-[17.778%] [--bh:221.3px] [--bw:295.1px] lg:block"

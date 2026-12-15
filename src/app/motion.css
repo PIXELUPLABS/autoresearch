@@ -490,3 +490,28 @@ html[data-motion] [data-draw]:not([data-inview]) .ar-staged {
     translate: -3px 3px;
   }
 }
+
+/* ── [loop] Why it matters diagrams: a quiet trace that repeats ─────────────
+   Once a figure has drawn in (data-drawn), a short segment runs along its path
+   (pathLength 1, dash 0.25 with a gap longer than the path), then rests: 1s of
+   travel in a 5s cycle. Hidden until then, and off under reduced motion. */
+@keyframes ar-trace {
+  0% {
+    stroke-dashoffset: 0.25;
+  }
+  20%,
+  100% {
+    stroke-dashoffset: -1;
+  }
+}
+[data-draw] path[data-loop] {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Outranks the draw-in rule (html[data-motion] [data-draw][data-inview] path[pathLength]) */
+  html[data-motion] [data-draw][data-inview][data-drawn] path[data-loop][pathLength] {
+    visibility: visible;
+    stroke-dasharray: 0.25 2;
+    animation: ar-trace 5s linear calc(400ms + var(--loop-at, 0s)) infinite both;
+  }
+}

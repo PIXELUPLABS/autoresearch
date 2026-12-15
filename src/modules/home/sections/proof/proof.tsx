@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Section } from "@/components/layout/section";
-import { Cloud } from "@/components/ui/cloud";
+import { Cloud, SteppedCloud } from "@/components/ui/cloud";
 import { Heading } from "@/components/ui/heading";
 import { Mark } from "@/components/ui/mark";
 import { RunningHead } from "@/components/ui/running-head";
@@ -11,8 +11,9 @@ import { TextLink } from "@/components/ui/text-link";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { reveal } from "@/lib/motion";
-import cloudEdge from "./assets/cloud-edge.png";
-import cloudPlateCorner from "./assets/cloud-plate-corner.png";
+import cloudEdgeTop from "./assets/cloud-edge-top.png";
+import cloudPlateCornerSide from "./assets/cloud-plate-corner-side.png";
+import cloudPlateCornerTop from "./assets/cloud-plate-corner-top.png";
 import codeHalftone from "./assets/code-halftone.png";
 
 /*
@@ -199,27 +200,28 @@ export function Proof() {
         {/* Ends on the content edge, like every section (Figma ran it 24px further, to the frame line).
             [grid] Plate on columns 1–4, shipped list on 5–6 (where the lead starts). */}
         <div className="relative mt-24 grid grid-cols-[minmax(0,1fr)] gap-10 lg:mt-[5.75rem] lg:grid-cols-[64.6667%_29.3333%] lg:gap-x-[6%]">
-          <Cloud
-            src={cloudPlateCorner}
+          <SteppedCloud
             width={256}
             height={192}
-            data-drift-x={-60}
-            className="absolute mix-blend-darken -top-[55px] -left-4 h-auto w-[160px] md:-left-(--content-inset) md:w-[200px] lg:-left-16 lg:w-[256px]"
+            pieces={[
+              { src: cloudPlateCornerTop, x: 0, y: 0, w: 256, h: 64, drift: -20 },
+              { src: cloudPlateCornerSide, x: 0, y: 64, w: 64, h: 128, drift: -12 },
+            ]}
+            className="absolute mix-blend-darken -top-[55px] -left-4 w-[160px] md:-left-(--content-inset) md:w-[200px] lg:-left-16 lg:w-[256px]"
           />
           <Cloud
-            src={cloudEdge}
+            src={cloudEdgeTop}
             width={256}
-            height={192}
-            data-drift-x={70}
+            height={64}
+            data-drift-x={20}
             // [drift] Now a strip in the right margin, from the content edge to the frame edge, so it
             // never sits behind the shipped list's text (the 256px plate ran 170px into it).
-            className="plate-bleed absolute mix-blend-darken right-[calc(-1*var(--content-inset))] -top-[55px] hidden h-[192px] w-(--content-inset) object-cover object-left [--bh:192px] [--bw:var(--content-inset)] xl:block"
+            className="plate-bleed absolute mix-blend-darken right-[calc(-1*var(--content-inset))] -top-[55px] hidden h-16 w-(--content-inset) object-cover object-left [--bh:64px] [--bw:var(--content-inset)] xl:block"
           />
 
           <Plate />
 
-          {/* [drift] The shipped list trails up beside the plate as the page scrolls */}
-          <ul className="relative flex flex-col" data-drift={100}>
+          <ul className="relative flex flex-col">
             {shipped.map((item, i) => (
               <li key={item.title} className="flex flex-col items-start gap-3 border-t border-ink/16 pt-5 pb-7" {...reveal("rise", 120 + i * 120)}>
                 <Status tone="ink">{item.status}</Status>

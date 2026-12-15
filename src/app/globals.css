@@ -195,6 +195,7 @@
  * the gutter, cropped from the left. `--bw` is its width at the frame's full size. */
 @utility plate-bleed {
   @media (width > 1660px) {
+    --bleed: var(--gutter);
     width: calc(var(--bw) + var(--gutter)) !important;
     height: var(--bh) !important;
     margin-right: calc(-1 * var(--gutter));

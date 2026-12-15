@@ -276,22 +276,20 @@ export function HowItWorks() {
           <Glyph name="bracketRight" ax={776} left={767} top={1479} />
         </div>
 
-        <Cloud src={cloudPanelEdge} width={192} height={192} data-drift-x={70} className="plate-bleed absolute top-[1628px] right-0 h-auto w-[128px] [--bh:192px] [--bw:192px] min-[1440px]:top-[1564px] min-[1440px]:w-[192px]" />
+        <Cloud src={cloudPanelEdge} width={192} height={192} data-drift-x={20} className="plate-bleed absolute top-[1628px] right-0 h-auto w-[128px] [--bh:192px] [--bw:192px] min-[1440px]:top-[1564px] min-[1440px]:w-[192px]" />
         {/* [drift] 1280–1439 keeps the 1024 placement: at 1564 the plate sat on step 04's last row */}
 
         {/* Steps */}
         <StepBlock step={s1} tone="paper" idPrefix="d" className={cn("absolute top-[331px]", stepCol)} style={stepLeft} reveal={reveal()} />
-        {/* [drift] The right-hand steps drift up a little faster than the spine */}
-        <div data-drift={80} className={cn("absolute top-[591px]", stepCol)} style={stepRight}>
-          <StepBlock step={s2} tone="paper" idPrefix="d" reveal={reveal()} />
-        </div>
+        {/* [drift] No vertical drift on the steps: they align with the spine nodes (vertical drift is
+            kept for the three-card rows, Why it matters and Team) */}
+        <StepBlock step={s2} tone="paper" idPrefix="d" className={cn("absolute top-[591px]", stepCol)} style={stepRight} reveal={reveal()} />
         <div className="absolute top-[977px] w-[380px]" style={{ left: colStart(1) }}>
           <Heading as="p" size="l" className="text-white/95 !text-wrap" {...reveal()}>
             Trusted tiny kernel.
           </Heading>
         </div>
         <StepBlock step={s3} tone="ink" idPrefix="d" className={cn("absolute top-[1147px]", stepCol)} style={stepLeft} reveal={reveal()} />
-        {/* [drift] Step 04 stays put: drifting, its last row ran over the cloud plate below it */}
         <StepBlock step={s4} tone="ink" idPrefix="d" className={cn("absolute top-[1219px]", stepCol)} style={stepRight} reveal={reveal()} />
 
         <div className="absolute top-[1525px]" style={{ left: colStart(1), width: span(3) }} {...reveal("rise")}>

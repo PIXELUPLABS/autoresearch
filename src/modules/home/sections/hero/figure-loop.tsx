@@ -46,6 +46,26 @@ export function FigureLoop() {
     const pick = <T,>(list: T[]) => list[Math.floor(Math.random() * list.length)];
     const visibleFigure = () => figures.find((f) => f.getBoundingClientRect().width > 0);
 
+    // [lines] The output lines turn from white to indigo where the ink panel ends. The panel sits
+    // on the column grid and the figure scales with the band, so a fixed clip edge landed 15–24px
+    // inside the panel (indigo on ink). Move the clip edge to the panel's real edge.
+    const syncEdges = () => {
+      for (const fig of figures) {
+        const band = fig.closest<HTMLElement>(".ar-hero-figure.frame");
+        const panel = band?.querySelector<HTMLElement>(":scope > .bg-ink");
+        const box = fig.parentElement;
+        const width = fig.getBoundingClientRect().width;
+        const vb = fig.viewBox.baseVal;
+        if (!band || !panel || !box || !width || !vb?.width) continue;
+        const edge = vb.x + ((panel.offsetLeft + panel.offsetWidth - box.offsetLeft) * vb.width) / width;
+        fig.querySelector('clipPath[id$="-ink"] rect')?.setAttribute("width", String(2000 + edge));
+        fig.querySelector('clipPath[id$="-paper"] rect')?.setAttribute("x", String(edge));
+      }
+    };
+    syncEdges();
+    const edgeObserver = new ResizeObserver(syncEdges);
+    figures.forEach((f) => edgeObserver.observe(f));
+
     const paintRow = (i: number) =>
       figures.forEach((fig) => {
         const row = fig.querySelector(`[data-row="${i}"]`);
@@ -209,6 +229,7 @@ export function FigureLoop() {
     }
 
     return () => {
+      edgeObserver.disconnect();
       window.clearTimeout(start);
       window.clearInterval(interval);
       timers.forEach((t) => window.clearTimeout(t));
