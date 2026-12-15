@@ -10,7 +10,7 @@ import { cn } from "@/lib/cn";
  * dither cell per 2 CSS px.
  * [hover] Hovering the card dissolves the print into the photo: 2–4px particles of
  * the print drop out each at its own random moment (cell noise mixed with coarser block noise,
- * so it goes in loose clumps of particles, not even static), each flashing lime
+ * so it goes in loose clumps of particles, not even static), each flashing indigo
  * just before it goes, while the print still standing fades out with them.
  * Leaving reprints the cells in the same random order, fading back up.
  * Focusing the LinkedIn link does the same. (A circular front from the pointer
@@ -109,7 +109,7 @@ function drawPrint(canvas: HTMLCanvasElement, img: HTMLImageElement): ImageData 
 
 /* [hover] Dissolve: particles are 2×2 dither cells (4px) and about half of them break into single
    cells (2px), so they come in 2–4px (only single cells read as fine noise, 8px as too coarse);
-   how long a particle shows lime before it drops out (share of the run), the block size of the
+   how long a particle shows the flash colour before it drops out (share of the run), the block size of the
    coarse noise in particles and its weight, and how long a dissolve / reprint takes. */
 const PART = 2;
 const SPLIT = 0.5;
@@ -117,7 +117,8 @@ const FLASH = 0.1;
 const RESIDUE = Math.round(0.22 * 255);
 const CLUMP = 8;
 const CLUMP_MIX = 0.45;
-const LIME: [number, number, number] = [224, 227, 159];
+/* Flash colour: brand indigo #3E4989, so the transition stays in the blues (lime was tried) */
+const FLASH_INK: [number, number, number] = [62, 73, 137];
 const DEVELOP_MS = 380;
 const REPRINT_MS = 300;
 
@@ -185,12 +186,12 @@ export function DitherPortrait({ src, alt, sizes, className }: Props) {
       const q = p * (1 + FLASH);
       const moving = p > 0 && p < 1;
       // [fade] The print still standing fades with the dissolve, so the photo comes up through it
-      // as particles drop: a cross-fade and a dissolve at once. Lime flecks fade half as much.
+      // as particles drop: a cross-fade and a dissolve at once. Indigo flecks fade half as much.
       // [residue] Particles don't vanish: they drop to a faint 22% screen of the print, and the
       // standing print fades down to the same, so the hovered photo keeps a subtle dither over it
       // (as the first version did).
       const fade = Math.max(RESIDUE, Math.round(255 * (1 - 0.85 * p)));
-      const limeFade = Math.round(255 * (1 - 0.45 * p));
+      const flashFade = Math.round(255 * (1 - 0.45 * p));
       for (let c = 0; c < w * h; c++) {
         const i = c * 4;
         const at = order[c];
@@ -200,10 +201,10 @@ export function DitherPortrait({ src, alt, sizes, className }: Props) {
           dst[i + 2] = src[i + 2];
           dst[i + 3] = RESIDUE;
         } else if (moving && at < q) {
-          dst[i] = LIME[0]; // about to go
-          dst[i + 1] = LIME[1];
-          dst[i + 2] = LIME[2];
-          dst[i + 3] = limeFade;
+          dst[i] = FLASH_INK[0]; // about to go
+          dst[i + 1] = FLASH_INK[1];
+          dst[i + 2] = FLASH_INK[2];
+          dst[i + 3] = flashFade;
         } else {
           dst[i] = src[i];
           dst[i + 1] = src[i + 1];
