@@ -399,8 +399,18 @@ html[data-motion] [data-draw]:not([data-inview]) .ar-staged {
     transform-origin: center;
   }
 
-  /* Atlas: the overlap, where the specs agree, comes forward */
+  /* Atlas: the overlap, where the specs agree, comes forward, and the route from module A
+     through it to module C lights up in indigo (was only the outline turning indigo: too faint) */
   [data-hover-host]:hover [data-drawn] [data-hover="overlap"] {
+    stroke: #3e4989;
+    stroke-width: 2.2;
+  }
+  [data-hover-host]:hover [data-drawn] [data-hover="route"] {
+    stroke: #3e4989;
+    stroke-width: 1.6;
+  }
+  [data-hover-host]:hover [data-drawn] [data-hover="route-node"] {
+    fill: #3e4989;
     stroke: #3e4989;
   }
   [data-hover-host]:hover [data-drawn] [data-hover="overlap-hatch"],
@@ -433,11 +443,27 @@ html[data-motion] [data-draw]:not([data-inview]) .ar-staged {
   [data-hover-host="pathway"]:hover [data-drawn] path[stroke="#7D89BF"] {
     stroke: #3e4989;
   }
+  [data-hover-host="pathway"]:hover [data-drawn] path[fill="#1A1B20"] {
+    fill: #3e4989;
+  }
 
   /* Spine: a node's outline takes the accent (indigo on paper, lime on ink), a reject mark
      turns a quarter, a bracket lights up, the lifted model's boxes tint lavender */
   [data-hover-host="node"][data-drawn]:hover path[stroke="#1A1B20"] {
     stroke: #3e4989;
+    stroke-width: 2;
+  }
+  [data-hover-host="node"][data-drawn]:hover path[fill="#F5E9DF"] {
+    fill: #cbcce8;
+  }
+  [data-hover-host="node"] [data-node-n] {
+    transition: color 0.35s var(--ease-fade);
+  }
+  [data-hover-host="node"][data-drawn]:hover [data-node-n].text-ink {
+    color: #3e4989;
+  }
+  [data-hover-host="node"][data-drawn]:hover [data-node-n].text-white {
+    color: #e0e39f;
   }
   [data-hover-host="node"][data-drawn]:hover path[stroke="white"],
   [data-hover-host="bracket"][data-drawn]:hover path {
