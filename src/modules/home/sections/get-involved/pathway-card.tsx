@@ -82,7 +82,7 @@ const PATHWAYS: Pathway[] = [
 
 /** Full-width ink CTA at the foot of the card (Figma "Button · …"). */
 const ctaClass =
-  "group/cta flex w-full items-center justify-center gap-3 bg-ink px-5 py-[13px] text-center font-mono text-[15px] leading-[18px] font-medium tracking-[0.02em] text-white uppercase max-md:text-[13px]";
+  "group/cta flex w-full items-center justify-center gap-3 bg-ink px-5 py-[0.8125rem] text-center font-mono text-[0.9375rem] leading-[1.125rem] font-medium tracking-[0.02em] text-white uppercase max-md:text-[0.8125rem]";
 
 type PathwayCardProps = {
   className?: string;
@@ -153,7 +153,7 @@ export function PathwayCard({ className, ...rest }: PathwayCardProps) {
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(i)}
               className={cn(
-                "flex shrink-0 items-center border-r border-white/15 px-[18px] py-2.5 font-mono text-[12px] leading-[14px] font-medium tracking-[0.02em] whitespace-nowrap uppercase transition-colors duration-250 ease-(--ease-fade) max-md:min-h-11",
+                "flex shrink-0 items-center border-r border-white/15 px-[1.125rem] py-2.5 font-mono text-[0.75rem] leading-[0.875rem] font-medium tracking-[0.02em] whitespace-nowrap uppercase transition-colors duration-250 ease-(--ease-fade) max-md:min-h-11",
                 "focus-visible:-outline-offset-2 focus-visible:outline-lime",
                 selected
                   ? "bg-white/10 text-white"
@@ -189,7 +189,7 @@ export function PathwayCard({ className, ...rest }: PathwayCardProps) {
             )}
           >
             {/* Header */}
-            <div className="flex items-start justify-between gap-4 border-b border-ink p-5 max-sm:flex-col max-sm:gap-2 font-mono text-[14px] leading-[17px] font-medium text-ink uppercase">
+            <div className="flex items-start justify-between gap-4 border-b border-ink p-5 max-sm:flex-col max-sm:gap-2 font-mono text-[0.875rem] leading-[1.0625rem] font-medium text-ink uppercase">
               <h3 className="tracking-[0.02em]">{p.heading}</h3>
               <p className="flex flex-col gap-1 tracking-[0.04em] text-ink-subtle sm:items-end sm:text-right">
                 <span>{p.meta[0]}</span>
@@ -208,12 +208,12 @@ export function PathwayCard({ className, ...rest }: PathwayCardProps) {
               </div>
               <div className="flex min-w-0 flex-1 flex-col gap-3.5 pt-1 md:pt-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-                  <p className="font-mono text-[16px] leading-[19px] font-medium tracking-[0.02em] text-ink uppercase">
+                  <p className="font-mono text-[1rem] leading-[1.1875rem] font-medium tracking-[0.02em] text-ink uppercase">
                     {p.title}
                   </p>
                   <span
                     className={cn(
-                      "inline-flex items-center gap-1.5 px-2 py-[5px] font-mono text-[11px] leading-3 font-medium tracking-[0.02em] uppercase lg:text-[10px]",
+                      "inline-flex items-center gap-1.5 px-2 py-[0.3125rem] font-mono text-[0.6875rem] leading-3 font-medium tracking-[0.02em] uppercase lg:text-[0.625rem]",
                       p.tag.variant === "solid"
                         ? "bg-ink text-white"
                         : "border border-ink text-ink",
@@ -231,7 +231,7 @@ export function PathwayCard({ className, ...rest }: PathwayCardProps) {
                     {p.tag.label}
                   </span>
                 </div>
-                <p className="flex flex-col gap-1 font-mono text-[12px] leading-[14px] font-medium tracking-[0.02em] text-ink-subtle uppercase">
+                <p className="flex flex-col gap-1 font-mono text-[0.75rem] leading-[0.875rem] font-medium tracking-[0.02em] text-ink-subtle uppercase">
                   <span>{p.lines[0]}</span>
                   <span>{p.lines[1]}</span>
                 </p>
@@ -299,9 +299,9 @@ function ResearchersForm({ body }: { body: string }) {
           required
           autoComplete="email"
           placeholder="you@example.com"
-          className="w-full border border-ink bg-cream-line px-3.5 py-[13px] font-mono text-[13px] leading-4 tracking-[0.02em] text-ink placeholder:text-ink-subtle focus-visible:outline-offset-0"
+          className="w-full border border-ink bg-cream-line px-3.5 py-[0.8125rem] font-mono text-[0.8125rem] leading-4 tracking-[0.02em] text-ink placeholder:text-ink-subtle focus-visible:outline-offset-0"
         />
-        <p className="font-mono text-[11px] leading-[13px] tracking-[0.02em] text-ink-subtle uppercase">
+        <p className="font-mono text-[0.6875rem] leading-[0.8125rem] tracking-[0.02em] text-ink-subtle uppercase">
           A few emails a year · one-click unsubscribe
         </p>
       </div>

@@ -75,7 +75,7 @@ export function SiteHeader() {
               <li key={item.label}>
                 <Link
                   href={item.href}
-                  className="relative font-mono text-[12px] leading-[14px] tracking-[0.06em] text-ink uppercase after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:origin-right after:scale-x-0 after:bg-ink after:transition-transform after:duration-500 after:ease-(--ease-out) hover:after:origin-left hover:after:scale-x-100 focus-visible:after:origin-left focus-visible:after:scale-x-100"
+                  className="relative font-mono text-[0.75rem] leading-[0.875rem] tracking-[0.06em] text-ink uppercase after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:origin-right after:scale-x-0 after:bg-ink after:transition-transform after:duration-500 after:ease-(--ease-out) hover:after:origin-left hover:after:scale-x-100 focus-visible:after:origin-left focus-visible:after:scale-x-100"
                 >
                   {item.label}
                 </Link>

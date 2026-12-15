@@ -31,15 +31,15 @@ export function Hero() {
   return (
     <Section id="hero" labelledBy="hero-title" className="pt-14">
       {/* ── Headline + lead ───────────────────────────────────── */}
-      <div className="content flex flex-col gap-10 pt-14 pb-14 md:pt-20 lg:flex-row lg:items-start lg:justify-between lg:gap-12 lg:pb-[87px] xl:pt-[100px]">
-        <div className="flex max-w-[620px] flex-col gap-8 md:max-w-none">
+      <div className="content flex flex-col gap-10 pt-14 pb-14 md:pt-20 lg:flex-row lg:items-start lg:justify-between lg:gap-12 lg:pb-[5.4375rem] xl:pt-[6.25rem]">
+        <div className="flex max-w-[38.75rem] flex-col gap-8 md:max-w-none">
           {/* Two lines from 768px, broken as "Can AI prove software / works on every input?" and
               sized to fit beside the lead: 88px at 1440 (each line is ~770px at 88; 800px
               is free), scaling with the viewport below that. Phones wrap naturally at
               Headline XL. */}
           <h1
             id="hero-title"
-            className="ar-intro text-headline-xl max-w-[505px] text-ink md:max-w-none md:text-[min(72px,9.4vw)] lg:text-[min(88px,6.11vw)] lg:leading-[1.06]"
+            className="ar-intro text-headline-xl max-w-[31.5625rem] text-ink md:max-w-none md:text-[min(72px,9.4vw)] lg:text-[min(88px,6.11vw)] lg:leading-[1.06]"
             style={delay(100)}
           >
             Can AI prove software{" "}
@@ -57,7 +57,7 @@ export function Hero() {
           <ProofPoints className="ar-intro" style={delay(300)} />
         </div>
 
-        <div className="flex max-w-[384px] flex-col gap-7 lg:mt-1 lg:w-[29.3333%] lg:max-w-none lg:shrink-0">
+        <div className="flex max-w-[24rem] flex-col gap-7 lg:mt-1 lg:w-[29.3333%] lg:max-w-none lg:shrink-0">
           <p className="ar-intro text-lead text-ink-muted" style={delay(220)}>
             We use AI agent swarms and an independent proof checker to prove that real compiled binaries meet
             their specs on every possible input.
@@ -128,9 +128,9 @@ export function Hero() {
           />
         </div>
         <div className="relative bg-ink px-(--content-inset) pt-14 pb-6 md:pt-20">
-          <div className="ar-intro relative flex max-w-[279px] flex-col gap-2 border border-white/55 px-3.5 py-2.5" style={delay(450)}>
+          <div className="ar-intro relative flex max-w-[17.4375rem] flex-col gap-2 border border-white/55 px-3.5 py-2.5" style={delay(450)}>
             <p className="text-micro text-white/55">x86-64 ELF</p>
-            <p className="font-sans text-[18px] leading-[1.1] tracking-[-0.03em] text-white">
+            <p className="font-sans text-[1.125rem] leading-[1.1] tracking-[-0.03em] text-white">
               The compiled sha256sum binary
             </p>
           </div>
@@ -144,7 +144,7 @@ export function Hero() {
             <FigureLegend className="flex-col items-start gap-2.5" />
           </div>
           <div className="ar-intro flex flex-col items-end gap-3 pt-4 pr-(--content-inset) text-right" style={delay(2400)}>
-            <p className="font-mono text-[24px] leading-normal font-medium md:text-[34px]">Theorem</p>
+            <p className="font-mono text-[1.5rem] leading-normal font-medium md:text-[2.125rem]">Theorem</p>
             <p className="text-micro text-ink-subtle">Every input · Lean 4 kernel</p>
           </div>
         </div>

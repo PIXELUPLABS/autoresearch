@@ -32,7 +32,7 @@ const shipped = [
     title: "Spec bugs in Metamath & WebAssembly",
     body: "A logical inconsistency in Metamath's HOL.mm, spec errata across all three versions of the WebAssembly standard, and real bugs in the wasmi runtime.",
     link: { label: "Read technical writeups on the blog", href: "#" },
-    titleClassName: "max-w-[380px] text-wrap", // plain wrap, as Figma: breaks after "&"
+    titleClassName: "max-w-[23.75rem] text-wrap", // plain wrap, as Figma: breaks after "&"
     bodyClassName: undefined,
   },
   {
@@ -41,7 +41,7 @@ const shipped = [
     body: "Our MIT-licensed harness for automated research loops on any repo: coding agents try ideas, score every commit against measurable checks, and keep what wins.",
     link: { label: "Explore hiloopai/piloop on GitHub", href: siteConfig.links.github },
     titleClassName: undefined,
-    bodyClassName: "max-w-[370px]",
+    bodyClassName: "max-w-[23.125rem]",
   },
 ] as const;
 
@@ -116,14 +116,14 @@ function Plate() {
           <Link
             data-shuffle
             href={siteConfig.links.github}
-            className="group/button mt-6 inline-flex items-center gap-3 bg-lime px-5 py-[15px] font-mono text-[12px] leading-[14px] tracking-[0.05em] text-ink uppercase sm:whitespace-nowrap transition-[translate] duration-250 ease-(--ease-out) active:translate-y-px active:duration-100 max-sm:w-full max-sm:justify-between"
+            className="group/button mt-6 inline-flex items-center gap-3 bg-lime px-5 py-[0.9375rem] font-mono text-[0.75rem] leading-[0.875rem] tracking-[0.05em] text-ink uppercase sm:whitespace-nowrap transition-[translate] duration-250 ease-(--ease-out) active:translate-y-px active:duration-100 max-sm:w-full max-sm:justify-between"
           >
             <ShuffleText>Inspect Silmaril on GitHub</ShuffleText>
             <Mark tone="ink" />
           </Link>
         </div>
 
-        <div className="flex min-w-0 flex-col gap-3.5 border border-white/20 bg-white/5 p-4 sm:p-[22px] md:flex-1">
+        <div className="flex min-w-0 flex-col gap-3.5 border border-white/20 bg-white/5 p-4 sm:p-[1.375rem] md:flex-1">
           <p className="text-micro text-white/55">Statement · plain-language form</p>
           <pre className="text-code overflow-x-auto text-white/92">
             <code>
@@ -144,7 +144,7 @@ function Plate() {
               {ghostCode}
             </p>
           </div>
-          <p className="mt-[22px] flex items-center gap-2 text-micro text-white/90" {...reveal("fade", 2200)}>
+          <p className="mt-[1.375rem] flex items-center gap-2 text-micro text-white/90" {...reveal("fade", 2200)}>
             <span aria-hidden className="size-1.5 shrink-0 bg-white" />
             Checked by the Lean 4 kernel
           </p>
@@ -165,16 +165,16 @@ function Plate() {
 export function Proof() {
   return (
     <Section id="proof" labelledBy="proof-title">
-      <div className="content pt-(--section-pad) pb-14 md:pb-16 lg:pb-[111px]">
+      <div className="content pt-(--section-pad) pb-14 md:pb-16 lg:pb-[6.9375rem]">
         {/* ── Header ─────────────────────────────────────────── */}
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between lg:gap-[70px]">
-          <div className="flex min-w-0 flex-col gap-[26px] lg:max-w-[760px] lg:flex-1">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between lg:gap-[4.375rem]">
+          <div className="flex min-w-0 flex-col gap-[1.625rem] lg:max-w-[47.5rem] lg:flex-1">
             <RunningHead className="text-ink-subtle" {...reveal("fade")}>Autoresearch / proof &amp; artifacts / 003</RunningHead>
             <Heading id="proof-title" size="l" className="text-ink" {...reveal("rise", 80)}>
               Inspect what is proved today.
             </Heading>
           </div>
-          <p className="text-lead max-w-[384px] text-ink-muted lg:mt-[52px] lg:w-[29.3333%] lg:max-w-none lg:shrink-0" {...reveal("rise", 160)}>
+          <p className="text-lead max-w-[24rem] text-ink-muted lg:mt-[3.25rem] lg:w-[29.3333%] lg:max-w-none lg:shrink-0" {...reveal("rise", 160)}>
             Everything below is either in an open-source repo you can run today, or clearly labeled as active research.
           </p>
         </div>
@@ -182,7 +182,7 @@ export function Proof() {
         {/* ── Plate + shipped artifacts ──────────────────────── */}
         {/* Ends on the content edge, like every section (Figma ran it 24px further, to the frame line).
             [grid] Plate on columns 1–4, shipped list on 5–6 (where the lead starts). */}
-        <div className="relative mt-24 grid grid-cols-[minmax(0,1fr)] gap-10 lg:mt-[92px] lg:grid-cols-[64.6667%_29.3333%] lg:gap-x-[6%]">
+        <div className="relative mt-24 grid grid-cols-[minmax(0,1fr)] gap-10 lg:mt-[5.75rem] lg:grid-cols-[64.6667%_29.3333%] lg:gap-x-[6%]">
           <Cloud
             src={cloudPlateCorner}
             width={256}
@@ -215,7 +215,7 @@ export function Proof() {
         </div>
 
         {/* ── Route · shipped to active research ─────────────── */}
-        <div className="relative mt-12 lg:mt-0 lg:pt-[101px]">
+        <div className="relative mt-12 lg:mt-0 lg:pt-[6.3125rem]">
           <p className="text-micro mb-6 w-fit text-ink-subtle lg:absolute lg:top-[72px] lg:left-0 lg:mb-0" {...reveal("type", 300)}>
             Active research · not yet shipped
           </p>
@@ -230,7 +230,7 @@ export function Proof() {
                 ) : (
                   <DashedRule className="top-[14.5px] right-[calc(0px-var(--content-inset))] left-[30px] hidden lg:block" />
                 )}
-                <h3 className="text-label mt-[29px] text-ink">{item.title}</h3>
+                <h3 className="text-label mt-[1.8125rem] text-ink">{item.title}</h3>
                 <p className="text-small mt-2 text-ink-muted">{item.body}</p>
               </li>
             ))}
