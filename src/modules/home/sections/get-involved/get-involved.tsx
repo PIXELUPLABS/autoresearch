@@ -53,9 +53,13 @@ export function GetInvolved() {
             src={cloudCardCorner}
             width={312}
             height={256}
-            className="absolute -top-10 right-[calc(-1*var(--content-inset))] h-auto w-[200px] md:-top-16 md:w-[312px] lg:top-0"
+            data-drift={-40}
+            className="plate-bleed absolute -top-10 right-[calc(-1*var(--content-inset))] h-auto w-[200px] [--bh:256px] [--bw:312px] md:-top-16 md:w-[312px] lg:top-0"
           />
-          <PathwayCard className="z-10" {...reveal("rise", 120)} />
+          {/* [drift] The card rides ahead of its cloud plate as the page scrolls */}
+          <div data-drift={90} className="relative z-10">
+            <PathwayCard {...reveal("rise", 120)} />
+          </div>
         </div>
       </div>
       </PathwayProvider>

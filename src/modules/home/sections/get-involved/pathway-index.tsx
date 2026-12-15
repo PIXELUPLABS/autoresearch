@@ -31,7 +31,7 @@ export function PathwayIndex({ className }: { className?: string }) {
               aria-label={`${row.key}: ${row.text}. Show in the card`}
               onClick={() => setActive(i)}
               className={cn(
-                "relative flex w-full items-start gap-4 px-3 py-2.5 text-left text-ink transition-colors duration-300 ease-(--ease-fade) max-md:min-h-11",
+                "relative flex w-full items-start gap-4 px-3 py-2.5 text-left md:py-[0.9375rem] text-ink transition-colors duration-300 ease-(--ease-fade) max-md:min-h-11",
                 "focus-visible:-outline-offset-2",
                 monoRow,
                 "hover:bg-ink/[0.04]",

@@ -183,6 +183,26 @@
   letter-spacing: 0;
 }
 
+/* [bleed] Above --frame-max (1660) the paper runs on past the frame. `--gutter` is that extra
+ * width on each side (0 up to 1660). It is measured in cqw, so it needs a full-width size
+ * container: every <Section> and the footer are one. */
+:root {
+  --gutter: max(0px, calc((100cqw - var(--frame-max)) / 2));
+}
+
+/* [bleed] A cloud plate that meets the frame edge at 1440 carries on to the viewport edge above
+ * 1660 instead of stopping in the middle of the paper: it keeps its height (--bh) and widens by
+ * the gutter, cropped from the left. `--bw` is its width at the frame's full size. */
+@utility plate-bleed {
+  @media (width > 1660px) {
+    width: calc(var(--bw) + var(--gutter)) !important;
+    height: var(--bh) !important;
+    margin-right: calc(-1 * var(--gutter));
+    object-fit: cover;
+    object-position: left center;
+  }
+}
+
 /* Content container: 1440 frame, content inset from its edges */
 @utility frame {
   position: relative;

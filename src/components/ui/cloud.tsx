@@ -12,6 +12,8 @@ type CloudProps = {
   style?: CSSProperties;
   /** Scroll-reveal attributes (see `reveal()` in lib/motion). */
   "data-reveal"?: string;
+  /** [drift] Scroll drift in px (see ScrollDrift); negative lags behind the page, like a far layer. */
+  "data-drift"?: number;
 };
 
 /** Decorative halftone cloud plate ("Cloud · …" frames in Figma). */

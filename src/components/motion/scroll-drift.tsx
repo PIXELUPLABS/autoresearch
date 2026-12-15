@@ -9,6 +9,11 @@ import { useEffect } from "react";
  * its top travels to the top of the viewport. Different amounts per column
  * make the columns travel at different speeds and close up as they rise.
  *
+ * [drift] Also used beyond the card grids: blocks that should feel like they
+ * sit on their own layer (the proof list, the terminal, the pathway card, the
+ * right-hand steps) drift up a little faster than the page, and the cloud
+ * plates use negative amounts, so they lag behind it like a far layer.
+ *
  * From 1024px up only (where the cards are staggered), and only when the
  * motion boot script set `data-motion` (off under reduced motion). Mounted
  * next to the elements it drives.

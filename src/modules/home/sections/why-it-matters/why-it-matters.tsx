@@ -198,6 +198,8 @@ const dagLabels: Label[] = [
 type Barrier = {
   n: string;
   title: string;
+  /** Index tag, e.g. SPEC in "[01 / SPEC]". */
+  tag: string;
   body: string;
   figureLabel: string;
   tile: ReactNode;
@@ -213,6 +215,7 @@ const DRIFT = [60, 160, 260];
 const barriers: Barrier[] = [
   {
     n: "01",
+    tag: "SPEC",
     title: "No one has a complete spec",
     body: "Classic verification needs one complete specification before you can prove anything. Real software is thousands of libraries with moving requirements. We build compositional specs grounded in institution theory: partial specs that fit together across modules, like overlapping charts in an atlas.",
     figureLabel:
@@ -235,6 +238,7 @@ const barriers: Barrier[] = [
   },
   {
     n: "02",
+    tag: "COMPILER",
     title: "Compilers and binaries break source assumptions",
     body: "Proving a simplified model of C or Rust still means trusting the compiler, linker, and toolchain. We verify compiled x86-64 ELF and WebAssembly binaries directly, lifting machine code into SSA IR, so the theorem covers the exact bytes that run.",
     figureLabel:
@@ -251,6 +255,7 @@ const barriers: Barrier[] = [
   },
   {
     n: "03",
+    tag: "REUSE",
     title: "Every verification project starts from zero",
     body: "A proof in Lean, Coq/Rocq, Isabelle, or HOL stays trapped in one repo and breaks when a dependency changes. We are building category.wiki, a content-addressed home for specs and proofs, so a library is verified once and composed everywhere.",
     figureLabel:
@@ -280,22 +285,26 @@ export function WhyItMatters() {
             lead hangs from its top: one card wide, it wraps a line longer than in
             Figma, and that line sits beside the third card's stagger instead of
             pushing the cards down. */}
-        <div className="relative mt-[1.625rem] flex flex-col gap-6 lg:min-h-[162px] lg:flex-row lg:items-start lg:justify-between lg:gap-12">
-          <h2
-            id="why-it-matters-title"
-            className="text-headline-l max-w-[40rem] text-ink"
-            {...reveal("rise", 80)}
-          >
-            Why verification breaks at real software scale.
-          </h2>
-          <p
-            className="text-lead max-w-[24rem] text-ink-muted lg:absolute lg:top-3 lg:right-0 lg:w-[29.3333%] lg:max-w-none"
-            {...reveal("rise", 160)}
-          >
-            AI now writes code and finds exploits faster than people can read or
-            patch them. When plausible code is cheap, proving what is true
-            becomes the bottleneck.
-          </p>
+        {/* [align] The lead now sits on the heading's last baseline (items-end, mb-1); the 162px
+            stays as the row's minimum so the cards keep their place. */}
+        <div className="mt-[1.625rem] lg:min-h-[162px]">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+            <h2
+              id="why-it-matters-title"
+              className="text-headline-l max-w-[40rem] text-ink"
+              {...reveal("rise", 80)}
+            >
+              Why verification breaks at real software scale.
+            </h2>
+            <p
+              className="text-lead max-w-[24rem] text-ink-muted lg:mb-[0.15625rem] xl:mb-1 lg:w-[29.3333%] lg:max-w-none lg:shrink-0"
+              {...reveal("rise", 160)}
+            >
+              AI now writes code and finds exploits faster than people can read
+              or patch them. When plausible code is cheap, proving what is true
+              becomes the bottleneck.
+            </p>
+          </div>
         </div>
 
         {/* ── Barrier columns ────────────────────────────────── */}
@@ -308,6 +317,7 @@ export function WhyItMatters() {
                 b.offset,
               )}
               {...reveal("rise", i * 120)}
+              data-redraw
             >
               {/* Drifts up into place as it scrolls (ScrollDrift): 60 / 160 / 260px, keeping the stagger. */}
               <div
@@ -331,20 +341,28 @@ export function WhyItMatters() {
                     {b.title}
                   </h3>
                   <p className="text-body text-ink-muted">{b.body}</p>
+                  {/* [index] Below 1024 the columns stack, so each point carries its own index tag
+                      (the index list after the columns read as stray there) */}
+                  <p className="mt-1 text-micro text-ink-subtle lg:hidden">
+                    [{b.n} / {b.tag}]
+                  </p>
                 </div>
               </div>
             </li>
           ))}
         </ol>
 
-        {/* ── Index ──────────────────────────────────────────── */}
+        {/* ── Index (from 1024; below that each point carries its tag) ── */}
         <ul
-          className="mt-14 flex flex-col gap-[3px] text-micro text-ink-subtle lg:mt-1"
+          aria-hidden
+          className="mt-1 hidden flex-col gap-[3px] text-micro text-ink-subtle lg:flex"
           {...reveal("fade")}
         >
-          <li>[01 / SPEC]</li>
-          <li>[02 / COMPILER]</li>
-          <li>[03 / REUSE]</li>
+          {barriers.map((b) => (
+            <li key={b.n}>
+              [{b.n} / {b.tag}]
+            </li>
+          ))}
         </ul>
       </div>
     </Section>

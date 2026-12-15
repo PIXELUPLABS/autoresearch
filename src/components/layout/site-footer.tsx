@@ -32,16 +32,19 @@ const LEGAL = siteConfig.links.legal;
 
 export function SiteFooter() {
   return (
-    <footer className="relative isolate overflow-clip">
+    <footer className="@container relative isolate overflow-clip">
+      {/* [bleed] A size container for --gutter: above 1660 the lime band, the ink panel's edges and
+          the cloud strip widen with the gutter so they still meet the frame lines (they stayed 96px
+          wide at the viewport edges, out of line with everything above). */}
       <PaperGround />
 
       {/* Lime band · left viewport edge */}
-      <div aria-hidden className="absolute inset-y-0 left-0 w-(--frame-inset) bg-lime" />
+      <div aria-hidden className="absolute inset-y-0 left-0 w-[calc(var(--frame-inset)+var(--gutter))] bg-lime" />
 
       {/* Ink panel · between the two bands */}
       <div
         aria-hidden
-        className="absolute inset-y-0 left-(--frame-inset) right-0 bg-ink md:right-(--frame-inset)"
+        className="absolute inset-y-0 right-0 left-[calc(var(--frame-inset)+var(--gutter))] bg-ink md:right-[calc(var(--frame-inset)+var(--gutter))]"
       />
 
       {/* Cloud strip · right viewport edge (stepped notch shows the paper) */}
@@ -50,7 +53,7 @@ export function SiteFooter() {
         alt=""
         aria-hidden
         sizes="96px"
-        className="pointer-events-none absolute inset-y-0 right-0 hidden h-full w-(--frame-inset) object-cover object-left select-none md:block"
+        className="pointer-events-none absolute inset-y-0 right-0 hidden h-full w-[calc(var(--frame-inset)+var(--gutter))] object-cover object-left select-none md:block"
       />
 
       {/* Right edge on the content edge, like every section (left: 24px inside the ink panel) */}

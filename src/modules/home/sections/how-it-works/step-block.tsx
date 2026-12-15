@@ -33,9 +33,20 @@ export function StepBlock({ step, tone, idPrefix, className, style, reveal }: St
         {step.rows.map((row) => (
           <div
             key={row.key}
-            className={cn("flex items-start gap-3 border-t py-2.5", onInk ? "border-white/20" : "border-ink/16")}
+            // [hover] a row's rule and key darken under the pointer
+            className={cn(
+              "group/row flex items-start gap-3 border-t py-2.5 transition-colors duration-300 ease-(--ease-fade)",
+              onInk ? "border-white/20 hover:border-white/60" : "border-ink/16 hover:border-ink/60",
+            )}
           >
-            <dt className={cn("w-16 shrink-0 pt-[0.3125rem] text-micro", onInk ? "text-white/55" : "text-ink-subtle")}>{row.key}</dt>
+            <dt
+              className={cn(
+                "w-16 shrink-0 pt-[0.3125rem] text-micro transition-colors duration-300 ease-(--ease-fade)",
+                onInk ? "text-white/55 group-hover/row:text-white" : "text-ink-subtle group-hover/row:text-ink",
+              )}
+            >
+              {row.key}
+            </dt>
             <dd className={cn("min-w-0 flex-1 text-small", onInk ? "text-mist" : "text-ink-muted")}>{row.text}</dd>
           </div>
         ))}

@@ -82,6 +82,11 @@
     background-position: 12.5px 0;
   }
 }
+@keyframes ar-march-y {
+  to {
+    background-position: 0 12.5px;
+  }
+}
 @keyframes ar-spine {
   from {
     clip-path: inset(0 0 100% 0);
@@ -250,6 +255,9 @@ html[data-motion] [data-draw][data-inview] path:not([pathLength]) {
   }
   .ar-march {
     animation: ar-march 1.6s linear infinite;
+  }
+  .ar-march-y {
+    animation: ar-march-y 1.6s linear infinite;
   }
   .ar-panel {
     animation:

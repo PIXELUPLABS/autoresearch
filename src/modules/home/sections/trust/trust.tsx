@@ -46,7 +46,8 @@ export function Trust() {
           src={cloudEdge}
           width={336}
           height={192}
-          className="absolute right-0 hidden h-auto w-[23.333cqw] mix-blend-darken lg:top-[160px] lg:block"
+          data-drift={-50}
+          className="plate-bleed absolute right-0 hidden h-auto w-[23.333cqw] mix-blend-darken [--bh:221.3px] [--bw:387.3px] [--gutter:max(0px,calc((100vw-100cqw)/2))] lg:top-[160px] lg:block"
         />
 
         {/* ── Ink panel · stepped ─────────────────────────────── */}
@@ -72,10 +73,11 @@ export function Trust() {
                 <li
                   key={pillar.title}
                   {...reveal("rise", i * 100)}
-                  className="flex flex-col gap-2 border-t border-white/20 pt-[1.125rem] pb-5 md:flex-row md:gap-6 lg:flex-col lg:gap-2 xl:flex-row xl:gap-6"
+                  className="group/pillar flex flex-col gap-2 border-t border-white/20 pt-[1.125rem] pb-5 md:flex-row md:gap-6 lg:flex-col lg:gap-2 xl:flex-row xl:gap-6"
                 >
                   <div className="flex shrink-0 gap-2.5 md:w-[232px]">
-                    <span aria-hidden className="mt-[0.4375rem] size-2 shrink-0 bg-white" />
+                    {/* [hover] the bullet lights up lime under the pointer */}
+                    <span aria-hidden className="mt-[0.4375rem] size-2 shrink-0 bg-white transition-colors duration-300 ease-(--ease-fade) group-hover/pillar:bg-lime" />
                     <h3 className="text-body-strong text-white">{pillar.title}</h3>
                   </div>
                   <p className="text-small text-mist max-md:pl-[1.125rem] lg:max-xl:pl-[1.125rem]">{pillar.body}</p>
@@ -103,7 +105,10 @@ export function Trust() {
             height={192}
             className="absolute top-6 right-0 h-auto w-[200px] md:top-8 md:w-[280px] lg:hidden"
           />
-          <Terminal className="relative w-full max-w-[27.5rem] md:min-h-[312px] lg:max-w-none lg:absolute lg:top-[400px] lg:right-(--content-inset) lg:w-[calc((100cqw-2*var(--content-inset))*0.47)]" />
+          {/* [drift] The terminal rides a little ahead of the ink panel as the page scrolls */}
+          <div data-drift={110} className="lg:absolute lg:top-[400px] lg:right-(--content-inset) lg:w-[calc((100cqw-2*var(--content-inset))*0.47)]">
+            <Terminal className="relative w-full max-w-[27.5rem] md:min-h-[312px] lg:max-w-none" />
+          </div>
         </div>
       </div>
     </Section>
