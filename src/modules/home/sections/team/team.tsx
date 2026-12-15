@@ -113,7 +113,7 @@ function PersonCard({ person, index }: { person: Person; index: number }) {
         <div className="flex flex-col items-start">
           <h3 className="text-headline-s text-white/95">{person.name}</h3>
           <p className="mt-2 text-micro text-white/55">{person.role}</p>
-          <p className="mt-[18px] text-small text-mist">{person.bio}</p>
+          <p className="mt-[1.125rem] text-small text-mist">{person.bio}</p>
           <TextLink
             href={person.href}
             className="relative mt-5 text-white before:absolute before:inset-x-0 before:-inset-y-[15px] before:content-['']"
@@ -129,7 +129,7 @@ function PersonCard({ person, index }: { person: Person; index: number }) {
 export function Team() {
   return (
     <Section id="team" labelledBy="team-title">
-      <div className="frame pt-(--section-pad) pb-14 lg:pb-[52px]">
+      <div className="frame pt-(--section-pad) pb-14 lg:pb-[3.25rem]">
         {/* Cloud · edge (3114:4002): 256 × 192 at x 1184, y 248 */}
         <Cloud
           src={cloudEdge}
@@ -141,7 +141,7 @@ export function Team() {
         {/* ── Header ─────────────────────────────────────────── */}
         {/* Header keeps Figma's 220px from 1024 (the heading is two lines now, not three), so the cards and the cloud stay where Figma has them */}
         <div className="content flex flex-col gap-6 lg:min-h-[220px] lg:flex-row lg:items-start lg:justify-between lg:gap-12">
-          <div className="flex flex-col gap-[26px]">
+          <div className="flex flex-col gap-[1.625rem]">
             <RunningHead className="text-ink-subtle" {...reveal("fade")}>
               Autoresearch / team / 004
             </RunningHead>
@@ -151,7 +151,7 @@ export function Team() {
             <Heading
               id="team-title"
               size="l"
-              className="max-w-[760px] text-ink lg:max-w-none lg:text-wrap lg:text-[min(56px,3.89vw)] lg:leading-[1.0715]"
+              className="max-w-[47.5rem] text-ink lg:max-w-none lg:text-wrap lg:text-[min(56px,3.89vw)] lg:leading-[1.0715]"
               {...reveal("rise", 80)}
             >
               Built by formal methods researchers{" "}
@@ -160,7 +160,7 @@ export function Team() {
             </Heading>
           </div>
           <p
-            className="text-lead max-w-[384px] text-ink-muted lg:mt-[52px] lg:w-[29.3333%] lg:max-w-none lg:shrink-0"
+            className="text-lead max-w-[24rem] text-ink-muted lg:mt-[3.25rem] lg:w-[29.3333%] lg:max-w-none lg:shrink-0"
             {...reveal("rise", 160)}
           >
             We combine formal verification research, category-theoretic compiler
@@ -169,7 +169,7 @@ export function Team() {
         </div>
 
         {/* ── People ─────────────────────────────────────────── */}
-        <div className="content mt-12 lg:mt-[52px]">
+        <div className="content mt-12 lg:mt-[3.25rem]">
           <div className="@container relative">
             <ul className="relative isolate grid items-start gap-x-8 gap-y-12 md:grid-cols-2 md:gap-x-[6%] lg:grid-cols-3 lg:gap-x-[calc(100cqw*72/1200)]">
               {people.map((person, i) => (

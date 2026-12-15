@@ -27,7 +27,7 @@ export function StepBlock({ step, tone, idPrefix, className, style, reveal }: St
         {step.title}
       </h3>
       {step.tag && (
-        <p className="self-start border border-dashed border-white/70 px-2 py-[5px] text-micro text-white/90">{step.tag}</p>
+        <p className="self-start border border-dashed border-white/70 px-2 py-[0.3125rem] text-micro text-white/90">{step.tag}</p>
       )}
       <dl className="flex flex-col pt-1.5">
         {step.rows.map((row) => (
@@ -35,7 +35,7 @@ export function StepBlock({ step, tone, idPrefix, className, style, reveal }: St
             key={row.key}
             className={cn("flex items-start gap-3 border-t py-2.5", onInk ? "border-white/20" : "border-ink/16")}
           >
-            <dt className={cn("w-16 shrink-0 pt-[5px] text-micro", onInk ? "text-white/55" : "text-ink-subtle")}>{row.key}</dt>
+            <dt className={cn("w-16 shrink-0 pt-[0.3125rem] text-micro", onInk ? "text-white/55" : "text-ink-subtle")}>{row.key}</dt>
             <dd className={cn("min-w-0 flex-1 text-small", onInk ? "text-mist" : "text-ink-muted")}>{row.text}</dd>
           </div>
         ))}

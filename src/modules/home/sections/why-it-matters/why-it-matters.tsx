@@ -270,7 +270,7 @@ const barriers: Barrier[] = [
 export function WhyItMatters() {
   return (
     <Section id="why-it-matters" labelledBy="why-it-matters-title">
-      <div className="content pt-(--section-pad) pb-14 lg:pb-[59px]">
+      <div className="content pt-(--section-pad) pb-14 lg:pb-[3.6875rem]">
         <RunningHead className="text-ink-subtle" {...reveal("fade")}>
           Autoresearch / why it matters / 001
         </RunningHead>
@@ -280,16 +280,16 @@ export function WhyItMatters() {
             lead hangs from its top: one card wide, it wraps a line longer than in
             Figma, and that line sits beside the third card's stagger instead of
             pushing the cards down. */}
-        <div className="relative mt-[26px] flex flex-col gap-6 lg:min-h-[162px] lg:flex-row lg:items-start lg:justify-between lg:gap-12">
+        <div className="relative mt-[1.625rem] flex flex-col gap-6 lg:min-h-[162px] lg:flex-row lg:items-start lg:justify-between lg:gap-12">
           <h2
             id="why-it-matters-title"
-            className="text-headline-l max-w-[640px] text-ink"
+            className="text-headline-l max-w-[40rem] text-ink"
             {...reveal("rise", 80)}
           >
             Why verification breaks at real software scale.
           </h2>
           <p
-            className="text-lead max-w-[384px] text-ink-muted lg:absolute lg:top-3 lg:right-0 lg:w-[29.3333%] lg:max-w-none"
+            className="text-lead max-w-[24rem] text-ink-muted lg:absolute lg:top-3 lg:right-0 lg:w-[29.3333%] lg:max-w-none"
             {...reveal("rise", 160)}
           >
             AI now writes code and finds exploits faster than people can read or
@@ -304,7 +304,7 @@ export function WhyItMatters() {
             <li
               key={b.n}
               className={cn(
-                "group/barrier max-w-[480px] md:max-w-none",
+                "group/barrier max-w-[30rem] md:max-w-none",
                 b.offset,
               )}
               {...reveal("rise", i * 120)}

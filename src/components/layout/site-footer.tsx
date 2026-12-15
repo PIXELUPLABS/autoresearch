@@ -56,18 +56,18 @@ export function SiteFooter() {
       <div className="frame relative pr-6 pl-[calc(var(--frame-inset)+24px)] md:pr-(--content-inset)">
         <div className="flex flex-col gap-10 pt-10 pb-12 md:flex-row md:items-start md:justify-between md:gap-12 lg:min-h-[276px] lg:pb-0">
           <div className="flex min-w-0 flex-col items-start">
-            <p {...reveal("wipe")} className="inline-flex bg-lime leading-none px-[0.43em] py-[0.215em] text-[32px] md:text-[34px] lg:text-[53.129px]">
+            <p {...reveal("wipe")} className="inline-flex bg-lime leading-none px-[0.43em] py-[0.215em] text-[2rem] md:text-[2.125rem] lg:text-[3.3206rem]">
               <span className="font-wordmark leading-none font-semibold tracking-[-0.04em] whitespace-nowrap text-black/80">
                 [ Autoresearch, Inc. ]
               </span>
             </p>
-            <p className="mt-6 max-w-[420px] font-sans text-[15px] leading-[1.4] tracking-[-0.005em] text-mist lg:mt-[34px]" {...reveal("rise", 150)}>
+            <p className="mt-6 max-w-[26.25rem] font-sans text-[0.9375rem] leading-[1.4] tracking-[-0.005em] text-mist lg:mt-[2.125rem]" {...reveal("rise", 150)}>
               AI agent swarms and machine-checked Lean 4 proofs for real compiled software. Open-source proofs in
               Silmaril; building category.wiki.
             </p>
           </div>
 
-          <nav aria-label="Footer" className="w-full shrink-0 bg-paper px-6 py-[22px] md:w-[280px] lg:w-[304px]" {...reveal("rise", 220)}>
+          <nav aria-label="Footer" className="w-full shrink-0 bg-paper px-6 py-[1.375rem] md:w-[280px] lg:w-[304px]" {...reveal("rise", 220)}>
             <div className="flex gap-16">
               {MENU.map((col, i) => (
                 <ul key={i} className="flex flex-col gap-3.5 max-md:gap-0">
@@ -76,7 +76,7 @@ export function SiteFooter() {
                       <Link
                         data-shuffle
                         href={item.href}
-                        className="block font-mono text-[12px] leading-[14px] tracking-[0.06em] text-ink uppercase max-md:py-[15px]"
+                        className="block font-mono text-[0.75rem] leading-[0.875rem] tracking-[0.06em] text-ink uppercase max-md:py-[0.9375rem]"
                       >
                         <ShuffleText>{item.label}</ShuffleText>
                       </Link>
@@ -90,7 +90,7 @@ export function SiteFooter() {
 
         <div className="h-px bg-white/12" />
 
-        <div className="flex flex-col gap-4 pt-[21px] pb-[29px] font-mono text-[11px] leading-[13px] tracking-[0.06em] text-white/80 uppercase md:flex-row md:items-start md:justify-between">
+        <div className="flex flex-col gap-4 pt-[1.3125rem] pb-[1.8125rem] font-mono text-[0.6875rem] leading-[0.8125rem] tracking-[0.06em] text-white/80 uppercase md:flex-row md:items-start md:justify-between">
           <ul className="flex flex-wrap items-center">
             {LEGAL.map((label, i) => (
               <li key={label} className="flex items-center">

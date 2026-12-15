@@ -10,7 +10,7 @@ const ROWS = [
   { n: "03", key: "Job seekers", text: "Join the research lab" },
 ];
 
-const monoRow = "font-mono text-[12px] leading-[14px] font-medium tracking-[0.02em] uppercase";
+const monoRow = "font-mono text-[0.75rem] leading-[0.875rem] font-medium tracking-[0.02em] uppercase";
 
 /**
  * The "three ways in" list (Figma v2 3245:805: plain rows, no selected

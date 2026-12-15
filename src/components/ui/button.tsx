@@ -9,7 +9,7 @@ type Variant = "primary" | "lime" | "outline-paper";
 const variants: Record<Variant, { box: string; mark: "ink" | "lime" | "paper" }> = {
   /** Figma "Button · primary": ink fill, paper text, lime mark, 20/15 padding */
   primary: {
-    box: "bg-ink text-paper px-5 py-[15px] tracking-[0.05em]",
+    box: "bg-ink text-paper px-5 py-[0.9375rem] tracking-[0.05em]",
     mark: "lime",
   },
   /** Figma header "CTA · Inspect Silmaril on GitHub": lime fill, 56px tall */
@@ -19,7 +19,7 @@ const variants: Record<Variant, { box: string; mark: "ink" | "lime" | "paper" }>
   },
   /** Paper outline on ink panels */
   "outline-paper": {
-    box: "border border-paper/60 text-paper px-5 py-[14px] tracking-[0.05em]",
+    box: "border border-paper/60 text-paper px-5 py-[0.875rem] tracking-[0.05em]",
     mark: "lime",
   },
 };
@@ -34,7 +34,7 @@ export function ButtonLink({ variant = "primary", showMark = true, className, ch
       data-shuffle
       {...props}
       className={cn(
-        "group/button inline-flex items-center gap-3 font-mono text-[12px] leading-[14px] uppercase whitespace-nowrap transition-[translate] duration-250 ease-(--ease-out) active:translate-y-px active:duration-100",
+        "group/button inline-flex items-center gap-3 font-mono text-[0.75rem] leading-[0.875rem] uppercase whitespace-nowrap transition-[translate] duration-250 ease-(--ease-out) active:translate-y-px active:duration-100",
         v.box,
         className,
       )}

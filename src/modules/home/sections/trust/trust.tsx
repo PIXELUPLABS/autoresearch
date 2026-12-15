@@ -60,33 +60,33 @@ export function Trust() {
           {/* step: 128 wide, 64 from the top, 128 from the bottom */}
           <div aria-hidden className="absolute top-16 bottom-32 left-full hidden w-[calc((100cqw-2*var(--content-inset))*0.176667)] bg-ink lg:block" />
 
-          <div className="relative flex flex-col pt-14 pb-14 pl-(--content-inset) pr-(--content-inset) md:pb-16 lg:pr-0 lg:pb-[157px]">
+          <div className="relative flex flex-col pt-14 pb-14 pl-(--content-inset) pr-(--content-inset) md:pb-16 lg:pr-0 lg:pb-[9.8125rem]">
             <RunningHead className="text-white/55" {...reveal("fade")}>Autoresearch / trust &amp; open science / 005</RunningHead>
             {/* Headline L (56), as in the other sections; from 1280 its box keeps the old 152px so the pillars still line up with the terminal's top */}
-            <Heading id="trust-title" size="l" className="mt-[30px] max-w-[640px] text-white/95 xl:min-h-[152px]" {...reveal("rise", 80)}>
+            <Heading id="trust-title" size="l" className="mt-[1.875rem] max-w-[40rem] text-white/95 xl:min-h-[152px]" {...reveal("rise", 80)}>
               Verify our claims without trusting us.
             </Heading>
 
-            <ul className="mt-12 flex flex-col lg:mt-[51px] lg:w-[calc((100cqw-2*var(--content-inset))*0.47)]">
+            <ul className="mt-12 flex flex-col lg:mt-[3.1875rem] lg:w-[calc((100cqw-2*var(--content-inset))*0.47)]">
               {pillars.map((pillar, i) => (
                 <li
                   key={pillar.title}
                   {...reveal("rise", i * 100)}
-                  className="flex flex-col gap-2 border-t border-white/20 pt-[18px] pb-5 md:flex-row md:gap-6 lg:flex-col lg:gap-2 xl:flex-row xl:gap-6"
+                  className="flex flex-col gap-2 border-t border-white/20 pt-[1.125rem] pb-5 md:flex-row md:gap-6 lg:flex-col lg:gap-2 xl:flex-row xl:gap-6"
                 >
                   <div className="flex shrink-0 gap-2.5 md:w-[232px]">
-                    <span aria-hidden className="mt-[7px] size-2 shrink-0 bg-white" />
+                    <span aria-hidden className="mt-[0.4375rem] size-2 shrink-0 bg-white" />
                     <h3 className="text-body-strong text-white">{pillar.title}</h3>
                   </div>
-                  <p className="text-small text-mist max-md:pl-[18px] lg:max-xl:pl-[18px]">{pillar.body}</p>
+                  <p className="text-small text-mist max-md:pl-[1.125rem] lg:max-xl:pl-[1.125rem]">{pillar.body}</p>
                 </li>
               ))}
             </ul>
 
-            <ul className="mt-4 flex flex-wrap gap-x-7 lg:mt-[29px]">
+            <ul className="mt-4 flex flex-wrap gap-x-7 lg:mt-[1.8125rem]">
               {repositories.map((repo) => (
                 <li key={repo.label}>
-                  <TextLink href={repo.href} className="block py-[15px] text-white lg:py-0">
+                  <TextLink href={repo.href} className="block py-[0.9375rem] text-white lg:py-0">
                     {repo.label}
                   </TextLink>
                 </li>
@@ -103,7 +103,7 @@ export function Trust() {
             height={192}
             className="absolute top-6 right-0 h-auto w-[200px] md:top-8 md:w-[280px] lg:hidden"
           />
-          <Terminal className="relative w-full max-w-[440px] md:min-h-[312px] lg:max-w-none lg:absolute lg:top-[400px] lg:right-(--content-inset) lg:w-[calc((100cqw-2*var(--content-inset))*0.47)]" />
+          <Terminal className="relative w-full max-w-[27.5rem] md:min-h-[312px] lg:max-w-none lg:absolute lg:top-[400px] lg:right-(--content-inset) lg:w-[calc((100cqw-2*var(--content-inset))*0.47)]" />
         </div>
       </div>
     </Section>
