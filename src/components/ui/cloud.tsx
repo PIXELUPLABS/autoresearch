@@ -14,6 +14,8 @@ type CloudProps = {
   "data-reveal"?: string;
   /** [drift] Scroll drift in px (see ScrollDrift); negative lags behind the page, like a far layer. */
   "data-drift"?: number;
+  /** [drift] Sideways scroll drift in px: positive starts further right, negative further left. */
+  "data-drift-x"?: number;
 };
 
 /** Decorative halftone cloud plate ("Cloud · …" frames in Figma). */

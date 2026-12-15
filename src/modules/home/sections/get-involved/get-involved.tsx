@@ -53,7 +53,7 @@ export function GetInvolved() {
             src={cloudCardCorner}
             width={312}
             height={256}
-            data-drift={-40}
+            data-drift-x={70}
             className="plate-bleed absolute -top-10 right-[calc(-1*var(--content-inset))] h-auto w-[200px] [--bh:256px] [--bw:312px] md:-top-16 md:w-[312px] lg:top-0"
           />
           {/* [drift] The card rides ahead of its cloud plate as the page scrolls */}

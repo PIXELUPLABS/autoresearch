@@ -12,7 +12,9 @@ import { useEffect } from "react";
  * [drift] Also used beyond the card grids: blocks that should feel like they
  * sit on their own layer (the proof list, the terminal, the pathway card, the
  * right-hand steps) drift up a little faster than the page, and the cloud
- * plates use negative amounts, so they lag behind it like a far layer.
+ * plates at the frame edges drift sideways instead (`data-drift-x`): they sit
+ * that many px further out and slide in to their place, so they never move
+ * over the text beside them (vertical drift put the team cloud over the lead).
  *
  * From 1024px up only (where the cards are staggered), and only when the
  * motion boot script set `data-motion` (off under reduced motion). Mounted
@@ -21,7 +23,7 @@ import { useEffect } from "react";
 export function ScrollDrift() {
   useEffect(() => {
     if (!document.documentElement.hasAttribute("data-motion")) return;
-    const els = [...document.querySelectorAll<HTMLElement>("[data-drift]")];
+    const els = [...document.querySelectorAll<HTMLElement>("[data-drift],[data-drift-x]")];
     if (!els.length) return;
     const wide = window.matchMedia("(min-width: 1024px)");
 
@@ -36,12 +38,14 @@ export function ScrollDrift() {
           offsets.set(el, 0);
           continue;
         }
-        const amount = Number(el.dataset.drift) || 0;
-        // Its top as laid out, without the drift it currently has
-        const top = el.getBoundingClientRect().top - (offsets.get(el) ?? 0);
+        const sideways = el.dataset.driftX !== undefined;
+        const amount = Number(sideways ? el.dataset.driftX : el.dataset.drift) || 0;
+        // Its top as laid out, without the (vertical) drift it currently has
+        const top = el.getBoundingClientRect().top - (sideways ? 0 : (offsets.get(el) ?? 0));
         const offset = amount * Math.min(1, Math.max(0, top / vh));
         if (offset !== offsets.get(el)) {
-          el.style.transform = offset ? `translate3d(0, ${offset.toFixed(2)}px, 0)` : "";
+          const px = offset.toFixed(2);
+          el.style.transform = offset ? (sideways ? `translate3d(${px}px, 0, 0)` : `translate3d(0, ${px}px, 0)`) : "";
           offsets.set(el, offset);
         }
       }
