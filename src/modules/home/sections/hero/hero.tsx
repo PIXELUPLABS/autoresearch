@@ -62,7 +62,7 @@ export function Hero() {
             their specs on every possible input.
           </p>
           <div className="ar-intro flex flex-col items-start gap-5" style={delay(340)}>
-            <ButtonLink href={siteConfig.links.github} className="max-sm:w-full max-sm:justify-between">
+            <ButtonLink href={siteConfig.links.silmaril} className="max-sm:w-full max-sm:justify-between">
               Inspect the Lean 4 proofs on GitHub
             </ButtonLink>
             <TextLink href="#how-it-works">Read how our verification stack works</TextLink>

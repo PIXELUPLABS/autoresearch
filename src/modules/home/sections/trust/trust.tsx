@@ -33,8 +33,8 @@ const pillars = [
 ];
 
 const repositories = [
-  { label: "Silmaril on GitHub", href: "https://github.com/hiloopai/silmaril-lean" },
-  { label: "piloop on GitHub", href: siteConfig.links.github },
+  { label: "Silmaril on GitHub", href: siteConfig.links.silmaril },
+  { label: "piloop on GitHub", href: siteConfig.links.piloop },
 ];
 
 export function Trust() {

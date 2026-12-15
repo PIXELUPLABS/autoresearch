@@ -85,7 +85,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden lg:block">
-          <ButtonLink variant="lime" href={siteConfig.links.github}>
+          <ButtonLink variant="lime" href={siteConfig.links.silmaril}>
             Inspect Silmaril on GitHub
           </ButtonLink>
         </div>
@@ -126,7 +126,7 @@ export function SiteHeader() {
               </li>
             ))}
           </ul>
-          <ButtonLink variant="lime" href={siteConfig.links.github} className="ar-intro w-full justify-between [--dur:0.7s]" style={delay(280)}>
+          <ButtonLink variant="lime" href={siteConfig.links.silmaril} className="ar-intro w-full justify-between [--dur:0.7s]" style={delay(280)}>
             Inspect Silmaril on GitHub
           </ButtonLink>
         </nav>

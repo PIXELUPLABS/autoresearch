@@ -11,6 +11,7 @@ import {
 } from "react";
 import { ShuffleText } from "@/components/ui/shuffle-text";
 import { cn } from "@/lib/cn";
+import { siteConfig } from "@/config/site";
 import { usePathway } from "./pathway-context";
 import {
   Arrow,
@@ -248,7 +249,7 @@ export function PathwayCard({ className, ...rest }: PathwayCardProps) {
                 {p.key === "collaborators" ? (
                   <a
                     data-shuffle
-                    href="mailto:founders@autoresearch.inc"
+                    href={siteConfig.links.email}
                     className={ctaClass}
                   >
                     <ShuffleText>Email founders@autoresearch.inc</ShuffleText>
@@ -258,8 +259,7 @@ export function PathwayCard({ className, ...rest }: PathwayCardProps) {
                     />
                   </a>
                 ) : (
-                  /* TODO: careers URL not supplied yet. */
-                  <Link data-shuffle href="#" className={ctaClass}>
+                  <Link data-shuffle href={siteConfig.links.careers} className={ctaClass}>
                     <ShuffleText>See open technical roles</ShuffleText>
                     <Arrow
                       size={18}

@@ -6,6 +6,7 @@ import { RunningHead } from "@/components/ui/running-head";
 import { TextLink } from "@/components/ui/text-link";
 import { cn } from "@/lib/cn";
 import { reveal } from "@/lib/motion";
+import { siteConfig } from "@/config/site";
 import cloudEdge from "./assets/cloud-edge.png";
 import portraitJad from "./assets/portrait-jad.png";
 import portraitKaran from "./assets/portrait-karan.png";
@@ -39,21 +40,21 @@ const people: Person[] = [
     role: "CEO, Co-founder",
     bio: "Leads strategy, research operations, and partnerships with frontier AI labs and security-critical engineering teams.",
     portrait: portraitKaran,
-    href: "#",
+    href: "https://www.linkedin.com/in/brarkaran/",
   },
   {
     name: "Thomas Boser",
     role: "CTO, Co-founder",
     bio: "Architects our verification compute platform, sandboxed agent-swarm infrastructure, and distributed storage systems.",
     portrait: portraitThomas,
-    href: "#",
+    href: "https://www.linkedin.com/in/tboser/",
   },
   {
     name: "Jad Ghalayini, PhD",
     role: "CSO, Co-founder",
     bio: "Cambridge PhD in formal methods and programming-language foundations (ICFP 2023: categorical SSA semantics, refinement types).",
     portrait: portraitJad,
-    href: "#",
+    href: "https://www.linkedin.com/in/jad-ghalayini/",
   },
 ];
 
@@ -116,9 +117,11 @@ function PersonCard({ person, index }: { person: Person; index: number }) {
           <p className="mt-[1.125rem] text-small text-mist">{person.bio}</p>
           <TextLink
             href={person.href}
+            target="_blank"
+            rel="noreferrer"
             className="relative mt-5 text-white before:absolute before:inset-x-0 before:-inset-y-[15px] before:content-['']"
           >
-            LinkedIn<span className="sr-only"> · {person.name}</span>
+            LinkedIn<span className="sr-only"> · {person.name} (opens in a new tab)</span>
           </TextLink>
         </div>
       </div>
@@ -176,7 +179,7 @@ export function Team() {
             </ul>
             {/* y 1172 = 828px below the first card's top at 1440 */}
             <TextLink
-              href="#get-involved"
+              href={siteConfig.links.about}
               className="relative mt-10 inline-block text-ink before:absolute before:inset-x-0 before:-inset-y-[15px] before:content-[''] lg:absolute lg:top-[calc(100cqw*828/1200)] lg:left-0 lg:mt-0"
             >
               Meet the team &amp; read our mission

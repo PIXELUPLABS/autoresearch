@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { siteConfig } from "@/config/site";
 import { ShuffleText } from "@/components/ui/shuffle-text";
 import { reveal } from "@/lib/motion";
 import { PaperGround } from "@/components/ui/paper-ground";
@@ -19,15 +20,15 @@ const MENU: Array<Array<{ label: string; href: string }>> = [
   [
     { label: "Research", href: "#how-it-works" },
     { label: "Proofs", href: "#proof" },
-    { label: "Blog", href: "#" },
+    { label: "Blog", href: siteConfig.links.blog },
   ],
   [
     { label: "About", href: "#team" },
-    { label: "Careers", href: "#get-involved" },
+    { label: "Careers", href: siteConfig.links.careers },
   ],
 ];
 
-const LEGAL = ["Security", "Privacy", "Terms", "Subprocessors"];
+const LEGAL = siteConfig.links.legal;
 
 export function SiteFooter() {
   return (
@@ -92,11 +93,10 @@ export function SiteFooter() {
 
         <div className="flex flex-col gap-4 pt-[1.3125rem] pb-[1.8125rem] font-mono text-[0.6875rem] leading-[0.8125rem] tracking-[0.06em] text-white/80 uppercase md:flex-row md:items-start md:justify-between">
           <ul className="flex flex-wrap items-center">
-            {LEGAL.map((label, i) => (
+            {LEGAL.map(({ label, href }, i) => (
               <li key={label} className="flex items-center">
                 {i > 0 && <span aria-hidden>&nbsp;·&nbsp;</span>}
-                {/* TODO: legal page URLs not supplied yet. */}
-                <Link href="#" className="transition-opacity duration-250 ease-(--ease-fade) hover:opacity-70 max-md:inline-block max-md:py-3">
+                <Link href={href} className="transition-opacity duration-250 ease-(--ease-fade) hover:opacity-70 max-md:inline-block max-md:py-3">
                   {label}
                 </Link>
               </li>
