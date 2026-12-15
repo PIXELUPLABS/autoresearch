@@ -16,8 +16,10 @@ const SELECTOR = "[data-reveal],[data-draw]";
  * jumps, restored scroll, fast flings) are marked too.
  * Mounted last in the page tree so it runs only after the page hydrated:
  * the attributes it adds would otherwise fail React's hydration check.
- * Also normalises the stroke-only paths inside `[data-draw]` figures to
- * `pathLength="1"` so CSS can draw them in.
+ * Also gives every stroked path inside a `[data-draw]` figure
+ * `pathLength="1"` so CSS can draw it in; [draw] a stroked path that is
+ * also filled (a box) gets `data-fill`, so its fill fades in after the
+ * outline (was: only stroke-only paths drew; boxes popped in).
  */
 export function MotionObserver() {
   useEffect(() => {
@@ -27,7 +29,10 @@ export function MotionObserver() {
 
     document.querySelectorAll<SVGPathElement>("[data-draw] path").forEach((path) => {
       const fill = path.getAttribute("fill");
-      if (path.getAttribute("stroke") && (!fill || fill === "none")) path.setAttribute("pathLength", "1");
+      const stroke = path.getAttribute("stroke") ?? path.closest("[stroke]")?.getAttribute("stroke");
+      if (!stroke || stroke === "none") return;
+      if (!path.hasAttribute("pathLength")) path.setAttribute("pathLength", "1");
+      if (fill && fill !== "none") path.setAttribute("data-fill", "");
     });
 
     const observers = new Map<string, IntersectionObserver>();

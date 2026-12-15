@@ -47,6 +47,12 @@
     stroke-dashoffset: 0;
   }
 }
+/* [draw] A box's fill arrives after its outline (no `to`: ends on the path's own fill-opacity) */
+@keyframes ar-fill {
+  from {
+    fill-opacity: 0;
+  }
+}
 @keyframes ar-pop {
   from {
     transform: scale(0.7);
@@ -117,12 +123,22 @@
     --rd: 2350ms;
     --dur: 1000ms;
   }
+  /* [draw] The lock's corner brackets draw around the core (was: scaled in from 1.35) */
+  .ar-hero-figure [data-part="lock"] {
+    --rd: 2100ms;
+    --dur: 700ms;
+  }
+  /* [draw] Candidates draw in: outlines, dashes and brackets are stroked along their
+     length, solid fills fade in once the outline is down. Was: popped in from 70%. */
   .ar-hero-figure [data-pop] {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation:
-      ar-pop 0.7s var(--ease-spring) var(--rd, 0ms) both,
-      ar-fade 0.35s var(--ease-fade) var(--rd, 0ms) both;
+    animation: ar-fade 0.35s var(--ease-fade) var(--rd, 0ms) both;
+  }
+  .ar-hero-figure [data-pop] [data-layer] path[pathLength] {
+    stroke-dasharray: 1;
+    animation: ar-draw 0.6s var(--ease-draw) var(--rd, 0ms) both;
+  }
+  .ar-hero-figure [data-pop] [data-layer] path[fill]:not([fill="none"]) {
+    animation: ar-fade 0.45s var(--ease-fade) calc(var(--rd, 0ms) + 350ms) both;
   }
   /* Searching candidates breathe */
   .ar-hero-figure [data-hatch] {
@@ -141,19 +157,9 @@
   html[data-motion] .ar-hero-figure svg[data-hero-figure]:not([data-live]) [data-out] path {
     stroke-dashoffset: 1;
   }
-  .ar-hero-figure [data-part="lock"] path {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation:
-      ar-lock 0.9s var(--ease-spring) 2100ms both,
-      ar-fade 0.4s var(--ease-fade) 2100ms both;
-  }
+  /* [draw] The core fades in inside the drawn lock (was: popped in from 70%) */
   .ar-hero-figure [data-part="core"] path {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation:
-      ar-pop 0.7s var(--ease-spring) 2300ms both,
-      ar-fade 0.3s var(--ease-fade) 2300ms both;
+    animation: ar-fade 0.45s var(--ease-fade) 2550ms both;
   }
 }
 
@@ -202,21 +208,30 @@ html[data-motion] [data-reveal="grow-y"]:not([data-inview]) {
   transform: scaleY(0);
 }
 
-/* Figures that draw in: stroke-only paths are drawn, filled shapes pop.
+/* Figures that draw in. [draw] Nothing scales any more (filled shapes used to pop in from 70%):
+ * - every stroke draws along its length (MotionObserver gives stroked paths pathLength="1"),
+ *   box outlines included;
+ * - a stroked box's fill (`data-fill`) fades in once its outline is mostly down;
+ * - fill-only shapes fade in as the lines finish.
+ * `--rd` is the figure's delay, `--at` a part's offset inside it, `--dur` the draw time.
  * `animation` (not transition) so a figure redraws when it is re-shown. */
 html[data-motion] [data-draw]:not([data-inview]) path {
   opacity: 0;
 }
+html[data-motion] [data-draw][data-inview] path {
+  --t0: calc(var(--rd, 0ms) + var(--at, 0ms));
+}
 html[data-motion] [data-draw][data-inview] path[pathLength] {
   stroke-dasharray: 1;
-  animation: ar-draw var(--dur, 1.3s) var(--ease-draw) var(--rd, 0ms) both;
+  animation: ar-draw var(--dur, 1.3s) var(--ease-draw) var(--t0) both;
+}
+html[data-motion] [data-draw][data-inview] path[pathLength][data-fill] {
+  animation:
+    ar-draw var(--dur, 1.3s) var(--ease-draw) var(--t0) both,
+    ar-fill 0.5s var(--ease-fade) calc(var(--t0) + var(--dur, 1.3s) * 0.6) both;
 }
 html[data-motion] [data-draw][data-inview] path:not([pathLength]) {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation:
-    ar-pop 0.75s var(--ease-spring) calc(var(--rd, 0ms) + var(--dur, 1.3s) * 0.45) both,
-    ar-fade 0.35s var(--ease-fade) calc(var(--rd, 0ms) + var(--dur, 1.3s) * 0.45) both;
+  animation: ar-fade 0.5s var(--ease-fade) calc(var(--t0) + var(--fill-after, calc(var(--dur, 1.3s) * 0.45))) both;
 }
 
 /* Proof spine: draws down the page with the scroll where supported */
@@ -254,11 +269,11 @@ html[data-motion] [data-draw]:not([data-inview]) [data-draw-after] {
 /* A2 proof DAG builds top-down, one tier at a time (`--at` per part,
  * set in proof-dag-figure.tsx). Labels arrive with their node. */
 html[data-motion] [data-draw][data-inview] .ar-dag path {
-  animation-delay: calc(var(--rd, 0ms) + var(--at, 0ms));
+  /* [motion] = DAG_EDGE_MS: a line ends as its child node appears (was 0.65s, so nodes beat the lines) */
+  --dur: 0.44s;
+  --fill-after: 0ms;
 }
 html[data-motion] [data-draw][data-inview] .ar-dag path[pathLength] {
-  /* [motion] = DAG_EDGE_MS: a line ends as its child node appears (was 0.65s, so nodes beat the lines) */
-  animation-duration: 0.44s;
   animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
 }
 html[data-motion] [data-draw] .ar-staged {

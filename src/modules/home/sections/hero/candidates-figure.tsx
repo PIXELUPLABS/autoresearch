@@ -107,7 +107,8 @@ export function CandidatesFigure({ idPrefix, className, viewBox, preserveAspectR
           tabIndex={0}
           aria-label={candidateLabel(i, INITIAL_STATES[i])}
         >
-          {/* inner wrapper: the intro pop animates this, not the positioned row */}
+          {/* inner wrapper: the intro animates this, not the positioned row. [draw] Strokes with
+              pathLength draw in; fills fade after (motion.css). Was: the group popped in. */}
           <g data-pop style={{ "--rd": `${1050 + i * 70}ms` } as CSSProperties}>
             <rect data-hit x="-12" y="-12" width="48" height="48" fill="transparent" />
             {/* hover / focus ring, in the theorem's bracket style */}
@@ -119,11 +120,12 @@ export function CandidatesFigure({ idPrefix, className, viewBox, preserveAspectR
             {/* rejected: dashed outline + cross */}
             <g data-layer="x">
               <path
+                pathLength="1"
                 d="M0.5 1.45833V0.5H1.45833M0.5 3.375V5.29167M0.5 7.20833V9.125M0.5 11.0417V12.9583M0.5 14.875V16.7917M0.5 18.7083V20.625M0.5 22.5417V23.5H1.45833M3.375 23.5H5.29167M7.20833 23.5H9.125M11.0417 23.5H12.9583M14.875 23.5H16.7917M18.7083 23.5H20.625M22.5417 23.5H23.5V22.5417M23.5 20.625V18.7083M23.5 16.7917V14.875M23.5 12.9583V11.0417M23.5 9.125V7.20833M23.5 5.29167V3.375M23.5 1.45833V0.5H22.5417M20.625 0.5H18.7083M16.7917 0.5H14.875M12.9583 0.5H11.0417M9.125 0.5H7.20833M5.29167 0.5H3.375"
                 stroke="white"
                 strokeOpacity="0.55"
               />
-              <path data-cross d="M35.98 6.98L45.98 16.98M45.98 6.98L35.98 16.98" stroke="white" strokeOpacity="0.8" />
+              <path data-cross pathLength="1" d="M35.98 6.98L45.98 16.98M45.98 6.98L35.98 16.98" stroke="white" strokeOpacity="0.8" />
             </g>
             {/* searching: hatch, outline, cream core */}
             <g data-layer="r">
@@ -133,12 +135,12 @@ export function CandidatesFigure({ idPrefix, className, viewBox, preserveAspectR
                 strokeWidth="0.9"
                 stroke="#7D89BF"
               />
-              <path d="M0.5 0.5H23.5V23.5H0.5V0.5Z" stroke="white" />
+              <path pathLength="1" d="M0.5 0.5H23.5V23.5H0.5V0.5Z" stroke="white" />
               <path d="M19 5H5V19H19V5Z" fill="#EEDED0" />
             </g>
             {/* waiting: corner brackets */}
             <g data-layer="n">
-              <path d="M0.5 6.5V0.5H6.5M17.5 0.5H23.5V6.5M23.5 17.5V23.5H17.5M6.5 23.5H0.5V17.5" stroke="white" strokeOpacity="0.55" />
+              <path pathLength="1" d="M0.5 6.5V0.5H6.5M17.5 0.5H23.5V6.5M23.5 17.5V23.5H17.5M6.5 23.5H0.5V17.5" stroke="white" strokeOpacity="0.55" />
             </g>
           </g>
         </g>
@@ -151,7 +153,7 @@ export function CandidatesFigure({ idPrefix, className, viewBox, preserveAspectR
           <path d="M16 0H0V16H16V0Z" fill="#1A1B20" />
         </svg>
         <svg data-part="lock" x="1005.49" y="135.49" width="41.04" height="41.02" viewBox="0 0 41 41" preserveAspectRatio="none" overflow="visible">
-          <path d="M0.5 10.5V0.5H10.5M30.5 0.5H40.5V10.5M40.5 30.5V40.5H30.5M10.5 40.5H0.5V30.5" stroke="#1A1B20" />
+          <path pathLength="1" d="M0.5 10.5V0.5H10.5M30.5 0.5H40.5V10.5M40.5 30.5V40.5H30.5M10.5 40.5H0.5V30.5" stroke="#1A1B20" />
         </svg>
       </g>
       <svg data-part="theorem" x="1046" y="155.5" width="234" height="1" viewBox="0 0 234 1" preserveAspectRatio="none" overflow="visible" aria-hidden>
