@@ -20,7 +20,7 @@ const colors = [
 ] as const;
 
 const type = [
-  ["text-headline-xl", "Headline XL · Season Mix 72/1.06"],
+  ["text-headline-xl", "Headline XL · Season Mix 76/80"],
   ["text-headline-l", "Headline L · Season Mix 56/1.08"],
   ["text-headline-m", "Headline M · Season Mix 40/1.12"],
   ["text-headline-s", "Headline S · Season Mix 26/1.18"],
