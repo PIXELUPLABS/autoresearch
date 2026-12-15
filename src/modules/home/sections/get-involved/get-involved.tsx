@@ -24,7 +24,8 @@ export function GetInvolved() {
   return (
     <Section id="get-involved" labelledBy="get-involved-title">
       <PathwayProvider>
-      <div className="content flex flex-col gap-16 pt-(--section-pad) pb-(--section-pad) md:gap-28 lg:flex-row lg:items-start lg:justify-between lg:gap-12 lg:pb-[7.5rem]">
+      {/* [mobile] 96px above the footer below 768 (the 56px section padding sat the email button too close to it) */}
+      <div className="content flex flex-col gap-16 pt-(--section-pad) pb-24 md:pb-(--section-pad) md:gap-28 lg:flex-row lg:items-start lg:justify-between lg:gap-12 lg:pb-[7.5rem]">
         {/* ── Intro · [grid] columns 1–3 ─────────────────────── */}
         <div className="flex min-w-0 flex-col items-start lg:w-[47%] lg:shrink-0">
           <RunningHead className="text-ink-subtle" {...reveal("fade")}>Autoresearch / get involved / 006</RunningHead>
