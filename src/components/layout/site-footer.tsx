@@ -40,23 +40,26 @@ export function SiteFooter() {
       {/* Lime band · left viewport edge */}
       <div aria-hidden className="absolute inset-y-0 left-0 w-[calc(var(--frame-inset)+var(--gutter))] bg-lime" />
 
+      {/* Cloud strip · right viewport edge, in rows (two: the lower third stops short, the stepped
+          notch shows the paper). [cloud] Same texture scale as every other plate; it used to stretch with the
+          gutter (2.35× at 1920). [drift] The strip runs 20px under the ink panel (drawn after it), so
+          rows drifting sideways never open a paper gap at the panel's edge; --bleed takes the 20px
+          back out of the row insets. */}
+      <CloudField
+        width={96}
+        height={340}
+        fill
+        rows={[{ h: 680 / 3, drift: 8 }, { to: 64, drift: 4 }]}
+        offset={[620, 0]}
+        className="absolute inset-y-0 right-0 hidden w-[calc(var(--frame-inset)+var(--gutter)+20px)] [--bleed:calc(var(--gutter)+20px)] md:block"
+      />
+
       {/* Ink panel · between the two bands */}
       <div
         aria-hidden
         className="absolute inset-y-0 right-0 left-[calc(var(--frame-inset)+var(--gutter))] bg-ink md:right-[calc(var(--frame-inset)+var(--gutter))]"
       />
 
-      {/* Cloud strip · right viewport edge, in rows (the last two stop short: the stepped notch shows
-          the paper). [cloud] Same texture scale as every other plate; it used to stretch with the
-          gutter (2.35× at 1920). */}
-      <CloudField
-        width={96}
-        height={340}
-        fill
-        rows={[{ drift: 12 }, { drift: 6 }, { drift: 10 }, { drift: 4 }, { to: 64, drift: 8 }, { to: 64, drift: 4 }]}
-        offset={[620, 0]}
-        className="absolute inset-y-0 right-0 hidden w-[calc(var(--frame-inset)+var(--gutter))] [--bleed:var(--gutter)] md:block"
-      />
 
       {/* Right edge on the content edge, like every section (left: 24px inside the ink panel) */}
       <div className="frame relative pr-(--content-inset) pl-[calc(var(--frame-inset)+24px)]">

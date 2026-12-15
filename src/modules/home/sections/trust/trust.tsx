@@ -6,11 +6,10 @@ import { TextLink } from "@/components/ui/text-link";
 import { siteConfig } from "@/config/site";
 import { reveal } from "@/lib/motion";
 
-// [cloud] Stepped plate in three rows: the last starts 128px in, beside the panel's step
+// [cloud] Stepped plate in two rows (never more): the lower third starts 128px in, beside the panel's step
 const cloudRows = (drift: boolean) => [
-  { drift: drift ? 20 : undefined },
-  { drift: drift ? 10 : undefined },
-  { from: 128, drift: drift ? 16 : undefined },
+  { h: 128, drift: drift ? 16 : undefined },
+  { from: 128, drift: drift ? 8 : undefined },
 ];
 import { Terminal } from "./terminal";
 
