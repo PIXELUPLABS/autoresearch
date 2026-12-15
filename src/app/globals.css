@@ -81,8 +81,8 @@
     font-size: 3.5rem;
   }
   @media (min-width: 1280px) {
-    font-size: 4.5rem;
-    line-height: 4.75rem;
+    font-size: 4.75rem; /* [type] 76/80 (was 72/76) */
+    line-height: 5rem;
   }
 }
 @utility text-headline-l {

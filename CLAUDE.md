@@ -52,7 +52,7 @@ public/textures/       paper ground textures (CSS backgrounds)
 
 - Colours (`bg-*`, `text-*`): `paper`, `lime`, `ink`, `ink-brown`, `ink-muted` (#5e5b58), `node-cream`, `cream-line`, `periwinkle`, `mist`, `signal-green`, `lavender`.
 - Type utilities (one per Figma style; size + line height + tracking together; full-size line heights are whole px, as Figma rounds them: 76 / 60 / 45 / 31, lead 25, body and small 20, code 21):
-  `text-headline-xl` 72 · `text-headline-l` 56 · `text-headline-m` 40 · `text-headline-s` 26 (Season Mix),
+  `text-headline-xl` 76 · `text-headline-l` 56 · `text-headline-m` 40 · `text-headline-s` 26 (Season Mix),
   `text-lead` 18/1.4 · `text-body` 14/1.4 · `text-body-strong` 15/500/1.2 · `text-small` 14/1.4 (Geist),
   `text-label` 12 · `text-micro` 11 (Paper Mono, uppercase) · `text-code` 13.
 - Fonts: `font-display` (Season Mix), `font-wordmark` (Season Sans), `font-sans` (Geist), `font-mono` (Paper Mono).
@@ -71,7 +71,7 @@ public/textures/       paper ground textures (CSS backgrounds)
 
 ## Responsive rules (derived — no tablet/mobile designs)
 
-- Type: headline XL 72/56/40, L 56/44/34, M 40/34/28, S 26/24/22 (xl / md / phone). Lead 18 → 16 on phones. Body, small, mono unchanged.
+- Type: headline XL 76/56/40, L 56/44/34, M 40/34/28, S 26/24/22 (xl / md / phone). Lead 16 at every width. Body, small, mono unchanged.
 - Gutters and frame hairlines shrink with `--content-inset` / `--frame-inset`.
 - **Layout grid** (`src/lib/grid.ts`, `.grid-6` in globals.css): 6 columns inside the content box, column 11.6667% / gutter 6% (140 / 72 at 1440). Every block's left edge sits on a column start (or its right edge on the content edge). Flow layouts use `grid-6` or `29.3333%` / `47%` / `64.6667%` widths with `6%` gaps; absolutely placed pieces in a `.frame` use `colStart()` / `colEnd()` / `span()`, never `x()`-style % of 1440 (that only matches the grid at exactly 1440). Press **G** (or add `?grid`) to show the overlay. Exceptions: figure internals anchored to their own SVG lines (the hero fan, the A3 spine on the centre axis).
 - Every section's content ends on the same right edge, the content edge (`--content-inset`; x 1320 at 1440). Leads, card rows (A2 and A5: 352px cards, 72px gaps) and the A4 lists end there, as does the footer menu. Figma ran some 14–24px past it; we don't. Section leads (beside each H2) are one A2 card wide (29.3333% of the content) so they also start where the A2 third card does (x 968 at 1440).
