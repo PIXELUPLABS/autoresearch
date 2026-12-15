@@ -96,7 +96,7 @@ export function Hero() {
           className="ar-intro absolute flex flex-col gap-2 border border-white/55 px-3.5 py-2.5"
           style={{ left: colStart(1), right: `calc(100% - ${x(343.5)})`, top: y(186), ...delay(450) }}
         >
-          <p className="text-micro text-white/70">x86-64 ELF</p>
+          <p className="text-micro text-white/55">x86-64 ELF</p>
           <p className="font-sans text-[18px] leading-[1.1] tracking-[-0.03em] text-white">
             The compiled sha256sum binary
           </p>
@@ -109,7 +109,7 @@ export function Hero() {
             between the two lines' letters (11.4px each side) at every width. */}
         <div className="ar-intro absolute flex flex-col gap-3 text-ink" style={{ left: x(1124), top: `calc(${y(228)} - 44.3px)`, ...delay(2400) }}>
           <p className="font-mono text-[34px] leading-[41px] font-medium">Theorem</p>
-          <p className="text-micro">Every input · Lean 4 kernel</p>
+          <p className="text-micro text-ink-subtle">Every input · Lean 4 kernel</p>
         </div>
 
         {/* [grid] Right edge on the content edge (column 6), like the section leads */}
@@ -129,7 +129,7 @@ export function Hero() {
         </div>
         <div className="relative bg-ink px-(--content-inset) pt-14 pb-6 md:pt-20">
           <div className="ar-intro relative flex max-w-[279px] flex-col gap-2 border border-white/55 px-3.5 py-2.5" style={delay(450)}>
-            <p className="text-micro text-white/70">x86-64 ELF</p>
+            <p className="text-micro text-white/55">x86-64 ELF</p>
             <p className="font-sans text-[18px] leading-[1.1] tracking-[-0.03em] text-white">
               The compiled sha256sum binary
             </p>
@@ -145,7 +145,7 @@ export function Hero() {
           </div>
           <div className="ar-intro flex flex-col items-end gap-3 pt-4 pr-(--content-inset) text-right" style={delay(2400)}>
             <p className="font-mono text-[24px] leading-normal font-medium md:text-[34px]">Theorem</p>
-            <p className="text-micro">Every input · Lean 4 kernel</p>
+            <p className="text-micro text-ink-subtle">Every input · Lean 4 kernel</p>
           </div>
         </div>
         <div className="content flex justify-end pt-8 pb-12">

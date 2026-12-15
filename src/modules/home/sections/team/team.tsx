@@ -112,7 +112,7 @@ function PersonCard({ person, index }: { person: Person; index: number }) {
         </div>
         <div className="flex flex-col items-start">
           <h3 className="text-headline-s text-white/95">{person.name}</h3>
-          <p className="mt-2 text-micro text-white/80">{person.role}</p>
+          <p className="mt-2 text-micro text-white/55">{person.role}</p>
           <p className="mt-[18px] text-small text-mist">{person.bio}</p>
           <TextLink
             href={person.href}
@@ -142,7 +142,7 @@ export function Team() {
         {/* Header keeps Figma's 220px from 1024 (the heading is two lines now, not three), so the cards and the cloud stay where Figma has them */}
         <div className="content flex flex-col gap-6 lg:min-h-[220px] lg:flex-row lg:items-start lg:justify-between lg:gap-12">
           <div className="flex flex-col gap-[26px]">
-            <RunningHead className="text-ink" {...reveal("fade")}>
+            <RunningHead className="text-ink-subtle" {...reveal("fade")}>
               Autoresearch / team / 004
             </RunningHead>
             {/* Two lines from 1024px ("Built by formal methods researchers / and systems

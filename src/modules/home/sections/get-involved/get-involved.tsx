@@ -27,11 +27,11 @@ export function GetInvolved() {
       <div className="content flex flex-col gap-16 pt-(--section-pad) pb-(--section-pad) md:gap-28 lg:flex-row lg:items-start lg:justify-between lg:gap-12 lg:pb-[120px]">
         {/* ── Intro · [grid] columns 1–3 ─────────────────────── */}
         <div className="flex min-w-0 flex-col items-start lg:w-[47%] lg:shrink-0">
-          <RunningHead className="text-ink" {...reveal("fade")}>Autoresearch / get involved / 006</RunningHead>
+          <RunningHead className="text-ink-subtle" {...reveal("fade")}>Autoresearch / get involved / 006</RunningHead>
           <Heading id="get-involved-title" size="l" className="mt-[26px] text-ink" {...reveal()}>
             Read the proofs, collaborate, or join.
           </Heading>
-          <p className="text-body mt-6 max-w-[400px] text-ink" {...reveal("rise", 80)}>
+          <p className="text-body mt-6 max-w-[400px] text-ink-muted" {...reveal("rise", 80)}>
             Three ways in, depending on what you are here for. Every one starts with work you can inspect.
           </p>
 

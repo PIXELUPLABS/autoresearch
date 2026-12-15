@@ -191,7 +191,7 @@ export function PathwayCard({ className, ...rest }: PathwayCardProps) {
             {/* Header */}
             <div className="flex items-start justify-between gap-4 border-b border-ink p-5 max-sm:flex-col max-sm:gap-2 font-mono text-[14px] leading-[17px] font-medium text-ink uppercase">
               <h3 className="tracking-[0.02em]">{p.heading}</h3>
-              <p className="flex flex-col gap-1 tracking-[0.04em] sm:items-end sm:text-right">
+              <p className="flex flex-col gap-1 tracking-[0.04em] text-ink-subtle sm:items-end sm:text-right">
                 <span>{p.meta[0]}</span>
                 <span>{p.meta[1]}</span>
               </p>
@@ -231,7 +231,7 @@ export function PathwayCard({ className, ...rest }: PathwayCardProps) {
                     {p.tag.label}
                   </span>
                 </div>
-                <p className="flex flex-col gap-1 font-mono text-[12px] leading-[14px] font-medium tracking-[0.02em] text-ink uppercase">
+                <p className="flex flex-col gap-1 font-mono text-[12px] leading-[14px] font-medium tracking-[0.02em] text-ink-subtle uppercase">
                   <span>{p.lines[0]}</span>
                   <span>{p.lines[1]}</span>
                 </p>
@@ -243,7 +243,7 @@ export function PathwayCard({ className, ...rest }: PathwayCardProps) {
             ) : (
               <>
                 <div className="flex-1 p-5">
-                  <p className="text-small text-ink">{p.body}</p>
+                  <p className="text-small text-ink-muted">{p.body}</p>
                 </div>
                 {p.key === "collaborators" ? (
                   <a
@@ -288,7 +288,7 @@ function ResearchersForm({ body }: { body: string }) {
       className="flex flex-1 flex-col"
     >
       <div className="flex flex-1 flex-col gap-4 p-5">
-        <p className="text-small text-ink">{body}</p>
+        <p className="text-small text-ink-muted">{body}</p>
         <label htmlFor={inputId} className="sr-only">
           Email address
         </label>
@@ -299,9 +299,9 @@ function ResearchersForm({ body }: { body: string }) {
           required
           autoComplete="email"
           placeholder="you@example.com"
-          className="w-full border border-ink bg-cream-line px-3.5 py-[13px] font-mono text-[13px] leading-4 tracking-[0.02em] text-ink placeholder:text-ink focus-visible:outline-offset-0"
+          className="w-full border border-ink bg-cream-line px-3.5 py-[13px] font-mono text-[13px] leading-4 tracking-[0.02em] text-ink placeholder:text-ink-subtle focus-visible:outline-offset-0"
         />
-        <p className="font-mono text-[11px] leading-[13px] tracking-[0.02em] text-ink uppercase">
+        <p className="font-mono text-[11px] leading-[13px] tracking-[0.02em] text-ink-subtle uppercase">
           A few emails a year · one-click unsubscribe
         </p>
       </div>

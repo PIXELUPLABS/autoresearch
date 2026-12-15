@@ -10,7 +10,10 @@
   --color-lime: #e0e39f;
   --color-ink: #1a1b20;
   --color-ink-brown: #2c2927;
-  --color-ink-muted: #5e5b58; /* lead / body grey used across sections */
+  /* [hierarchy] Three text levels on paper: ink (titles) → ink-muted (body, leads) → ink-subtle (mono meta labels).
+   * On ink panels the same levels are white/95 → mist → white/55. ink-subtle is the lightest that keeps 4.5:1 on paper. */
+  --color-ink-muted: #4d4a47; /* body / lead grey (was #5e5b58, too close to the labels once they were demoted) */
+  --color-ink-subtle: #6b6763; /* mono meta labels: running heads, step labels, keys, figure callouts (4.75:1 on paper) */
   --color-node-cream: #eeded0;
   --color-cream-line: #f3efe6;
   --color-periwinkle: #7d89bf;
@@ -126,12 +129,12 @@
 @utility text-lead {
   font-family: var(--font-sans);
   font-weight: 400;
-  font-size: 16px;
-  line-height: 1.4;
+  font-size: 16px; /* [hierarchy] 16 at every width (was 18 from 768): closer to the body and label sizes */
+  line-height: 22px;
   letter-spacing: -0.005em;
   @media (min-width: 768px) {
-    font-size: 18px;
-    line-height: 25px;
+    font-size: 16px;
+    line-height: 22px;
   }
 }
 @utility text-body {

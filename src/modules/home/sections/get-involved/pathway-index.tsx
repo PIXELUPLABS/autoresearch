@@ -37,9 +37,9 @@ export function PathwayIndex({ className }: { className?: string }) {
                 "hover:bg-ink/[0.04]",
               )}
             >
-              <span className="shrink-0">{row.n}</span>
+              <span className="shrink-0 text-ink-subtle">{row.n}</span>
               <span className="w-[112px] shrink-0 max-sm:w-[100px]">{row.key}</span>
-              <span className="min-w-0 flex-1">{row.text}</span>
+              <span className="min-w-0 flex-1 text-ink-muted">{row.text}</span>
             </button>
           </li>
         );

@@ -271,7 +271,7 @@ export function WhyItMatters() {
   return (
     <Section id="why-it-matters" labelledBy="why-it-matters-title">
       <div className="content pt-(--section-pad) pb-14 lg:pb-[59px]">
-        <RunningHead className="text-ink" {...reveal("fade")}>
+        <RunningHead className="text-ink-subtle" {...reveal("fade")}>
           Autoresearch / why it matters / 001
         </RunningHead>
 
@@ -339,7 +339,7 @@ export function WhyItMatters() {
 
         {/* ── Index ──────────────────────────────────────────── */}
         <ul
-          className="mt-14 flex flex-col gap-[3px] text-micro text-ink lg:mt-1"
+          className="mt-14 flex flex-col gap-[3px] text-micro text-ink-subtle lg:mt-1"
           {...reveal("fade")}
         >
           <li>[01 / SPEC]</li>

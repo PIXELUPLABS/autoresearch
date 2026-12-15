@@ -43,7 +43,7 @@ const inkDots: CSSProperties = {
   backgroundPosition: "5.8px 8.6px",
 };
 
-const microInk = "text-micro text-ink whitespace-nowrap";
+const microInk = "text-micro text-ink-subtle whitespace-nowrap";
 
 /** Spine glyphs reveal at the height the scroll-drawn line has reached (see .ar-spine-scroll). */
 const SPINE_LINE = 30;
@@ -93,7 +93,7 @@ function SpineNode({
 function ElfBox({ className, style, revealProps }: { className?: string; style?: CSSProperties; revealProps?: RevealProps }) {
   return (
     <div className={cn("flex flex-col items-center gap-[7px]", className)} {...revealProps} style={{ ...style, ...revealProps?.style }}>
-      <p className="text-micro whitespace-nowrap text-ink">x86-64 ELF · header bytes</p>
+      <p className="text-micro whitespace-nowrap text-ink-subtle">x86-64 ELF · header bytes</p>
       <ElfBytes className="flex h-[76px] w-[200px] flex-col gap-1 border border-ink bg-node-cream pt-2.5 pl-[9px]" />
     </div>
   );
@@ -124,7 +124,7 @@ function Legend({ className, style, revealProps }: { className?: string; style?:
       {legend.map((item) => (
         <li key={item.kind} className="flex items-center gap-3">
           <LegendIcon kind={item.kind} />
-          <span className="text-micro text-ink">{item.label}</span>
+          <span className="text-micro text-ink-subtle">{item.label}</span>
         </li>
       ))}
     </ul>
@@ -139,7 +139,7 @@ function Limits({ className, style }: { className?: string; style?: CSSPropertie
       style={style}
     >
       <p className="text-label">{limitsTitle}</p>
-      <p className="text-body">{limitsText}</p>
+      <p className="text-body text-ink-muted">{limitsText}</p>
     </aside>
   );
 }
@@ -160,7 +160,7 @@ export function HowItWorks() {
       {/* Header · in flow below 1024px, over the band from 1024px */}
       <div className="content relative z-10 flex flex-col gap-6 pt-(--section-pad) pb-12 md:gap-8 lg:absolute lg:inset-x-0 lg:top-0 lg:flex-row lg:items-start lg:justify-between lg:gap-12 lg:pt-[72px] lg:pb-0">
         <div className="flex min-w-0 flex-col gap-6 md:gap-8 lg:gap-[26px]">
-          <RunningHead className="text-ink" {...reveal("fade")}>Autoresearch / how it works / 002</RunningHead>
+          <RunningHead className="text-ink-subtle" {...reveal("fade")}>Autoresearch / how it works / 002</RunningHead>
           <Heading id="how-it-works-title" size="l" className="text-ink lg:max-w-[640px]" {...reveal("rise", 80)}>
             Untrusted AI search.
           </Heading>
@@ -200,7 +200,7 @@ export function HowItWorks() {
           <SpineNode name="node02" n="02" className="absolute top-[684px]" style={{ left: at(720, 704) }} {...reveal("pop", 0, SPINE_LINE)} numberClassName="text-ink" />
           <Legend className="absolute top-[780px]" style={{ left: colStart(1) }} revealProps={atLine("fade", 0)} />
           {/* [grid] Sits on the paper step above the panel, on the step's edge (column 2) */}
-          <span className="absolute top-[922px] text-micro whitespace-nowrap text-ink" {...atLine("type", 120, { left: colStart(2) }, 14)}>
+          <span className="absolute top-[922px] text-micro whitespace-nowrap text-ink-subtle" {...atLine("type", 120, { left: colStart(2) }, 14)}>
             Trust boundary
           </span>
           <Glyph name="rejectLeft" ax={636.8} left={631.8} top={985.05} />
@@ -209,7 +209,7 @@ export function HowItWorks() {
           <span className="absolute top-[1080px] text-micro whitespace-nowrap text-white/95" {...atLine("type", 260, { right: "var(--content-inset)" }, 23)}>
             Machine-checked theorem
           </span>
-          <span className="absolute top-[1110px] text-micro whitespace-nowrap text-white/80" {...atLine("type", 480, { right: "var(--content-inset)" }, 25)}>
+          <span className="absolute top-[1110px] text-micro whitespace-nowrap text-white/55" {...atLine("type", 480, { right: "var(--content-inset)" }, 25)}>
             Re-run locally in seconds
           </span>
           <SpineNode name="node04" n="04" className="absolute top-[1289px]" style={{ left: at(720, 704) }} {...reveal("pop", 0, SPINE_LINE)} numberClassName="text-white" />
@@ -244,7 +244,7 @@ export function HowItWorks() {
             <StepBlock step={s1} tone="paper" idPrefix="m" />
             <div className="mt-6 flex flex-wrap items-start gap-x-6 gap-y-3">
               <EntryLoopExit />
-              <p className="pt-[29px] text-micro text-ink">Lift → Lifted model · SSA IR</p>
+              <p className="pt-[29px] text-micro text-ink-subtle">Lift → Lifted model · SSA IR</p>
             </div>
           </MobileStep>
           <MobileStep node={<SpineNode name="node02" n="02" numberClassName="text-ink" />} tone="paper">
@@ -254,7 +254,7 @@ export function HowItWorks() {
 
         <div className="relative mt-10 bg-ink pt-12 pb-16 md:pt-16" style={inkDots}>
           <div className="content flex flex-col">
-            <p className="text-micro text-white/80">Trust boundary</p>
+            <p className="text-micro text-white/55">Trust boundary</p>
             <Heading as="p" size="l" className="mt-4 mb-10 max-w-[380px] text-white/95">
               Trusted tiny kernel.
             </Heading>
