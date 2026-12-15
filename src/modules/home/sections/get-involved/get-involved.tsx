@@ -4,6 +4,7 @@ import { Heading } from "@/components/ui/heading";
 import { RunningHead } from "@/components/ui/running-head";
 import { TextLink } from "@/components/ui/text-link";
 import { reveal } from "@/lib/motion";
+import { siteConfig } from "@/config/site";
 import cloudCardCorner from "./assets/cloud-card-corner.png";
 import { PathwayCard } from "./pathway-card";
 import { PathwayProvider } from "./pathway-context";
@@ -38,7 +39,7 @@ export function GetInvolved() {
           <PathwayIndex className="mt-10 w-full max-w-[32.5rem] md:mt-20 lg:max-w-none" />
 
           <TextLink
-            href="#"
+            href={siteConfig.links.blog}
             className="group/link mt-6 inline-flex items-center gap-2.5 font-medium tracking-[0.02em] text-ink max-md:min-h-11"
           >
             Read published notes on the blog

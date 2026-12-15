@@ -31,7 +31,7 @@ const shipped = [
     status: "Shipped · real bugs found",
     title: "Spec bugs in Metamath & WebAssembly",
     body: "A logical inconsistency in Metamath's HOL.mm, spec errata across all three versions of the WebAssembly standard, and real bugs in the wasmi runtime.",
-    link: { label: "Read technical writeups on the blog", href: "#" },
+    link: { label: "Read technical writeups on the blog", href: siteConfig.links.blog },
     titleClassName: "max-w-[23.75rem] text-wrap", // plain wrap, as Figma: breaks after "&"
     bodyClassName: undefined,
   },
@@ -39,7 +39,7 @@ const shipped = [
     status: "Shipped · open source",
     title: "piloop: autoresearch orchestration",
     body: "Our MIT-licensed harness for automated research loops on any repo: coding agents try ideas, score every commit against measurable checks, and keep what wins.",
-    link: { label: "Explore hiloopai/piloop on GitHub", href: siteConfig.links.github },
+    link: { label: "Explore hiloopai/piloop on GitHub", href: siteConfig.links.piloop },
     titleClassName: undefined,
     bodyClassName: "max-w-[23.125rem]",
   },
@@ -115,7 +115,7 @@ function Plate() {
           </p>
           <Link
             data-shuffle
-            href={siteConfig.links.github}
+            href={siteConfig.links.silmaril}
             className="group/button mt-6 inline-flex items-center gap-3 bg-lime px-5 py-[0.9375rem] font-mono text-[0.75rem] leading-[0.875rem] tracking-[0.05em] text-ink uppercase sm:whitespace-nowrap transition-[translate] duration-250 ease-(--ease-out) active:translate-y-px active:duration-100 max-sm:w-full max-sm:justify-between"
           >
             <ShuffleText>Inspect Silmaril on GitHub</ShuffleText>
