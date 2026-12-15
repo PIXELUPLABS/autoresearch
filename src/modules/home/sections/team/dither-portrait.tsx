@@ -119,8 +119,8 @@ const CLUMP = 8;
 const CLUMP_MIX = 0.45;
 /* Flash colour: white (lime and brand indigo were tried; lime broke the blues, indigo sank into the print) */
 const FLASH_INK: [number, number, number] = [255, 255, 255];
-const DEVELOP_MS = 380;
-const REPRINT_MS = 300;
+const DEVELOP_MS = 250;
+const REPRINT_MS = 200;
 
 
 /** Develops on hover / focus-within of the nearest `group/person` (the team card). */
