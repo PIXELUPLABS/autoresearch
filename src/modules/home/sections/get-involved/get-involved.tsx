@@ -1,12 +1,11 @@
 import { Section } from "@/components/layout/section";
-import { SteppedCloud } from "@/components/ui/cloud";
+import { Cloud } from "@/components/ui/cloud";
 import { Heading } from "@/components/ui/heading";
 import { RunningHead } from "@/components/ui/running-head";
 import { TextLink } from "@/components/ui/text-link";
 import { reveal } from "@/lib/motion";
 import { siteConfig } from "@/config/site";
-import cloudCardCornerSide from "./assets/cloud-card-corner-side.png";
-import cloudCardCornerTop from "./assets/cloud-card-corner-top.png";
+import cloudCardFull from "./assets/cloud-card-full.png";
 import { PathwayCard } from "./pathway-card";
 import { PathwayProvider } from "./pathway-context";
 import { PathwayIndex } from "./pathway-index";
@@ -50,14 +49,13 @@ export function GetInvolved() {
 
         {/* ── Pathway card + cloud plate · [grid] columns 4–6 ── */}
         <div className="relative w-full lg:min-h-[477px] lg:w-[47%] lg:shrink-0">
-          <SteppedCloud
+          {/* [cloud] Sits behind the pathway card, so it is a full plate (cutout filled with its own texture) */}
+          <Cloud
+            src={cloudCardFull}
             width={312}
             height={256}
-            pieces={[
-              { src: cloudCardCornerTop, x: 0, y: 0, w: 312, h: 64, drift: 20 },
-              { src: cloudCardCornerSide, x: 192, y: 64, w: 120, h: 192, drift: 12 },
-            ]}
-            className="plate-bleed absolute -top-10 right-[calc(-1*var(--content-inset))] w-[200px] [--bh:256px] [--bw:312px] md:-top-16 md:w-[312px] lg:top-0"
+            data-drift-x={20}
+            className="plate-bleed absolute -top-10 right-[calc(-1*var(--content-inset))] h-auto w-[200px] [--bh:256px] [--bw:312px] md:-top-16 md:w-[312px] lg:top-0"
           />
           <div className="relative z-10">
             <PathwayCard {...reveal("rise", 120)} />
