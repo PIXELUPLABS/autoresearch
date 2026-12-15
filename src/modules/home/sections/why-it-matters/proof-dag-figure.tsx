@@ -43,8 +43,8 @@ export function ProofDagFigure({ className, viewBox, preserveAspectRatio }: Prop
         ))}
       </g>
       {/* [loop] While hovered, an ink trace runs from the root down both branches to the node
-          verified once (ink over the edges' indigo hover colour; indigo on indigo was barely visible) */}
-      <g stroke="#1A1B20" strokeWidth="2.8">
+          verified once (ink over the edges' indigo hover colour, a touch heavier than the edge; indigo on indigo was barely visible) */}
+      <g stroke="#1A1B20" strokeWidth="1.9" strokeOpacity="0.85">
         <path data-loop d="M176 66L100 124" pathLength={1} />
         <path data-loop d="M176 66L252 124" pathLength={1} />
         <path data-loop d="M100 146L176 204" pathLength={1} style={{ "--loop-at": "0.9s" } as CSSProperties} />
