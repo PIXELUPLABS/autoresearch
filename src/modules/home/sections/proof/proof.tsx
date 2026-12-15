@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Section } from "@/components/layout/section";
-import { Cloud, SteppedCloud } from "@/components/ui/cloud";
+import { Cloud } from "@/components/ui/cloud";
 import { Heading } from "@/components/ui/heading";
 import { Mark } from "@/components/ui/mark";
 import { RunningHead } from "@/components/ui/running-head";
@@ -12,8 +12,7 @@ import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { reveal } from "@/lib/motion";
 import cloudEdgeTop from "./assets/cloud-edge-top.png";
-import cloudPlateCornerSide from "./assets/cloud-plate-corner-side.png";
-import cloudPlateCornerTop from "./assets/cloud-plate-corner-top.png";
+import cloudPlateFull from "./assets/cloud-plate-full.png";
 import codeHalftone from "./assets/code-halftone.png";
 
 /*
@@ -200,14 +199,14 @@ export function Proof() {
         {/* Ends on the content edge, like every section (Figma ran it 24px further, to the frame line).
             [grid] Plate on columns 1–4, shipped list on 5–6 (where the lead starts). */}
         <div className="relative mt-24 grid grid-cols-[minmax(0,1fr)] gap-10 lg:mt-[5.75rem] lg:grid-cols-[64.6667%_29.3333%] lg:gap-x-[6%]">
-          <SteppedCloud
+          {/* [cloud] Sits behind the plate card, so it is a full plate (the step's cutout filled with
+              its own texture): a stepped plate left an odd notch beside the card */}
+          <Cloud
+            src={cloudPlateFull}
             width={256}
             height={192}
-            pieces={[
-              { src: cloudPlateCornerTop, x: 0, y: 0, w: 256, h: 64, drift: -20 },
-              { src: cloudPlateCornerSide, x: 0, y: 64, w: 64, h: 128, drift: -12 },
-            ]}
-            className="absolute mix-blend-darken -top-[55px] -left-4 w-[160px] md:-left-(--content-inset) md:w-[200px] lg:-left-16 lg:w-[256px]"
+            data-drift-x={-20}
+            className="absolute mix-blend-darken -top-[55px] -left-4 h-auto w-[160px] md:-left-(--content-inset) md:w-[200px] lg:-left-16 lg:w-[256px]"
           />
           <Cloud
             src={cloudEdgeTop}
@@ -223,7 +222,7 @@ export function Proof() {
 
           <ul className="relative flex flex-col">
             {shipped.map((item, i) => (
-              <li key={item.title} className="flex flex-col items-start gap-3 border-t border-ink/16 pt-5 pb-7" {...reveal("rise", 120 + i * 120)}>
+              <li key={item.title} className="flex flex-col items-start gap-3 border-t border-ink/16 pt-5 pb-7 first:border-t-0" {...reveal("rise", 120 + i * 120)}>
                 <Status tone="ink">{item.status}</Status>
                 <Heading as="h3" size="s" className={cn("text-ink", item.titleClassName)}>
                   {item.title}
