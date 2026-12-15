@@ -30,7 +30,7 @@ export function Hero() {
   return (
     <Section id="hero" labelledBy="hero-title" className="pt-14">
       {/* ── Headline + lead ───────────────────────────────────── */}
-      <div className="content flex flex-col gap-10 pt-14 pb-14 md:pt-20 lg:flex-row lg:items-start lg:justify-between lg:gap-12 lg:pb-[5.4375rem] xl:pt-[6.25rem]">
+      <div className="content flex flex-col gap-10 pt-14 pb-14 md:pt-20 lg:flex-row lg:items-end lg:justify-between lg:gap-12 lg:pb-[5.4375rem] xl:pt-[6.25rem]">
         <div className="flex max-w-[38.75rem] flex-col gap-8 md:max-w-none">
           {/* Two lines from 768px, broken as "Can AI prove software / works on every input?".
               [type] Plain Headline XL (40 / 56 from 768 / 76 from 1280), no vw: it was
@@ -55,7 +55,8 @@ export function Hero() {
           <ProofPoints className="ar-intro" style={delay(300)} />
         </div>
 
-        <div className="flex max-w-[24rem] flex-col gap-7 lg:mt-1 lg:w-[29.3333%] lg:max-w-none lg:shrink-0">
+        {/* [align] Bottom-aligned like every section head (row items-end): the link's foot sits on the proof points' line. Was: hung from the top. */}
+        <div className="flex max-w-[24rem] flex-col gap-7 lg:w-[29.3333%] lg:max-w-none lg:shrink-0">
           <p className="ar-intro text-lead text-ink-muted" style={delay(220)}>
             We use AI agent swarms and an independent proof checker to prove that real compiled binaries meet
             their specs on every possible input.

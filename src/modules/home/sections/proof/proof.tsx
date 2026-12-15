@@ -27,18 +27,16 @@ import codeHalftone from "./assets/code-halftone.png";
 
 const shipped = [
   {
-    status: "Shipped · real bugs found",
     title: "Spec bugs in Metamath & WebAssembly",
-    body: "A logical inconsistency in Metamath's HOL.mm, spec errata across all three versions of the WebAssembly standard, and real bugs in the wasmi runtime.",
-    link: { label: "Read technical writeups on the blog", href: siteConfig.links.blog },
+    body: "A logical inconsistency in Metamath's HOL.mm, errata in all three WebAssembly spec versions, and bugs in the wasmi runtime.",
+    link: { label: "Read the writeups", href: siteConfig.links.blog },
     titleClassName: "max-w-[23.75rem] text-wrap", // plain wrap, as Figma: breaks after "&"
     bodyClassName: undefined,
   },
   {
-    status: "Shipped · open source",
     title: "piloop: autoresearch orchestration",
-    body: "Our MIT-licensed harness for automated research loops on any repo: coding agents try ideas, score every commit against measurable checks, and keep what wins.",
-    link: { label: "Explore hiloopai/piloop on GitHub", href: siteConfig.links.piloop },
+    body: "Our MIT-licensed harness for research loops on any repo: agents try ideas, score every commit, and keep what wins.",
+    link: { label: "piloop on GitHub", href: siteConfig.links.piloop },
     titleClassName: undefined,
     bodyClassName: "max-w-[23.125rem]",
   },
@@ -47,15 +45,15 @@ const shipped = [
 const research = [
   {
     title: "libsqlite3.so binary safety",
-    body: "Working toward machine-checked prefix memory-safety proofs for compiled x86-64 libsqlite3.so, lifting real C binaries through ELF dynamic linking (.plt.got), SSA IR, and compositional contracts.",
+    body: "Working toward machine-checked memory-safety proofs for the compiled x86-64 libsqlite3.so.",
   },
   {
-    title: "category.wiki · targeting early 2027 beta",
-    body: "“GitHub for formal knowledge”: a content-addressed repository (Merkle/Prolly trees) to find, check, and compose specs and proofs across proof assistants.",
+    title: "category.wiki · beta early 2027",
+    body: "“GitHub for formal knowledge”: find, check, and compose specs and proofs across proof assistants.",
   },
   {
     title: "Covalence",
-    body: "A self-editing theorem-prover and multi-logic framework built directly for human + AI agent collaboration.",
+    body: "A self-editing, multi-logic theorem prover built for humans and AI agents to work in together.",
   },
 ] as const;
 
@@ -120,7 +118,7 @@ function Plate() {
     <div className="relative flex flex-col" {...reveal()}>
       <article className="relative flex flex-col gap-9 bg-ink p-4 sm:max-md:p-6 md:flex-row md:p-9 lg:flex-col xl:flex-row">
         <div className="flex flex-col items-start gap-4 md:w-[calc((100%-36px)*0.4902)] md:shrink-0 lg:w-auto xl:w-[calc((100%-36px)*0.4902)]">
-          <Status tone="white">Shipped · open source</Status>
+          <Status tone="white">Shipped</Status>
           <h3 className="text-headline-m text-white/95">Silmaril &amp; a proved sha256sum binary</h3>
           <p className="text-small text-mist">
             Our MIT-licensed Lean 4 library for formalizing program behavior, compiler foundations, WebAssembly, and
@@ -138,7 +136,7 @@ function Plate() {
         </div>
 
         <div className="flex min-w-0 flex-col gap-3.5 border border-white/20 bg-white/5 p-4 sm:p-[1.375rem] md:flex-1">
-          <p className="text-micro text-white/55">Statement · plain-language form</p>
+          <p className="text-micro text-white/55">Statement</p>
           <pre className="text-code overflow-x-auto text-white/92">
             <code>
               {code.split("\n").map((line, i) => (
@@ -162,7 +160,6 @@ function Plate() {
             <span aria-hidden className="size-1.5 shrink-0 bg-white" />
             Checked by the Lean 4 kernel
           </p>
-          <p className="text-micro text-white/55">Lean 4 source: silmaril-lean</p>
         </div>
       </article>
       {/* Route · vertical rule from the plate's foot down to the first bracket
@@ -190,7 +187,7 @@ export function Proof() {
           </div>
           {/* [align] The lead sits on the heading's last baseline (row items-end; lead mb = the gap between their descents: 4px at Headline L 56, 2.5px at 44). Was: hung from the top at a fixed offset, so it floated mid-heading. */}
           <p className="text-lead max-w-[24rem] text-ink-muted lg:mb-[0.15625rem] xl:mb-1 lg:w-[29.3333%] lg:max-w-none lg:shrink-0" {...reveal("rise", 160)}>
-            Everything below is either in an open-source repo you can run today, or clearly labeled as active research.
+            Everything below is open source you can run today, or labeled as active research.
           </p>
         </div>
 
@@ -222,7 +219,6 @@ export function Proof() {
           <ul className="relative flex flex-col">
             {shipped.map((item, i) => (
               <li key={item.title} className="flex flex-col items-start gap-3 border-t border-ink/16 pt-5 pb-7 first:border-t-0" {...reveal("rise", 120 + i * 120)}>
-                <Status tone="ink">{item.status}</Status>
                 <Heading as="h3" size="s" className={cn("text-ink", item.titleClassName)}>
                   {item.title}
                 </Heading>
@@ -239,7 +235,7 @@ export function Proof() {
         <div className="relative mt-12 lg:mt-0 lg:pt-[6.3125rem]">
           {/* [route] From 1024 the label sits beside the route line (it used to sit on it) */}
           <p className="text-micro mb-6 w-fit text-ink-subtle lg:absolute lg:top-[72px] lg:left-[2.25rem] lg:mb-0" {...reveal("type", 300)}>
-            Active research · not yet shipped
+            Active research
           </p>
 
           {/* [grid] Three two-column cards, 6% gutters — the A2 / A5 card row.
@@ -259,7 +255,8 @@ export function Proof() {
                 {i < research.length - 1 ? (
                   <DashedRule className="top-[14.5px] right-[-20.4545%] left-[30px] hidden lg:block" />
                 ) : (
-                  <DashedRule className="top-[14.5px] right-[calc(0px-var(--content-inset))] left-[30px] hidden lg:block" />
+                  // [route] The last stretch stops on the content edge (it ran on through the margin)
+                  <DashedRule className="top-[14.5px] right-0 left-[30px] hidden lg:block" />
                 )}
                 <div className="max-w-[36rem] pt-[0.4375rem] lg:max-w-none lg:pt-[1.8125rem]">
                   <h3 className="text-label text-ink">{item.title}</h3>
