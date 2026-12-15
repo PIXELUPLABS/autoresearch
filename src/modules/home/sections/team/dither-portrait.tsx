@@ -114,6 +114,7 @@ function drawPrint(canvas: HTMLCanvasElement, img: HTMLImageElement): ImageData 
 const PART = 2;
 const SPLIT = 0.5;
 const FLASH = 0.1;
+const RESIDUE = Math.round(0.22 * 255);
 const CLUMP = 8;
 const CLUMP_MIX = 0.45;
 const LIME: [number, number, number] = [224, 227, 159];
@@ -183,16 +184,21 @@ export function DitherPortrait({ src, alt, sizes, className }: Props) {
       // Linear: the mixed noise already bunches most cells in the middle, a few first and last
       const q = p * (1 + FLASH);
       const moving = p > 0 && p < 1;
-      // [fade] The print still standing fades with the dissolve (to 15% just before the last
-      // particles go), so the photo comes up through it as particles drop: a cross-fade and a
-      // dissolve at once, softer than particles alone. Lime flecks fade half as much.
-      const fade = Math.round(255 * (1 - 0.85 * p));
+      // [fade] The print still standing fades with the dissolve, so the photo comes up through it
+      // as particles drop: a cross-fade and a dissolve at once. Lime flecks fade half as much.
+      // [residue] Particles don't vanish: they drop to a faint 22% screen of the print, and the
+      // standing print fades down to the same, so the hovered photo keeps a subtle dither over it
+      // (as the first version did).
+      const fade = Math.max(RESIDUE, Math.round(255 * (1 - 0.85 * p)));
       const limeFade = Math.round(255 * (1 - 0.45 * p));
       for (let c = 0; c < w * h; c++) {
         const i = c * 4;
         const at = order[c];
         if (at < q - FLASH) {
-          dst[i + 3] = 0; // gone: the photo shows through
+          dst[i] = src[i]; // gone: only a faint screen of the print stays over the photo
+          dst[i + 1] = src[i + 1];
+          dst[i + 2] = src[i + 2];
+          dst[i + 3] = RESIDUE;
         } else if (moving && at < q) {
           dst[i] = LIME[0]; // about to go
           dst[i + 1] = LIME[1];
