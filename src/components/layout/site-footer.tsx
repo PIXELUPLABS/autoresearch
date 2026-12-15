@@ -61,9 +61,11 @@ export function SiteFooter() {
       />
 
 
-      {/* Right edge on the content edge, like every section (left: 24px inside the ink panel) */}
-      <div className="frame relative pr-(--content-inset) pl-[calc(var(--frame-inset)+24px)]">
-        <div className="flex flex-col gap-10 pt-10 pb-12 md:flex-row md:items-start md:justify-between md:gap-12 lg:min-h-[276px] lg:pb-0">
+      {/* Right edge on the content edge, like every section (left: 24px inside the ink panel).
+          [height] From 1024 the footer is at least 55% of the screen tall (it was 340px, a strip):
+          the top row takes the extra height and the legal row sits on the bottom. */}
+      <div className="frame relative pr-(--content-inset) pl-[calc(var(--frame-inset)+24px)] lg:flex lg:min-h-[calc(var(--vh)*0.55)] lg:flex-col">
+        <div className="flex flex-col gap-10 pt-10 pb-12 md:flex-row md:items-start md:justify-between md:gap-12 lg:min-h-[276px] lg:flex-1 lg:pb-0">
           <div className="flex min-w-0 flex-col items-start">
             <p {...reveal("wipe")} className="inline-flex bg-lime leading-none px-[0.43em] py-[0.215em] text-[1.625rem] min-[375px]:text-[2rem] md:text-[2.125rem] lg:text-[3.3205625rem]">
               <span className="font-wordmark leading-none font-semibold tracking-[-0.04em] whitespace-nowrap text-black/80">
