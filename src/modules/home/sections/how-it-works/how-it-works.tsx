@@ -31,7 +31,7 @@ const W = 1440;
 const x = (px: number) => `${(px / W) * 100}%`;
 /** Left edge for a 1:1 glyph whose Figma anchor `ax` must stay on the stretched line. */
 const at = (ax: number, left: number) => `calc(${x(ax)} - ${(ax - left).toFixed(2)}px)`;
-const BLEED = "min(0px, calc((100% - 100vw) / 2))";
+const BLEED = "min(0px, calc((100% - var(--vw)) / 2))";
 
 const [s1, s2, s3, s4] = steps;
 

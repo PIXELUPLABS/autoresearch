@@ -86,7 +86,7 @@ export function Hero() {
             the box's right side stays where the candidate lines leave it. */}
         <div
           className="ar-intro-wipe absolute inset-y-0 bg-ink [--dur:1.2s]"
-          style={{ left: "min(0px, calc((100% - 100vw) / 2))", right: `calc(100% - ${colEnd(4)})`, ...delay(150) }}
+          style={{ left: "min(0px, calc((100% - var(--vw)) / 2))", right: `calc(100% - ${colEnd(4)})`, ...delay(150) }}
         />
         <div className="absolute" style={{ left: x(64), top: y(72), width: x(1376) }}>
           <CandidatesFigure idPrefix="hero-fig-lg" className="block w-full" />

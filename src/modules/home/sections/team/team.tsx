@@ -70,9 +70,9 @@ const stagger = [
 /* Ink block edges (lg+): half gutter = 36/352 of a card; outer edges bleed. */
 /* md (2-up): blocks meet mid-gutter (16px) so a card's ink never paints over its neighbour. */
 const inkEdges = [
-  "md:-right-4 lg:-left-[100vw] lg:-right-[10.227%]",
+  "md:-right-4 lg:-left-(--vw) lg:-right-[10.227%]",
   "md:-left-4 lg:-left-[10.227%] lg:-right-[10.227%]",
-  "lg:-left-[10.227%] lg:-right-[100vw]",
+  "lg:-left-[10.227%] lg:-right-(--vw)",
 ];
 
 /* 5% white dot grid on the ink (Figma pattern: 1.54px squares every 13.86px). */
@@ -93,7 +93,7 @@ function PersonCard({ person, index }: { person: Person; index: number }) {
       <div
         aria-hidden
         className={cn(
-          "absolute -right-[100vw] bottom-0 -left-[100vw] -z-10 bg-ink",
+          "absolute -right-(--vw) bottom-0 -left-(--vw) -z-10 bg-ink",
           inkTexture,
           inkEdges[index],
         )}

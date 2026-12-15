@@ -64,6 +64,82 @@
   }
 }
 
+/* [ultrawide] The design is a 1660px frame; on 2K / 4K screens it shrank to a narrow column in a
+ * field of paper. From 2160px the whole page is zoomed in steps (width / 1920), so it always lays
+ * out between 1920 and ~2130 CSS px: 4K looks like 1920 at 2×. Media queries still see the real
+ * width, so this only runs above every layout breakpoint.
+ * --vw: zoom scales 100vw too (it would be twice the screen at 2×), so full-bleed edges use
+ * var(--vw), the viewport width in the page's own (zoomed) px. */
+:root {
+  --vw: 100vw;
+}
+@media (min-width: 2160px) {
+  html {
+    zoom: 1.125;
+    --vw: calc(100vw / 1.125);
+  }
+}
+@media (min-width: 2400px) {
+  html {
+    zoom: 1.25;
+    --vw: calc(100vw / 1.25);
+  }
+}
+@media (min-width: 2640px) {
+  html {
+    zoom: 1.375;
+    --vw: calc(100vw / 1.375);
+  }
+}
+@media (min-width: 2880px) {
+  html {
+    zoom: 1.5;
+    --vw: calc(100vw / 1.5);
+  }
+}
+@media (min-width: 3120px) {
+  html {
+    zoom: 1.625;
+    --vw: calc(100vw / 1.625);
+  }
+}
+@media (min-width: 3360px) {
+  html {
+    zoom: 1.75;
+    --vw: calc(100vw / 1.75);
+  }
+}
+@media (min-width: 3600px) {
+  html {
+    zoom: 1.875;
+    --vw: calc(100vw / 1.875);
+  }
+}
+@media (min-width: 3840px) {
+  html {
+    zoom: 2;
+    --vw: calc(100vw / 2);
+  }
+}
+@media (min-width: 4320px) {
+  html {
+    zoom: 2.25;
+    --vw: calc(100vw / 2.25);
+  }
+}
+@media (min-width: 4800px) {
+  html {
+    zoom: 2.5;
+    --vw: calc(100vw / 2.5);
+  }
+}
+@media (min-width: 5120px) {
+  html {
+    zoom: 2.6667;
+    --vw: calc(100vw / 2.6667);
+  }
+}
+
 /* ------------------------------------------------------------------
  * Type styles · one utility per Figma text style (AR/Web/*).
  * Figma rounds line heights to whole pixels (18 × 1.4 → 25), so the

@@ -52,7 +52,7 @@ export function Trust() {
           height={192}
           rows={cloudRows(true)}
           offset={[40, 200]}
-          className="plate-bleed absolute right-0 hidden w-[23.333cqw] mix-blend-darken [--bh:221.3px] [--bw:387.3px] [--gutter:max(0px,calc((100vw-100cqw)/2))] lg:top-[160px] lg:block"
+          className="plate-bleed absolute right-0 hidden w-[23.333cqw] mix-blend-darken [--bh:221.3px] [--bw:387.3px] [--gutter:max(0px,calc((var(--vw)-100cqw)/2))] lg:top-[160px] lg:block"
         />
 
         {/* ── Ink panel · stepped ─────────────────────────────── */}
@@ -61,7 +61,7 @@ export function Trust() {
           {/* body: full bleed below 1024, bleeds left of the frame above 1440 */}
           <div
             aria-hidden
-            className="absolute inset-y-0 right-[min(0px,calc((100cqw-100vw)/2))] left-[min(0px,calc((100cqw-100vw)/2))] bg-ink lg:right-0"
+            className="absolute inset-y-0 right-[min(0px,calc((100cqw-var(--vw))/2))] left-[min(0px,calc((100cqw-var(--vw))/2))] bg-ink lg:right-0"
           />
           {/* step: 128 wide, 64 from the top, 128 from the bottom */}
           <div aria-hidden className="absolute top-16 bottom-32 left-full hidden w-[calc((100cqw-2*var(--content-inset))*0.176667)] bg-ink lg:block" />
