@@ -52,7 +52,7 @@ const SPINE_LINE = 30;
  * [motion] Props for a spine callout that waits for the scroll-drawn line: it reveals when it
  * reaches the line's height (SPINE_LINE), `ms` after. `steps` sets the typed wipe's character count.
  */
-function atLine(kind: "type" | "fade" | "pop", ms: number, style?: CSSProperties, steps?: number) {
+function atLine(kind: "type" | "fade", ms: number, style?: CSSProperties, steps?: number) {
   const r = reveal(kind, ms, SPINE_LINE);
   return {
     "data-reveal": r["data-reveal"],
@@ -63,8 +63,46 @@ function atLine(kind: "type" | "fade" | "pop", ms: number, style?: CSSProperties
 
 type RevealProps = ReturnType<typeof atLine>;
 
+/**
+ * [draw] Props for a spine figure that draws in (strokes along their length, fills fade after)
+ * when it reaches the scroll-drawn line, `ms` after. Was: scaled in ("pop").
+ * `line: false` draws it at the usual reveal line instead (the stacked layout has no scroll-drawn line).
+ */
+function drawAt(ms = 0, dur = 700, line: number | false = SPINE_LINE) {
+  return {
+    "data-draw": "",
+    ...(line !== false && { "data-reveal-line": String(line) }),
+    style: { "--rd": `${ms}ms`, "--dur": `${dur}ms` } as CSSProperties,
+  };
+}
+
+type DrawProps = ReturnType<typeof drawAt>;
+
+/**
+ * [draw] A horizontal branch off the spine (Figma x1 → x2 at y, in 1440-frame units), drawn left to
+ * right once it reaches the scroll-drawn line. It stretches with the frame like `SpineLines`;
+ * only x is scaled, so the 1px stroke keeps its width.
+ */
+function SpineBranch({ x1, x2, y, stroke, opacity, ms = 0, dur }: { x1: number; x2: number; y: number; stroke: string; opacity: number; ms?: number; dur: number }) {
+  const draw = drawAt(ms, dur);
+  return (
+    <svg
+      aria-hidden
+      viewBox={`0 0 ${x2 - x1} 1`}
+      preserveAspectRatio="none"
+      fill="none"
+      className="absolute h-px overflow-visible"
+      {...draw}
+      style={{ ...draw.style, left: x(x1), width: `calc(${x(x2)} - ${x(x1)})`, top: y - 0.5 }}
+    >
+      <path d={`M0 0.5H${x2 - x1}`} stroke={stroke} strokeOpacity={opacity} pathLength={1} />
+    </svg>
+  );
+}
+
 function Glyph({ name, ax, top, left }: { name: SpinePieceName; ax: number; top: number; left: number }) {
-  return <SpineGlyph name={name} className="absolute" {...reveal("pop", 0, SPINE_LINE)} style={{ left: at(ax, left), top }} />;
+  const draw = drawAt();
+  return <SpineGlyph name={name} className="absolute" {...draw} style={{ ...draw.style, left: at(ax, left), top }} />;
 }
 
 /** A node square on the spine with its number centred in it. */
@@ -74,18 +112,20 @@ function SpineNode({
   className,
   style,
   numberClassName,
-  ...rest
+  draw,
 }: {
   name: "node01" | "node02" | "node03" | "node04";
   n: string;
   className?: string;
   style?: CSSProperties;
   numberClassName?: string;
-} & Partial<ReturnType<typeof reveal>>) {
+  draw: DrawProps;
+}) {
   return (
-    <span className={cn("grid place-items-center", className)} style={style} data-reveal={rest["data-reveal"]} data-reveal-line={rest["data-reveal-line"]}>
+    <span className={cn("grid place-items-center", className)} {...draw} style={{ ...draw.style, ...style }}>
       <SpineGlyph name={name} className="col-start-1 row-start-1" />
-      <span className={cn("col-start-1 row-start-1 text-micro", numberClassName)}>{n}</span>
+      {/* [draw] the number fades in once the square is drawn (`.ar-staged`) */}
+      <span className={cn("ar-staged col-start-1 row-start-1 text-micro [--at:450ms]", numberClassName)}>{n}</span>
     </span>
   );
 }
@@ -100,14 +140,15 @@ function ElfBox({ className, style, revealProps }: { className?: string; style?:
 }
 
 /** Entry → Loop → Exit control-flow sketch with its three labels (1:1 Figma size, 137 × 153). */
-function EntryLoopExit({ className, style, revealProps }: { className?: string; style?: CSSProperties; revealProps?: RevealProps }) {
+function EntryLoopExit({ className, style, drawProps }: { className?: string; style?: CSSProperties; drawProps: DrawProps }) {
   return (
-    <div className={cn("relative h-[153px] w-[140px]", className)} {...revealProps} style={{ ...style, ...revealProps?.style }}>
-      {/* glyph box starts at Figma (975.5, 401.5); labels relative to it */}
+    <div className={cn("relative h-[153px] w-[140px]", className)} {...drawProps} style={{ ...drawProps.style, ...style }}>
+      {/* glyph box starts at Figma (975.5, 401.5); labels relative to it.
+          [draw] Each label fades in as its box is drawn (timings in spine-glyph DRAW_ORDER). */}
       <SpineGlyph name="entryLoopExit" className="absolute top-[15.5px] left-0" />
-      <span className={cn(microInk, "absolute top-0 left-[0.5px]")}>Entry</span>
-      <span className={cn(microInk, "absolute top-[140px] left-[0.5px]")}>Loop</span>
-      <span className={cn(microInk, "absolute top-[140px] left-[110.5px]")}>Exit</span>
+      <span className={cn(microInk, "ar-staged absolute top-0 left-[0.5px] [--at:200ms]")}>Entry</span>
+      <span className={cn(microInk, "ar-staged absolute top-[140px] left-[0.5px] [--at:650ms]")}>Loop</span>
+      <span className={cn(microInk, "ar-staged absolute top-[140px] left-[110.5px] [--at:950ms]")}>Exit</span>
     </div>
   );
 }
@@ -185,19 +226,21 @@ export function HowItWorks() {
         <div role="img" aria-label={diagramLabel} className="pointer-events-none absolute inset-0">
           <SpineLines className="ar-spine-scroll absolute inset-x-0 top-0 h-[1808px] w-full" />
           <ElfBox className="absolute top-[216px] -translate-x-1/2" style={{ left: x(720) }} revealProps={atLine("fade", 0)} />
-          <SpineNode name="node01" n="01" className="absolute top-[399.5px]" style={{ left: at(720, 704.5) }} {...reveal("pop", 0, SPINE_LINE)} numberClassName="text-ink" />
-          {/* [motion] Callouts wait for the line: the label types as the Lift line arrives, then the model pops */}
+          <SpineNode name="node01" n="01" className="absolute top-[399.5px]" style={{ left: at(720, 704.5) }} draw={drawAt()} numberClassName="text-ink" />
+          {/* [motion] Callouts wait for the line: the Lift line draws out to the model as its label types,
+              then the model draws */}
+          <SpineBranch x1={735} x2={976} y={415} stroke="#3E4989" opacity={0.85} ms={100} dur={600} />
           <span className={cn(microInk, "absolute top-[399px] -translate-x-1/2")} {...atLine("type", 120, { left: x(856.5) }, 4)}>
             Lift
           </span>
-          <EntryLoopExit className="absolute top-[386px]" style={{ left: at(976, 975.5) }} revealProps={atLine("pop", 260)} />
+          <EntryLoopExit className="absolute top-[386px]" style={{ left: at(976, 975.5) }} drawProps={drawAt(500)} />
           <span
             className={cn(microInk, "absolute top-[552px] xl:top-[410px] xl:[--o:154px]")}
-            {...atLine("type", 520, { left: `calc(${x(976)} + var(--o, 0px))` }, 21)}
+            {...atLine("type", 1300, { left: `calc(${x(976)} + var(--o, 0px))` }, 21)}
           >
             Lifted model · SSA IR
           </span>
-          <SpineNode name="node02" n="02" className="absolute top-[684px]" style={{ left: at(720, 704) }} {...reveal("pop", 0, SPINE_LINE)} numberClassName="text-ink" />
+          <SpineNode name="node02" n="02" className="absolute top-[684px]" style={{ left: at(720, 704) }} draw={drawAt()} numberClassName="text-ink" />
           <Legend className="absolute top-[780px]" style={{ left: colStart(1) }} revealProps={atLine("fade", 0)} />
           {/* [grid] Sits on the paper step above the panel, on the step's edge (column 2) */}
           <span className="absolute top-[922px] text-micro whitespace-nowrap text-ink-subtle" {...atLine("type", 120, { left: colStart(2) }, 14)}>
@@ -205,14 +248,15 @@ export function HowItWorks() {
           </span>
           <Glyph name="rejectLeft" ax={636.8} left={631.8} top={985.05} />
           <Glyph name="rejectRight" ax={803.2} left={798.2} top={985.05} />
-          <SpineNode name="node03" n="03" className="absolute top-[1072px]" style={{ left: at(720, 692) }} {...reveal("pop", 0, SPINE_LINE)} numberClassName="text-ink" />
-          <span className="absolute top-[1080px] text-micro whitespace-nowrap text-white/95" {...atLine("type", 260, { right: "var(--content-inset)" }, 23)}>
+          <SpineNode name="node03" n="03" className="absolute top-[1072px]" style={{ left: at(720, 692) }} draw={drawAt()} numberClassName="text-ink" />
+          <SpineBranch x1={737} x2={1320} y={1100} stroke="white" opacity={0.9} ms={250} dur={900} />
+          <span className="absolute top-[1080px] text-micro whitespace-nowrap text-white/95" {...atLine("type", 700, { right: "var(--content-inset)" }, 23)}>
             Machine-checked theorem
           </span>
-          <span className="absolute top-[1110px] text-micro whitespace-nowrap text-white/55" {...atLine("type", 480, { right: "var(--content-inset)" }, 25)}>
+          <span className="absolute top-[1110px] text-micro whitespace-nowrap text-white/55" {...atLine("type", 950, { right: "var(--content-inset)" }, 25)}>
             Re-run locally in seconds
           </span>
-          <SpineNode name="node04" n="04" className="absolute top-[1289px]" style={{ left: at(720, 704) }} {...reveal("pop", 0, SPINE_LINE)} numberClassName="text-white" />
+          <SpineNode name="node04" n="04" className="absolute top-[1289px]" style={{ left: at(720, 704) }} draw={drawAt()} numberClassName="text-white" />
           <Glyph name="bracketLeft" ax={664} left={655} top={1479} />
           <Glyph name="bracketMid" ax={720} left={711} top={1479} />
           <Glyph name="bracketRight" ax={776} left={767} top={1479} />
@@ -239,15 +283,15 @@ export function HowItWorks() {
       {/* ═════════ <1024px · stacked (derived, no design) ═════════ */}
       <div className="lg:hidden">
         <ol className="content flex flex-col">
-          <MobileStep node={<SpineNode name="node01" n="01" numberClassName="text-ink" />} tone="paper">
+          <MobileStep node={<SpineNode draw={drawAt(0, 700, false)} name="node01" n="01" numberClassName="text-ink" />} tone="paper">
             <ElfBox className="mb-8 items-start" />
             <StepBlock step={s1} tone="paper" idPrefix="m" />
             <div className="mt-6 flex flex-wrap items-start gap-x-6 gap-y-3">
-              <EntryLoopExit />
+              <EntryLoopExit drawProps={drawAt(200, 700, false)} />
               <p className="pt-[29px] text-micro text-ink-subtle">Lift → Lifted model · SSA IR</p>
             </div>
           </MobileStep>
-          <MobileStep node={<SpineNode name="node02" n="02" numberClassName="text-ink" />} tone="paper">
+          <MobileStep node={<SpineNode draw={drawAt(0, 700, false)} name="node02" n="02" numberClassName="text-ink" />} tone="paper">
             <StepBlock step={s2} tone="paper" idPrefix="m" />
           </MobileStep>
         </ol>
@@ -260,12 +304,12 @@ export function HowItWorks() {
             </Heading>
             <ol className="flex flex-col">
               <MobileStep
-                node={<SpineNode name="node03" n="03" numberClassName="text-ink" />}
+                node={<SpineNode draw={drawAt(0, 700, false)} name="node03" n="03" numberClassName="text-ink" />}
                 tone="ink"
               >
                 <StepBlock step={s3} tone="ink" idPrefix="m" />
               </MobileStep>
-              <MobileStep node={<SpineNode name="node04" n="04" numberClassName="text-white" />} tone="ink">
+              <MobileStep node={<SpineNode draw={drawAt(0, 700, false)} name="node04" n="04" numberClassName="text-white" />} tone="ink">
                 <StepBlock step={s4} tone="ink" idPrefix="m" />
               </MobileStep>
             </ol>
@@ -305,7 +349,8 @@ function MobileStep({
             tone === "ink" ? "bg-white/60" : "bg-[#3E4989]",
           )}
         />
-        <span className="relative" data-reveal="pop">{node}</span>
+        {/* [draw] the node square draws in (was: scaled in) */}
+        <span className="relative">{node}</span>
       </div>
       <div data-reveal="rise">{children}</div>
     </li>
