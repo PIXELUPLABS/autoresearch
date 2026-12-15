@@ -39,7 +39,7 @@ export function SpineGlyph({
   className?: string;
   style?: CSSProperties;
   "data-draw"?: string;
-  "data-redraw"?: string;
+  "data-hover-host"?: string;
   "data-reveal-line"?: string;
 }) {
   const { box, paths } = spinePieces[name];

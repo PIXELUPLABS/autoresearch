@@ -93,7 +93,6 @@ function SpineBranch({ x1, x2, y, stroke, opacity, ms = 0, dur }: { x1: number; 
       fill="none"
       className="absolute h-px overflow-visible"
       {...draw}
-      data-redraw=""
       style={{ ...draw.style, left: x(x1), width: `calc(${x(x2)} - ${x(x1)})`, top: y - 0.5 }}
     >
       <path d={`M0 0.5H${x2 - x1}`} stroke={stroke} strokeOpacity={opacity} pathLength={1} />
@@ -103,7 +102,12 @@ function SpineBranch({ x1, x2, y, stroke, opacity, ms = 0, dur }: { x1: number; 
 
 function Glyph({ name, ax, top, left }: { name: SpinePieceName; ax: number; top: number; left: number }) {
   const draw = drawAt();
-  return <SpineGlyph name={name} className="pointer-events-auto absolute" {...draw} data-redraw="" style={{ ...draw.style, left: at(ax, left), top }} />;
+  return <SpineGlyph
+      name={name}
+      className="pointer-events-auto absolute"
+      {...draw}
+      data-hover-host={name.startsWith("reject") ? "reject" : "bracket"}
+      style={{ ...draw.style, left: at(ax, left), top }} />;
 }
 
 /** A node square on the spine with its number centred in it. */
@@ -123,7 +127,7 @@ function SpineNode({
   draw: DrawProps;
 }) {
   return (
-    <span className={cn("pointer-events-auto grid place-items-center", className)} {...draw} style={{ ...draw.style, ...style }} data-redraw>
+    <span className={cn("pointer-events-auto grid place-items-center", className)} {...draw} style={{ ...draw.style, ...style }} data-hover-host="node">
       <SpineGlyph name={name} className="col-start-1 row-start-1" />
       {/* [draw] the number fades in once the square is drawn (`.ar-staged`) */}
       <span className={cn("ar-staged col-start-1 row-start-1 text-micro [--at:450ms]", numberClassName)}>{n}</span>
@@ -143,7 +147,7 @@ function ElfBox({ className, style, revealProps }: { className?: string; style?:
 /** Entry → Loop → Exit control-flow sketch with its three labels (1:1 Figma size, 137 × 153). */
 function EntryLoopExit({ className, style, drawProps }: { className?: string; style?: CSSProperties; drawProps: DrawProps }) {
   return (
-    <div className={cn("pointer-events-auto relative h-[153px] w-[140px]", className)} {...drawProps} style={{ ...drawProps.style, ...style }} data-redraw>
+    <div className={cn("pointer-events-auto relative h-[153px] w-[140px]", className)} {...drawProps} style={{ ...drawProps.style, ...style }} data-hover-host="model">
       {/* glyph box starts at Figma (975.5, 401.5); labels relative to it.
           [draw] Each label fades in as its box is drawn (timings in spine-glyph DRAW_ORDER). */}
       <SpineGlyph name="entryLoopExit" className="absolute top-[15.5px] left-0" />

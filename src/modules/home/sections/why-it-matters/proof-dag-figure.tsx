@@ -30,17 +30,23 @@ export function ProofDagFigure({ className, viewBox, preserveAspectRatio }: Prop
           (without pathLength the CSS treated them as shapes and they popped in whole). */}
       <g stroke="#1A1B20" strokeOpacity="0.85">
         {EDGES_1.map((d) => (
-          <path key={d} d={d} pathLength={1} style={at(DAG_AT.edges1)} />
+          <path key={d} d={d} pathLength={1} style={at(DAG_AT.edges1)} data-hover="reuse" />
         ))}
         {EDGES_2.map((d) => (
-          <path key={d} d={d} pathLength={1} style={at(DAG_AT.edges2)} />
+          <path
+            key={d}
+            d={d}
+            pathLength={1}
+            style={at(DAG_AT.edges2)}
+            data-hover={d.endsWith("L176 204") ? "reuse" : undefined}
+          />
         ))}
       </g>
       <path d="M203.5 44.5H148.5V65.5H203.5V44.5Z" fill="#F5E9DF" stroke="#1A1B20" style={at(DAG_AT.root)} />
       <path d="M127.5 124.5H72.5V145.5H127.5V124.5Z" fill="#F5E9DF" stroke="#1A1B20" style={at(DAG_AT.tier2)} />
       <path d="M279.5 124.5H224.5V145.5H279.5V124.5Z" fill="#F5E9DF" stroke="#1A1B20" style={at(DAG_AT.tier2 + 80)} />
       <path d="M71.5 204.5H16.5V225.5H71.5V204.5Z" fill="#F5E9DF" stroke="#1A1B20" style={at(DAG_AT.tier3)} />
-      <path d="M204 204H148V226H204V204Z" fill="#1A1B20" style={at(DAG_AT.tier3 + 80)} />
+      <path data-hover="reuse-node" d="M204 204H148V226H204V204Z" fill="#1A1B20" style={at(DAG_AT.tier3 + 80)} />
       <path d="M335.5 204.5H280.5V225.5H335.5V204.5Z" fill="#F5E9DF" stroke="#1A1B20" style={at(DAG_AT.tier3 + 160)} />
     </svg>
   );

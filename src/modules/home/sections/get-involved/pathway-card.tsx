@@ -203,8 +203,8 @@ export function PathwayCard({ className, ...rest }: PathwayCardProps) {
             </div>
 
             {/* Item */}
-            {/* [hover] the thumbnail re-traces under the pointer */}
-            <div className="flex items-start gap-4 border-b border-ink p-5 md:gap-7 md:p-8" data-redraw>
+            {/* [hover] the thumbnail's hatching deepens under the pointer (motion.css) */}
+            <div className="flex items-start gap-4 border-b border-ink p-5 md:gap-7 md:p-8" data-hover-host="pathway">
               <div
                 className="size-[88px] shrink-0 overflow-clip bg-node-cream md:size-[110px]"
                 data-draw

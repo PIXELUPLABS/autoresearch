@@ -376,3 +376,91 @@ html[data-motion] [data-draw]:not([data-inview]) .ar-staged {
     transition: stroke 0.3s var(--ease-fade);
   }
 }
+
+/* ── [hover] Diagram micro-interactions ────────────────────────────
+ * Small, specific touches, never a redraw. They only apply once a figure has
+ * finished drawing in ([data-drawn], set by MotionObserver), and only with a
+ * mouse and no reduced-motion preference. A host ([data-hover-host]) is the
+ * card or piece under the pointer; it may be the figure itself. */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  [data-drawn] path {
+    transition:
+      stroke 0.35s var(--ease-fade),
+      stroke-opacity 0.35s var(--ease-fade),
+      fill 0.35s var(--ease-fade),
+      stroke-width 0.35s var(--ease-fade),
+      translate 0.45s var(--ease-out),
+      rotate 0.5s var(--ease-out);
+  }
+  [data-drawn] [data-hover="cross"],
+  [data-drawn] [data-hover="lift-head"],
+  [data-hover-host="reject"] path {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  /* Atlas: the overlap, where the specs agree, comes forward */
+  [data-hover-host]:hover [data-drawn] [data-hover="overlap"] {
+    stroke: #3e4989;
+  }
+  [data-hover-host]:hover [data-drawn] [data-hover="overlap-hatch"],
+  [data-hover-host]:hover [data-drawn] [data-hover="leader"] {
+    stroke-opacity: 1;
+  }
+
+  /* Compiler: the cross turns a quarter, the lift arrow nudges down, the IR hatching lightens */
+  [data-hover-host]:hover [data-drawn] [data-hover="cross"] {
+    rotate: 90deg;
+  }
+  [data-hover-host]:hover [data-drawn] [data-hover="lift-head"] {
+    translate: 0 3px;
+  }
+  [data-hover-host]:hover [data-drawn] [data-hover="ssa-hatch"] {
+    stroke: #cbcce8;
+  }
+
+  /* Proof DAG: the route from the root to the node verified once lights up */
+  [data-hover-host]:hover [data-drawn] [data-hover="reuse"] {
+    stroke: #3e4989;
+    stroke-opacity: 1;
+    stroke-width: 1.6;
+  }
+  [data-hover-host]:hover [data-drawn] [data-hover="reuse-node"] {
+    fill: #3e4989;
+  }
+
+  /* Pathway thumbnails: the periwinkle hatching deepens */
+  [data-hover-host="pathway"]:hover [data-drawn] path[stroke="#7D89BF"] {
+    stroke: #3e4989;
+  }
+
+  /* Spine: a node's outline takes the accent (indigo on paper, lime on ink), a reject mark
+     turns a quarter, a bracket lights up, the lifted model's boxes tint lavender */
+  [data-hover-host="node"][data-drawn]:hover path[stroke="#1A1B20"] {
+    stroke: #3e4989;
+  }
+  [data-hover-host="node"][data-drawn]:hover path[stroke="white"],
+  [data-hover-host="bracket"][data-drawn]:hover path {
+    stroke: #e0e39f;
+  }
+  [data-hover-host="reject"][data-drawn]:hover path {
+    rotate: 90deg;
+  }
+  [data-hover-host="model"][data-drawn]:hover path[fill="#F5E9DF"] {
+    fill: #cbcce8;
+  }
+
+  /* Research brackets: the four corners open out */
+  [data-hover-host="research"]:hover [data-drawn] [data-corner="tl"] {
+    translate: -3px -3px;
+  }
+  [data-hover-host="research"]:hover [data-drawn] [data-corner="tr"] {
+    translate: 3px -3px;
+  }
+  [data-hover-host="research"]:hover [data-drawn] [data-corner="br"] {
+    translate: 3px 3px;
+  }
+  [data-hover-host="research"]:hover [data-drawn] [data-corner="bl"] {
+    translate: -3px 3px;
+  }
+}

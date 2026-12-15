@@ -20,6 +20,8 @@ const SELECTOR = "[data-reveal],[data-draw]";
  * `pathLength="1"` so CSS can draw it in; [draw] a stroked path that is
  * also filled (a box) gets `data-fill`, so its fill fades in after the
  * outline (was: only stroke-only paths drew; boxes popped in).
+ * [hover] Once a figure's intro has finished it gets `data-drawn`: the
+ * diagram hover touches in motion.css only apply from then on.
  */
 export function MotionObserver() {
   useEffect(() => {
@@ -35,6 +37,23 @@ export function MotionObserver() {
       if (fill && fill !== "none") path.setAttribute("data-fill", "");
     });
 
+    const settle = (el: Element) => {
+      if (!el.hasAttribute("data-draw")) return;
+      // Two frames, so the intro's CSS animations exist before we wait on them
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          const intro = el
+            .getAnimations({ subtree: true })
+            .filter((a) => a.effect?.getComputedTiming().iterations !== Infinity);
+          Promise.allSettled(intro.map((a) => a.finished)).then(() => el.setAttribute("data-drawn", ""));
+        }),
+      );
+    };
+    const show = (el: Element) => {
+      el.setAttribute("data-inview", "");
+      settle(el);
+    };
+
     const observers = new Map<string, IntersectionObserver>();
     const observerFor = (line: string) => {
       let io = observers.get(line);
@@ -44,7 +63,7 @@ export function MotionObserver() {
             for (const entry of entries) {
               const passed = entry.boundingClientRect.bottom < 0;
               if (entry.isIntersecting || passed) {
-                entry.target.setAttribute("data-inview", "");
+                show(entry.target);
                 self.unobserve(entry.target);
               }
             }
@@ -71,7 +90,7 @@ export function MotionObserver() {
       for (const el of pending) {
         if (el.hasAttribute("data-inview")) pending.delete(el);
         else if (el.getBoundingClientRect().bottom < 0) {
-          el.setAttribute("data-inview", "");
+          show(el);
           pending.delete(el);
         }
       }

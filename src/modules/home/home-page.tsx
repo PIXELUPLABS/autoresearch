@@ -1,6 +1,5 @@
 import { MotionObserver } from "@/components/motion/motion-observer";
 import { ScrollDrift } from "@/components/motion/scroll-drift";
-import { HoverRedraw } from "@/components/motion/hover-redraw";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { GetInvolved } from "./sections/get-involved";
 import { Hero } from "./sections/hero";
@@ -28,8 +27,6 @@ export function HomePage() {
       <MotionObserver />
       {/* Drives every [data-drift] (barrier and team cards, the proof list, terminal, pathway card, right-hand steps, cloud plates) */}
       <ScrollDrift />
-      {/* [hover] Diagrams re-trace their lines under the pointer ([data-redraw] hosts) */}
-      <HoverRedraw />
     </>
   );
 }

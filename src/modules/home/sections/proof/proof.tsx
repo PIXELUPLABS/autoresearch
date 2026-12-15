@@ -80,7 +80,7 @@ function Status({ children, tone }: { children: React.ReactNode; tone: "ink" | "
 }
 
 /** 30 × 30 corner bracket marking a research card on the route (stroke centred on the box edge).
- * [draw] It draws in with its card, and re-traces when the card is hovered ([data-redraw]). */
+ * [draw] It draws in with its card; [hover] its four corners open out a little when the card is hovered. */
 function Bracket({ className }: { className?: string }) {
   return (
     <svg
@@ -94,7 +94,10 @@ function Bracket({ className }: { className?: string }) {
       data-draw
       style={{ "--rd": "250ms", "--dur": "700ms" } as CSSProperties}
     >
-      <path d="M0 8V0H8M22 0H30V8M30 22V30H22M8 30H0V22" stroke="#1A1B20" />
+      <path data-corner="tl" d="M0 8V0H8" stroke="#1A1B20" />
+      <path data-corner="tr" d="M22 0H30V8" stroke="#1A1B20" />
+      <path data-corner="br" d="M30 22V30H22" stroke="#1A1B20" />
+      <path data-corner="bl" d="M8 30H0V22" stroke="#1A1B20" />
     </svg>
   );
 }
@@ -245,7 +248,7 @@ export function Proof() {
             {research.map((item, i) => (
               <li
                 key={item.title}
-                data-redraw
+                data-hover-host="research"
                 className="relative grid grid-cols-[1.875rem_minmax(0,1fr)] gap-x-5 pb-10 last:pb-0 md:gap-x-8 lg:flex lg:flex-col lg:pb-0"
                 {...reveal("rise", 150 + i * 120)}
               >

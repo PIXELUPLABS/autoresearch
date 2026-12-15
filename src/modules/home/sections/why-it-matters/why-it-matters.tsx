@@ -317,7 +317,7 @@ export function WhyItMatters() {
                 b.offset,
               )}
               {...reveal("rise", i * 120)}
-              data-redraw
+              data-hover-host="tile"
             >
               {/* Drifts up into place as it scrolls (ScrollDrift): 60 / 160 / 260px, keeping the stagger. */}
               <div
