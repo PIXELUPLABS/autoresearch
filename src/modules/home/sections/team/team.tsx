@@ -171,7 +171,7 @@ export function Team() {
         {/* ── People ─────────────────────────────────────────── */}
         <div className="content mt-12 lg:mt-[52px]">
           <div className="@container relative">
-            <ul className="relative isolate grid items-start gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-[calc(100cqw*72/1200)]">
+            <ul className="relative isolate grid items-start gap-x-8 gap-y-12 md:grid-cols-2 md:gap-x-[6%] lg:grid-cols-3 lg:gap-x-[calc(100cqw*72/1200)]">
               {people.map((person, i) => (
                 <PersonCard key={person.name} person={person} index={i} />
               ))}

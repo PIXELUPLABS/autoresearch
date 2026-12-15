@@ -23,7 +23,7 @@ export function StepBlock({ step, tone, idPrefix, className, style, reveal }: St
       style={{ ...reveal?.style, ...style }}
       aria-labelledby={`how-it-works-${idPrefix}-step-${step.n}`}>
       <p className={cn("text-micro", onInk ? "text-white/80" : "text-ink")}>Step {step.n}</p>
-      <h3 id={`how-it-works-${idPrefix}-step-${step.n}`} className={cn("text-headline-s", onInk ? "text-white/95" : "text-ink")}>
+      <h3 id={`how-it-works-${idPrefix}-step-${step.n}`} className={cn("text-headline-s text-balance", onInk ? "text-white/95" : "text-ink")}>
         {step.title}
       </h3>
       {step.tag && (

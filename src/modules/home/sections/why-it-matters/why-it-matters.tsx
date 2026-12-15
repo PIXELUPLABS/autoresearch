@@ -299,7 +299,7 @@ export function WhyItMatters() {
         </div>
 
         {/* ── Barrier columns ────────────────────────────────── */}
-        <ol className="mt-12 grid grid-cols-1 gap-y-14 md:grid-cols-2 md:gap-x-8 lg:mt-9 lg:grid-cols-[repeat(3,29.3333%)] lg:items-start lg:gap-x-[6%]">
+        <ol className="mt-12 grid grid-cols-1 gap-y-14 md:grid-cols-2 md:gap-x-[6%] lg:mt-9 lg:grid-cols-[repeat(3,29.3333%)] lg:items-start lg:gap-x-[6%]">
           {barriers.map((b, i) => (
             <li
               key={b.n}

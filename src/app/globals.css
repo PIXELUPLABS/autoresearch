@@ -194,6 +194,14 @@
   padding-inline: var(--content-inset);
 }
 
+/* [grid] 6-column layout grid for flow layouts inside .content (see src/lib/grid.ts).
+ * Column 11.6667% / gutter 6% of the content box: 140 / 72 at 1440. */
+@utility grid-6 {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: 6%;
+}
+
 @layer base {
   html {
     background: var(--color-paper);

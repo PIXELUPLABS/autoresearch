@@ -180,8 +180,9 @@ export function Proof() {
         </div>
 
         {/* ── Plate + shipped artifacts ──────────────────────── */}
-        {/* Ends on the content edge, like every section (Figma ran it 24px further, to the frame line). */}
-        <div className="relative mt-24 grid grid-cols-[minmax(0,1fr)] gap-10 lg:mt-[92px] lg:grid-cols-[720fr_367fr] lg:gap-16 xl:gap-[113px]">
+        {/* Ends on the content edge, like every section (Figma ran it 24px further, to the frame line).
+            [grid] Plate on columns 1–4, shipped list on 5–6 (where the lead starts). */}
+        <div className="relative mt-24 grid grid-cols-[minmax(0,1fr)] gap-10 lg:mt-[92px] lg:grid-cols-[64.6667%_29.3333%] lg:gap-x-[6%]">
           <Cloud
             src={cloudPlateCorner}
             width={256}
@@ -215,16 +216,17 @@ export function Proof() {
 
         {/* ── Route · shipped to active research ─────────────── */}
         <div className="relative mt-12 lg:mt-0 lg:pt-[101px]">
-          <p className="text-micro mb-6 w-fit text-ink lg:absolute lg:top-[72px] lg:left-10 lg:mb-0" {...reveal("type", 300)}>
+          <p className="text-micro mb-6 w-fit text-ink lg:absolute lg:top-[72px] lg:left-0 lg:mb-0" {...reveal("type", 300)}>
             Active research · not yet shipped
           </p>
 
-          <ul className="grid gap-10 md:grid-cols-2 md:gap-x-12 lg:grid-cols-3 lg:gap-x-[7%]">
+          {/* [grid] Three two-column cards, 6% gutters — the A2 / A5 card row */}
+          <ul className="grid gap-10 md:grid-cols-2 md:gap-x-[6%] lg:grid-cols-3">
             {research.map((item, i) => (
               <li key={item.title} className="relative flex flex-col" {...reveal("rise", 150 + i * 120)}>
                 <Bracket className="shrink-0" />
                 {i < research.length - 1 ? (
-                  <DashedRule className="top-[14.5px] right-[-24.4186%] left-[30px] hidden lg:block" />
+                  <DashedRule className="top-[14.5px] right-[-20.4545%] left-[30px] hidden lg:block" />
                 ) : (
                   <DashedRule className="top-[14.5px] right-[calc(0px-var(--content-inset))] left-[30px] hidden lg:block" />
                 )}

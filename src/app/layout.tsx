@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { GridOverlay } from "@/components/layout/grid-overlay";
 import { SiteHeader } from "@/components/layout/site-header";
 import { InlineScript } from "@/components/motion/inline-script";
 import { ShuffleHover } from "@/components/motion/shuffle-hover";
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader />
         {children}
         <ShuffleHover />
+        <GridOverlay />
       </body>
     </html>
   );

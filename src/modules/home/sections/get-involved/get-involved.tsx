@@ -25,8 +25,8 @@ export function GetInvolved() {
     <Section id="get-involved" labelledBy="get-involved-title">
       <PathwayProvider>
       <div className="content flex flex-col gap-16 pt-(--section-pad) pb-(--section-pad) md:gap-28 lg:flex-row lg:items-start lg:justify-between lg:gap-12 lg:pb-[120px]">
-        {/* ── Intro ─────────────────────────────────────────── */}
-        <div className="flex min-w-0 flex-col items-start lg:max-w-[560px] lg:flex-1">
+        {/* ── Intro · [grid] columns 1–3 ─────────────────────── */}
+        <div className="flex min-w-0 flex-col items-start lg:w-[47%] lg:shrink-0">
           <RunningHead className="text-ink" {...reveal("fade")}>Autoresearch / get involved / 006</RunningHead>
           <Heading id="get-involved-title" size="l" className="mt-[26px] text-ink" {...reveal()}>
             Read the proofs, collaborate, or join.
@@ -35,7 +35,7 @@ export function GetInvolved() {
             Three ways in, depending on what you are here for. Every one starts with work you can inspect.
           </p>
 
-          <PathwayIndex className="mt-10 w-full max-w-[520px] md:mt-20" />
+          <PathwayIndex className="mt-10 w-full max-w-[520px] md:mt-20 lg:max-w-none" />
 
           <TextLink
             href="#"
@@ -46,8 +46,8 @@ export function GetInvolved() {
           </TextLink>
         </div>
 
-        {/* ── Pathway card + cloud plate ────────────────────── */}
-        <div className="relative w-full lg:min-h-[477px] lg:w-[46%] lg:max-w-[520px] lg:shrink-0 xl:w-[520px]">
+        {/* ── Pathway card + cloud plate · [grid] columns 4–6 ── */}
+        <div className="relative w-full lg:min-h-[477px] lg:w-[47%] lg:shrink-0">
           <Cloud
             src={cloudCardCorner}
             width={312}

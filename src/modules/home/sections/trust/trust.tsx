@@ -50,14 +50,15 @@ export function Trust() {
         />
 
         {/* ── Ink panel · stepped ─────────────────────────────── */}
-        <div className="relative lg:min-h-[788px] lg:w-[63.333cqw]">
+        {/* [grid] Panel ends on column 4's right edge; its step on column 5's */}
+        <div className="relative lg:min-h-[788px] lg:w-[calc(var(--content-inset)+(100cqw-2*var(--content-inset))*0.646667)]">
           {/* body: full bleed below 1024, bleeds left of the frame above 1440 */}
           <div
             aria-hidden
             className="absolute inset-y-0 right-[min(0px,calc((100cqw-100vw)/2))] left-[min(0px,calc((100cqw-100vw)/2))] bg-ink lg:right-0"
           />
           {/* step: 128 wide, 64 from the top, 128 from the bottom */}
-          <div aria-hidden className="absolute top-16 bottom-32 left-full hidden w-[8.889cqw] bg-ink lg:block" />
+          <div aria-hidden className="absolute top-16 bottom-32 left-full hidden w-[calc((100cqw-2*var(--content-inset))*0.176667)] bg-ink lg:block" />
 
           <div className="relative flex flex-col pt-14 pb-14 pl-(--content-inset) pr-(--content-inset) md:pb-16 lg:pr-0 lg:pb-[157px]">
             <RunningHead className="text-white/80" {...reveal("fade")}>Autoresearch / trust &amp; open science / 005</RunningHead>
@@ -66,7 +67,7 @@ export function Trust() {
               Verify our claims without trusting us.
             </Heading>
 
-            <ul className="mt-12 flex flex-col lg:mt-[51px] lg:w-[calc(100cqw-2*var(--content-inset)-440px-48px)] xl:w-[calc(100cqw-2*var(--content-inset)-440px-80px)]">
+            <ul className="mt-12 flex flex-col lg:mt-[51px] lg:w-[calc((100cqw-2*var(--content-inset))*0.47)]">
               {pillars.map((pillar, i) => (
                 <li
                   key={pillar.title}
@@ -94,7 +95,7 @@ export function Trust() {
           </div>
         </div>
 
-        {/* ── Terminal (440 × 312 at x 880, y 400) ───────────── */}
+        {/* ── Terminal (Figma 440 × 312 at x 880, y 400) · [grid] pillars on columns 1–3, terminal on 4–6 ── */}
         <div className="relative px-(--content-inset) pt-14 md:pt-16 lg:static lg:p-0">
           <Cloud
             src={cloudEdge}
@@ -102,7 +103,7 @@ export function Trust() {
             height={192}
             className="absolute top-6 right-0 h-auto w-[200px] md:top-8 md:w-[280px] lg:hidden"
           />
-          <Terminal className="relative w-full max-w-[440px] md:min-h-[312px] lg:absolute lg:top-[400px] lg:right-(--content-inset) lg:w-[440px]" />
+          <Terminal className="relative w-full max-w-[440px] md:min-h-[312px] lg:max-w-none lg:absolute lg:top-[400px] lg:right-(--content-inset) lg:w-[calc((100cqw-2*var(--content-inset))*0.47)]" />
         </div>
       </div>
     </Section>

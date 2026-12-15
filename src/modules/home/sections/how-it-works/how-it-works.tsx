@@ -4,6 +4,7 @@ import { Cloud } from "@/components/ui/cloud";
 import { Heading } from "@/components/ui/heading";
 import { RunningHead } from "@/components/ui/running-head";
 import { cn } from "@/lib/cn";
+import { colEnd, colStart, span } from "@/lib/grid";
 import { reveal } from "@/lib/motion";
 import cloudPanelEdge from "./assets/cloud-panel-edge.png";
 import { SpineLines } from "./proof-spine-data";
@@ -131,8 +132,12 @@ function Limits({ className, style }: { className?: string; style?: CSSPropertie
 const diagramLabel =
   "Proof spine: the compiled binary's ELF header bytes are lifted into a model (entry, loop, exit), AI agents search for candidate proofs, and only the proofs checked by the kernel cross the trust boundary to become a machine-checked theorem.";
 
-/* Step blocks: Figma 368px wide at x 120 / 952; never narrower than 352px (the h3s stay on one line) so the text keeps its rhythm at 1024. */
-const stepWidth = `max(${x(368)}, 352px)`;
+/* [grid] Step blocks: two columns wide from 1280 (columns 1–2 and 5–6, so the right-hand
+   steps start where the section lead does); three columns wide at 1024–1279 (1–3 and 4–6),
+   where two would be too narrow for the text. */
+const stepCol = "left-(--l) w-(--w) xl:left-(--l-xl) xl:w-(--w-xl)";
+const stepLeft = { "--l": colStart(1), "--w": span(3), "--l-xl": colStart(1), "--w-xl": span(2) } as CSSProperties;
+const stepRight = { "--l": colStart(4), "--w": span(3), "--l-xl": colStart(5), "--w-xl": span(2) } as CSSProperties;
 
 export function HowItWorks() {
   return (
@@ -154,10 +159,10 @@ export function HowItWorks() {
       {/* ═════════ ≥1024px · desktop composition (from design) ═════════ */}
       <div className="frame hidden h-[1774px] lg:block">
         {/* Ink panel · stepped (3114:4125): three rectangles, bleeding at both frame edges */}
-        <div aria-hidden className="absolute top-[876px] h-[778px] bg-ink" style={{ left: BLEED, right: x(W - 416) }} />
-        <div aria-hidden className="absolute top-[940px] h-[714px] bg-ink" style={{ left: x(416), right: x(W - 1024) }} />
-        <div aria-hidden className="absolute top-[1004px] h-[707px] bg-ink" style={{ left: x(792), right: BLEED }} />
-        <div aria-hidden className="absolute top-[940px] h-[64px] bg-ink" style={{ left: x(792), right: x(W - 1024) }} />
+        {/* [grid] Step edges on grid lines: top steps at column 2's left and column 5's right edge, bottom step at column 4 */}
+        <div aria-hidden className="absolute top-[876px] h-[778px] bg-ink" style={{ left: BLEED, right: `calc(100% - ${colStart(2)})` }} />
+        <div aria-hidden className="absolute top-[940px] h-[714px] bg-ink" style={{ left: colStart(2), right: `calc(100% - ${colEnd(5)})` }} />
+        <div aria-hidden className="absolute top-[1004px] h-[707px] bg-ink" style={{ left: colStart(4), right: BLEED }} />
         {/* AR/Panel · Ink dot-grid: one layer over the whole panel box; `lighten` shows the dots on ink only (paper is lighter) */}
         <div aria-hidden className="absolute top-[876px] h-[835px] mix-blend-lighten" style={{ left: BLEED, right: BLEED, ...inkDots }} />
 
@@ -177,21 +182,18 @@ export function HowItWorks() {
             Lifted model · SSA IR
           </span>
           <SpineNode name="node02" n="02" className="absolute top-[684px]" style={{ left: at(720, 704) }} {...reveal("pop", 0, SPINE_LINE)} numberClassName="text-ink" />
-          <Legend className="absolute top-[780px]" style={{ left: x(120) }} />
-          {/* Sits on the paper step above the panel; wraps to two lines once the fan leaves it less than 100px */}
-          <span
-            className="absolute top-[909px] w-[60px] text-micro text-ink frame:top-[922px] frame:w-auto frame:whitespace-nowrap"
-            style={{ left: `calc(${x(416)} + 8px)` }}
-          >
+          <Legend className="absolute top-[780px]" style={{ left: colStart(1) }} />
+          {/* [grid] Sits on the paper step above the panel, on the step's edge (column 2) */}
+          <span className="absolute top-[922px] text-micro whitespace-nowrap text-ink" style={{ left: colStart(2) }}>
             Trust boundary
           </span>
           <Glyph name="rejectLeft" ax={636.8} left={631.8} top={985.05} />
           <Glyph name="rejectRight" ax={803.2} left={798.2} top={985.05} />
           <SpineNode name="node03" n="03" className="absolute top-[1072px]" style={{ left: at(720, 692) }} {...reveal("pop", 0, SPINE_LINE)} numberClassName="text-ink" />
-          <span className="absolute top-[1080px] text-micro whitespace-nowrap text-white/95" style={{ right: x(120) }}>
+          <span className="absolute top-[1080px] text-micro whitespace-nowrap text-white/95" style={{ right: "var(--content-inset)" }}>
             Machine-checked theorem
           </span>
-          <span className="absolute top-[1110px] text-micro whitespace-nowrap text-white/80" style={{ right: x(120) }}>
+          <span className="absolute top-[1110px] text-micro whitespace-nowrap text-white/80" style={{ right: "var(--content-inset)" }}>
             Re-run locally in seconds
           </span>
           <SpineNode name="node04" n="04" className="absolute top-[1289px]" style={{ left: at(720, 704) }} {...reveal("pop", 0, SPINE_LINE)} numberClassName="text-white" />
@@ -203,17 +205,17 @@ export function HowItWorks() {
         <Cloud src={cloudPanelEdge} width={192} height={192} className="absolute top-[1628px] right-0 h-auto w-[128px] xl:top-[1564px] xl:w-[192px]" />
 
         {/* Steps */}
-        <StepBlock step={s1} tone="paper" idPrefix="d" className="absolute top-[331px]" style={{ left: x(120), width: stepWidth }} reveal={reveal()} />
-        <StepBlock step={s2} tone="paper" idPrefix="d" className="absolute top-[591px]" style={{ right: x(120), width: stepWidth }} reveal={reveal()} />
-        <div className="absolute top-[977px] w-[380px]" style={{ left: x(120) }}>
+        <StepBlock step={s1} tone="paper" idPrefix="d" className={cn("absolute top-[331px]", stepCol)} style={stepLeft} reveal={reveal()} />
+        <StepBlock step={s2} tone="paper" idPrefix="d" className={cn("absolute top-[591px]", stepCol)} style={stepRight} reveal={reveal()} />
+        <div className="absolute top-[977px] w-[380px]" style={{ left: colStart(1) }}>
           <Heading as="p" size="l" className="text-white/95 !text-wrap" {...reveal()}>
             Trusted tiny kernel.
           </Heading>
         </div>
-        <StepBlock step={s3} tone="ink" idPrefix="d" className="absolute top-[1147px]" style={{ left: x(120), width: stepWidth }} reveal={reveal()} />
-        <StepBlock step={s4} tone="ink" idPrefix="d" className="absolute top-[1219px]" style={{ right: x(120), width: stepWidth }} reveal={reveal()} />
+        <StepBlock step={s3} tone="ink" idPrefix="d" className={cn("absolute top-[1147px]", stepCol)} style={stepLeft} reveal={reveal()} />
+        <StepBlock step={s4} tone="ink" idPrefix="d" className={cn("absolute top-[1219px]", stepCol)} style={stepRight} reveal={reveal()} />
 
-        <div className="absolute top-[1525px]" style={{ left: x(120), width: `max(${x(608)}, 480px)` }} {...reveal("rise")}>
+        <div className="absolute top-[1525px]" style={{ left: colStart(1), width: span(3) }} {...reveal("rise")}>
           <Limits />
         </div>
       </div>

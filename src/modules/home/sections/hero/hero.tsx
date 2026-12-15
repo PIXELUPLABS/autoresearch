@@ -4,6 +4,7 @@ import { Cloud } from "@/components/ui/cloud";
 import { TextLink } from "@/components/ui/text-link";
 import { WordmarkTag } from "@/components/ui/wordmark-tag";
 import { siteConfig } from "@/config/site";
+import { colEnd, colStart } from "@/lib/grid";
 import { delay } from "@/lib/motion";
 import cloudPanelCorner from "./assets/cloud-panel-corner.png";
 import { CandidatesFigure } from "./candidates-figure";
@@ -80,10 +81,12 @@ export function Hero() {
           className="ar-intro-fade absolute h-auto"
           style={{ left: x(776), top: y(-44), width: x(256), ...delay(900) }}
         />
-        {/* Ink panel bleeds to the viewport's left edge above 1440px */}
+        {/* Ink panel bleeds to the viewport's left edge above 1440px · [grid] ends on column 4's right edge.
+            The binary box and legend start on the content edge (column 1), under the headline;
+            the box's right side stays where the candidate lines leave it. */}
         <div
           className="ar-intro-wipe absolute inset-y-0 bg-ink [--dur:1.2s]"
-          style={{ left: "min(0px, calc((100% - 100vw) / 2))", right: x(BAND_W - 880), ...delay(150) }}
+          style={{ left: "min(0px, calc((100% - 100vw) / 2))", right: `calc(100% - ${colEnd(4)})`, ...delay(150) }}
         />
         <div className="absolute" style={{ left: x(64), top: y(72), width: x(1376) }}>
           <CandidatesFigure idPrefix="hero-fig-lg" className="block w-full" />
@@ -91,7 +94,7 @@ export function Hero() {
 
         <div
           className="ar-intro absolute flex flex-col gap-2 border border-white/55 px-3.5 py-2.5"
-          style={{ left: x(64.5), top: y(186), width: x(279), ...delay(450) }}
+          style={{ left: colStart(1), right: `calc(100% - ${x(343.5)})`, top: y(186), ...delay(450) }}
         >
           <p className="text-micro text-white/70">x86-64 ELF</p>
           <p className="font-sans text-[18px] leading-[1.1] tracking-[-0.03em] text-white">
@@ -99,7 +102,7 @@ export function Hero() {
           </p>
         </div>
 
-        <FigureLegend className="ar-intro-fade absolute gap-12" style={{ left: x(64), top: y(387), ...delay(1500) }} />
+        <FigureLegend className="ar-intro-fade absolute gap-12" style={{ left: colStart(1), top: y(387), ...delay(1500) }} />
 
         {/* Anchored to the theorem rule (band y 228), not to the band's top: the band
             scales with the frame but the text doesn't, so the rule stays midway
@@ -109,7 +112,8 @@ export function Hero() {
           <p className="text-micro">Every input · Lean 4 kernel</p>
         </div>
 
-        <WordmarkTag className="ar-intro-wipe absolute [--dur:0.8s]" style={{ left: x(936), top: y(364), ...delay(2600) }} />
+        {/* [grid] Right edge on the content edge (column 6), like the section leads */}
+        <WordmarkTag className="ar-intro-wipe absolute [--dur:0.8s]" style={{ right: "var(--content-inset)", top: y(364), ...delay(2600) }} />
       </div>
 
       {/* ── Figure band · <1024px (derived, no design) ────────── */}
