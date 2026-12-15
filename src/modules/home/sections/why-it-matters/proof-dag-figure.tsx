@@ -42,12 +42,13 @@ export function ProofDagFigure({ className, viewBox, preserveAspectRatio }: Prop
           />
         ))}
       </g>
-      {/* [loop] An indigo trace from the root down both branches to the node verified once */}
-      <g stroke="#3E4989" strokeWidth="1.8">
+      {/* [loop] While hovered, an ink trace runs from the root down both branches to the node
+          verified once (ink over the edges' indigo hover colour; indigo on indigo was barely visible) */}
+      <g stroke="#1A1B20" strokeWidth="2.8">
         <path data-loop d="M176 66L100 124" pathLength={1} />
         <path data-loop d="M176 66L252 124" pathLength={1} />
-        <path data-loop d="M100 146L176 204" pathLength={1} style={{ "--loop-at": "1s" } as CSSProperties} />
-        <path data-loop d="M252 146L176 204" pathLength={1} style={{ "--loop-at": "1s" } as CSSProperties} />
+        <path data-loop d="M100 146L176 204" pathLength={1} style={{ "--loop-at": "0.9s" } as CSSProperties} />
+        <path data-loop d="M252 146L176 204" pathLength={1} style={{ "--loop-at": "0.9s" } as CSSProperties} />
       </g>
       <path d="M203.5 44.5H148.5V65.5H203.5V44.5Z" fill="#F5E9DF" stroke="#1A1B20" style={at(DAG_AT.root)} />
       <path d="M127.5 124.5H72.5V145.5H127.5V124.5Z" fill="#F5E9DF" stroke="#1A1B20" style={at(DAG_AT.tier2)} />

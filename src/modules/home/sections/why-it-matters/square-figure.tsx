@@ -15,9 +15,9 @@ export function SquareFigure({ className, viewBox, preserveAspectRatio }: Props)
     <path d="M84 75H86.0444M268 75H265.956M91.1556 75H95.2444M100.356 75H104.444M109.556 75H113.644M118.756 75H122.844M127.956 75H132.044M137.156 75H141.244M146.356 75H150.444M155.556 75H159.644M164.756 75H168.844M173.956 75H178.044M183.156 75H187.244M192.356 75H196.444M201.556 75H205.644M210.756 75H214.844M219.956 75H224.044M229.156 75H233.244M238.356 75H242.444M247.556 75H251.644M256.756 75H260.844" stroke="white" strokeOpacity="0.5"/>
     <path data-hover="cross" d="M171 70L181 80M181 70L171 80" stroke="white" strokeOpacity="0.8"/>
     <path d="M289 96V200" stroke="white"/>
-    {/* [loop] A lime trace: through the compiler to the bytes, then down the lift to the IR */}
+    {/* [loop] While hovered, a lime trace: through the compiler to the bytes, then down the lift to the IR */}
     <path data-loop d="M84 75H268" stroke="#E0E39F" strokeWidth="1.6" pathLength={1} />
-    <path data-loop d="M289 96V200" stroke="#E0E39F" strokeWidth="1.6" pathLength={1} style={{ "--loop-at": "1s" } as CSSProperties} />
+    <path data-loop d="M289 96V200" stroke="#E0E39F" strokeWidth="1.6" pathLength={1} style={{ "--loop-at": "0.9s" } as CSSProperties} />
     <path data-hover="lift-head" d="M284.5 193L289 200.5L293.5 193" stroke="white"/>
     <path d="M268 219.2H84M268 222.8H84" stroke="white"/>
     <path d="M63 96V96.7464M63 200V199.254M63 100.727V102.22M63 106.201V107.694M63 111.675V113.167M63 117.148V118.641M63 122.622V124.115M63 128.096V129.589M63 133.569V135.062M63 139.043V140.536M63 144.517V146.01M63 149.99V151.483M63 155.464V156.957M63 160.938V162.431M63 166.411V167.904M63 171.885V173.378M63 177.359V178.852M63 182.833V184.325M63 188.306V189.799M63 193.78V195.273" stroke="white" strokeOpacity="0.4"/>
