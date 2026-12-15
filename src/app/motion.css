@@ -494,12 +494,12 @@ html[data-motion] [data-draw]:not([data-inview]) .ar-staged {
 /* ── [loop] Why it matters diagrams: a trace that repeats while the tile is hovered ──
    Only once a figure has drawn in (data-drawn), and only under a mouse: a short segment
    runs along its path (pathLength 1, dash 0.25 with a gap longer than the path), about 1s
-   of travel in a 2.4s cycle, starting again on every hover. Off under reduced motion. */
+   of travel in a 3s cycle, starting again on every hover. Kept subtle. Off under reduced motion. */
 @keyframes ar-trace {
   0% {
-    stroke-dashoffset: 0.25;
+    stroke-dashoffset: 0.18;
   }
-  45%,
+  40%,
   100% {
     stroke-dashoffset: -1;
   }
@@ -511,13 +511,15 @@ html[data-motion] [data-draw]:not([data-inview]) .ar-staged {
   /* Outranks the draw-in rule (html[data-motion] [data-draw][data-inview] path[pathLength]) */
   html[data-motion] [data-hover-host]:hover [data-draw][data-inview][data-drawn] path[data-loop][pathLength] {
     visibility: visible;
-    stroke-dasharray: 0.25 2;
-    animation: ar-trace 2.4s linear calc(150ms + var(--loop-at, 0s)) infinite both;
+    stroke-dasharray: 0.18 2;
+    animation: ar-trace 3s var(--ease-fade) calc(150ms + var(--loop-at, 0s)) infinite both;
   }
 
-  /* [hover] The tile's figure leans a few px toward the pointer (TileShift sets --sx / --sy, -1…1) */
-  html[data-motion] [data-hover-host="tile"] [data-draw] {
-    translate: calc(var(--sx, 0) * 6px) calc(var(--sy, 0) * 6px);
-    transition: translate 0.5s var(--ease-fade);
+  /* [hover] Atlas: each chart's labels move with it (TileShift sets --u1x / --u1y / --u2x / --u2y) */
+  [data-label-group="u1"] {
+    translate: var(--u1x, 0px) var(--u1y, 0px);
+  }
+  [data-label-group="u2"] {
+    translate: var(--u2x, 0px) var(--u2y, 0px);
   }
 }

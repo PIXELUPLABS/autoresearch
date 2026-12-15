@@ -35,6 +35,8 @@ type Label = {
    * node box by their centre, so they stay put when the tile shrinks.
    */
   anchor?: "right" | "center";
+  /** [hover] Atlas: the chart this label belongs to; it moves with that chart under the pointer. */
+  group?: "u1" | "u2";
   className?: string;
   /** Staged figures only: when this label fades in (ms after the tile's delay). */
   at?: number;
@@ -74,6 +76,7 @@ function TileLabels({
               l.className,
             )}
             style={style}
+            data-label-group={l.group}
           >
             {l.text}
           </span>
@@ -84,12 +87,12 @@ function TileLabels({
 }
 
 const chartLabels: Label[] = [
-  { text: "Chart U1", x: 40, y: 40, w: 57 },
+  { text: "Chart U1", x: 40, y: 40, w: 57, group: "u1" },
   { text: "Overlap", x: 228, y: 78, w: 50, anchor: "right" },
   { text: "specs agree here", x: 228, y: 92, w: 114, anchor: "right" },
-  { text: "Module A", x: 56, y: 122, w: 57 },
-  { text: "Module C", x: 232, y: 214, w: 57, anchor: "right" },
-  { text: "Chart U2", x: 256, y: 250, w: 57, anchor: "right" },
+  { text: "Module A", x: 56, y: 122, w: 57, group: "u1" },
+  { text: "Module C", x: 232, y: 214, w: 57, anchor: "right", group: "u2" },
+  { text: "Chart U2", x: 256, y: 250, w: 57, anchor: "right", group: "u2" },
 ];
 
 const squareLabels: Label[] = [
