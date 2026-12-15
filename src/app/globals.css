@@ -69,74 +69,87 @@
  * out between 1920 and ~2130 CSS px: 4K looks like 1920 at 2×. Media queries still see the real
  * width, so this only runs above every layout breakpoint.
  * --vw: zoom scales 100vw too (it would be twice the screen at 2×), so full-bleed edges use
- * var(--vw), the viewport width in the page's own (zoomed) px. */
+ * var(--vw), the viewport width in the page's own (zoomed) px. The steps set them on :root, as
+ * the defaults are: on `html` the defaults (a pseudo-class, higher specificity) won. */
 :root {
   --vw: 100vw;
+  --vh: 100svh; /* same for height (the footer's min-height) */
 }
 @media (min-width: 2160px) {
-  html {
+  :root {
     zoom: 1.125;
     --vw: calc(100vw / 1.125);
+    --vh: calc(100svh / 1.125);
   }
 }
 @media (min-width: 2400px) {
-  html {
+  :root {
     zoom: 1.25;
     --vw: calc(100vw / 1.25);
+    --vh: calc(100svh / 1.25);
   }
 }
 @media (min-width: 2640px) {
-  html {
+  :root {
     zoom: 1.375;
     --vw: calc(100vw / 1.375);
+    --vh: calc(100svh / 1.375);
   }
 }
 @media (min-width: 2880px) {
-  html {
+  :root {
     zoom: 1.5;
     --vw: calc(100vw / 1.5);
+    --vh: calc(100svh / 1.5);
   }
 }
 @media (min-width: 3120px) {
-  html {
+  :root {
     zoom: 1.625;
     --vw: calc(100vw / 1.625);
+    --vh: calc(100svh / 1.625);
   }
 }
 @media (min-width: 3360px) {
-  html {
+  :root {
     zoom: 1.75;
     --vw: calc(100vw / 1.75);
+    --vh: calc(100svh / 1.75);
   }
 }
 @media (min-width: 3600px) {
-  html {
+  :root {
     zoom: 1.875;
     --vw: calc(100vw / 1.875);
+    --vh: calc(100svh / 1.875);
   }
 }
 @media (min-width: 3840px) {
-  html {
+  :root {
     zoom: 2;
     --vw: calc(100vw / 2);
+    --vh: calc(100svh / 2);
   }
 }
 @media (min-width: 4320px) {
-  html {
+  :root {
     zoom: 2.25;
     --vw: calc(100vw / 2.25);
+    --vh: calc(100svh / 2.25);
   }
 }
 @media (min-width: 4800px) {
-  html {
+  :root {
     zoom: 2.5;
     --vw: calc(100vw / 2.5);
+    --vh: calc(100svh / 2.5);
   }
 }
 @media (min-width: 5120px) {
-  html {
+  :root {
     zoom: 2.6667;
     --vw: calc(100vw / 2.6667);
+    --vh: calc(100svh / 2.6667);
   }
 }
 
