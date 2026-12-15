@@ -37,6 +37,8 @@ type Label = {
   anchor?: "right" | "center";
   /** [hover] Atlas: the chart this label belongs to; it moves with that chart under the pointer. */
   group?: "u1" | "u2";
+  /** [hover] DAG: a node hash and its tier (0 root, 1, 2); re-rolled by DagHashes while hovered. */
+  hash?: 0 | 1 | 2;
   className?: string;
   /** Staged figures only: when this label fades in (ms after the tile's delay). */
   at?: number;
@@ -77,6 +79,7 @@ function TileLabels({
             )}
             style={style}
             data-label-group={l.group}
+            data-hash={l.hash}
           >
             {l.text}
           </span>
@@ -137,6 +140,7 @@ const squareLabels: Label[] = [
 const dagLabels: Label[] = [
   {
     text: "#a91f",
+    hash: 0,
     x: 160,
     y: 50,
     w: 36,
@@ -145,6 +149,7 @@ const dagLabels: Label[] = [
   },
   {
     text: "#3c07",
+    hash: 1,
     x: 84,
     y: 130,
     w: 36,
@@ -153,6 +158,7 @@ const dagLabels: Label[] = [
   },
   {
     text: "#e5b2",
+    hash: 1,
     x: 236,
     y: 130,
     w: 36,
@@ -161,6 +167,7 @@ const dagLabels: Label[] = [
   },
   {
     text: "#77d0",
+    hash: 2,
     x: 28,
     y: 210,
     w: 36,
@@ -169,6 +176,7 @@ const dagLabels: Label[] = [
   },
   {
     text: "#0f4a",
+    hash: 2,
     x: 160,
     y: 210,
     w: 36,
@@ -178,6 +186,7 @@ const dagLabels: Label[] = [
   },
   {
     text: "#c218",
+    hash: 2,
     x: 292,
     y: 210,
     w: 36,

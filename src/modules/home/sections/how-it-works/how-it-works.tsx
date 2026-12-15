@@ -276,7 +276,7 @@ export function HowItWorks() {
           <Glyph name="bracketRight" ax={776} left={767} top={1479} />
         </div>
 
-        <CloudField width={192} height={192} rows={[{ drift: 20 }, { drift: 10 }, { drift: 16 }]} offset={[300, 80]} className="plate-bleed absolute top-[1628px] right-0 w-[128px] [--bh:192px] [--bw:192px] min-[1440px]:top-[1564px] min-[1440px]:w-[192px]" />
+        <CloudField width={192} height={192} rows={[{ drift: 16 }, { drift: 8 }]} offset={[300, 80]} className="plate-bleed absolute top-[1628px] right-0 w-[128px] [--bh:192px] [--bw:192px] min-[1440px]:top-[1564px] min-[1440px]:w-[192px]" />
         {/* [drift] 1280–1439 keeps the 1024 placement: at 1564 the plate sat on step 04's last row */}
 
         {/* Steps */}

@@ -52,7 +52,7 @@ export function GetInvolved() {
           <CloudField
             width={312}
             height={256}
-            rows={[{ drift: 20 }, { drift: 10 }, { drift: 16 }, { drift: 8 }]}
+            rows={[{ drift: 16 }, { drift: 8 }]}
             offset={[380, 360]}
             className="plate-bleed absolute -top-10 right-[calc(-1*var(--content-inset))] w-[200px] [--bh:256px] [--bw:312px] md:-top-16 md:w-[312px] lg:top-0"
           />

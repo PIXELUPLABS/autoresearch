@@ -126,10 +126,11 @@ function Plate() {
             Our MIT-licensed Lean 4 library for formalizing program behavior, compiler foundations, WebAssembly, and
             real binaries.
           </p>
+          {/* [align] Side by side (md, xl), the button sits on the statement card's bottom edge (mt-auto in the stretched column); stacked (below md, lg) it follows the text */}
           <Link
             data-shuffle
             href={siteConfig.links.silmaril}
-            className="group/button mt-6 inline-flex items-center gap-3 bg-lime px-5 py-[0.9375rem] font-mono text-[0.75rem] leading-[0.875rem] tracking-[0.05em] text-ink uppercase sm:whitespace-nowrap transition-[translate] duration-250 ease-(--ease-out) active:translate-y-px active:duration-100 max-sm:w-full max-sm:justify-between"
+            className="group/button mt-6 md:mt-auto lg:mt-6 xl:mt-auto inline-flex items-center gap-3 bg-lime px-5 py-[0.9375rem] font-mono text-[0.75rem] leading-[0.875rem] tracking-[0.05em] text-ink uppercase sm:whitespace-nowrap transition-[translate] duration-250 ease-(--ease-out) active:translate-y-px active:duration-100 max-sm:w-full max-sm:justify-between"
           >
             <ShuffleText>Inspect Silmaril on GitHub</ShuffleText>
             <Mark tone="ink" />
@@ -201,7 +202,7 @@ export function Proof() {
           <CloudField
             width={256}
             height={192}
-            rows={[{ drift: -20 }, { drift: -10 }, { drift: -16 }]}
+            rows={[{ drift: -16 }, { drift: -8 }]}
             offset={[620, 40]}
             className="absolute mix-blend-darken -top-[55px] -left-4 w-[160px] md:-left-(--content-inset) md:w-[200px] lg:-left-16 lg:w-[256px]"
           />

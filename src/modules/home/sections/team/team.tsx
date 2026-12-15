@@ -139,7 +139,7 @@ export function Team() {
         <CloudField
           width={295}
           height={221}
-          rows={[{ drift: 20 }, { drift: 10 }, { drift: 16 }]}
+          rows={[{ drift: 16 }, { drift: 8 }]}
           offset={[400, 300]}
           // [drift] Below 1440 the heading wraps to three lines and the lead ends lower (288px at
           // 1280), so the plate starts at 312 there; from 1440 it keeps Figma's 248.

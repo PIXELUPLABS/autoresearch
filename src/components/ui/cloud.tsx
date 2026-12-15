@@ -23,14 +23,16 @@ type Row = {
   to?: number;
   /** [drift] Sideways scroll drift for this row in px (see ScrollDrift). */
   drift?: number;
+  /** The row's height in the plate's design px (a stepped plate's notch). Default: an equal share. */
+  h?: number;
 };
 
 type CloudFieldProps = {
   /** Design size in px: sets the aspect ratio (unless `fill`) and the units of `from` / `to`. */
   width: number;
   height: number;
-  /** Horizontal rows the plate is cut into. A number makes that many full rows. Default: one per
-   *  64px of height. */
+  /** Horizontal rows the plate is cut into, at most two (more read as a stack of strips). A number
+   *  makes that many full rows. Default: two (one below 96px of height). */
   rows?: Row[] | number;
   /** Where in the shared texture this plate starts (CSS px), so no two plates show the same cloud. */
   offset?: [number, number];
@@ -43,9 +45,13 @@ type CloudFieldProps = {
 export function CloudField({ width, height, rows, offset = [0, 0], fill, className, style }: CloudFieldProps) {
   const list: Row[] =
     typeof rows === "number" || rows === undefined
-      ? Array.from({ length: typeof rows === "number" ? rows : Math.max(1, Math.round(height / 64)) }, () => ({}))
+      ? Array.from({ length: typeof rows === "number" ? rows : (height < 96 ? 1 : 2) }, () => ({}))
       : rows;
-  const n = list.length;
+  // Row edges in the plate's units: a row's own h, or an equal share of what is left
+  const fixed = list.reduce((sum, r) => sum + (r.h ?? 0), 0);
+  const free = list.filter((r) => r.h === undefined).length;
+  const hs = list.map((r) => r.h ?? (height - fixed) / free);
+  const tops = hs.map((_, i) => hs.slice(0, i).reduce((a, b) => a + b, 0));
   // A row's left / right inset, as a share of the plate's width without its bleed
   const inset = (px: number) => `calc((100% - var(--bleed, 0px)) * ${px / width})`;
 
@@ -64,8 +70,8 @@ export function CloudField({ width, height, rows, offset = [0, 0], fill, classNa
             data-drift-x={row.drift}
             className="absolute overflow-hidden"
             style={{
-              top: `${(i / n) * 100}%`,
-              height: `${100 / n}%`,
+              top: `${(tops[i] / height) * 100}%`,
+              height: `${(hs[i] / height) * 100}%`,
               left: from > 0 ? inset(from) : 0,
               right: to < width ? inset(width - to) : 0,
             }}
@@ -75,8 +81,8 @@ export function CloudField({ width, height, rows, offset = [0, 0], fill, classNa
               className="absolute right-0"
               style={{
                 left: from > 0 ? `${-from}px` : 0,
-                top: `${-i * 100}%`,
-                height: `${n * 100}%`,
+                top: `${(-tops[i] / hs[i]) * 100}%`,
+                height: `${(height / hs[i]) * 100}%`,
                 backgroundImage: `url(${TEX.src})`,
                 backgroundSize: `${TEX.w}px ${TEX.h}px`,
                 backgroundPosition: `${-offset[0]}px ${-offset[1]}px`,
