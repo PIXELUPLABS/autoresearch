@@ -1,5 +1,6 @@
 import { MotionObserver } from "@/components/motion/motion-observer";
 import { ScrollDrift } from "@/components/motion/scroll-drift";
+import { TileShift } from "@/components/motion/tile-shift";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { GetInvolved } from "./sections/get-involved";
 import { Hero } from "./sections/hero";
@@ -27,6 +28,7 @@ export function HomePage() {
       <MotionObserver />
       {/* Drives every [data-drift] (barrier and team cards only: elsewhere content lines up across blocks) and [data-drift-x] (edge cloud plates) */}
       <ScrollDrift />
+      <TileShift />
     </>
   );
 }
