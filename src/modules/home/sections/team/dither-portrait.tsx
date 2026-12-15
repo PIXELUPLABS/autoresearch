@@ -112,8 +112,8 @@ const FLASH = 0.05;
 const CLUMP = 6;
 const CLUMP_MIX = 0.45;
 const LIME: [number, number, number] = [224, 227, 159];
-const DEVELOP_MS = 1300;
-const REPRINT_MS = 1000;
+const DEVELOP_MS = 450;
+const REPRINT_MS = 350;
 
 
 /** Develops on hover / focus-within of the nearest `group/person` (the team card). */
