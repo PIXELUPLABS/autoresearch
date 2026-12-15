@@ -7,11 +7,11 @@ import { cn } from "@/lib/cn";
 /*
  * [portrait] Team photo shown as a print: the photo is redrawn on a canvas in
  * eight tones (indigo → periwinkle → lavender) with a 4×4 ordered dither, one
- * dither cell per 3 CSS px. Hovering the card (or focusing its LinkedIn link)
+ * dither cell per 2 CSS px. Hovering the card (or focusing its LinkedIn link)
  * fades the real photo in and the print down to a faint screen over it.
  */
 
-const CELL = 3; // CSS px per dither cell (was 2): closer to the brand halftone plates, whose dots repeat every ~9px
+const CELL = 2; // CSS px per dither cell (3 and 2.5 were tried; 2 chosen)
 
 /* 4×4 Bayer matrix as thresholds in (0, 1) */
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
